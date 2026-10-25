@@ -8,9 +8,9 @@ The owner authorized the repository-first plan on 2026-10-25. The complete desig
 - [x] Prepare original README, license, publication exclusions, and project instructions.
 - [x] Write proposal, behavior specification, technical design, and acceptance gates.
 - [x] Complete local visual sketch and product-review document.
-- [ ] Audit staged files, commit to main, publish, and verify the remote SHA.
+- [x] Audit staged files, commit to main, publish, and verify the remote SHA.
 - [x] Register the project in the local vault.
-- [ ] Record the verified publication receipt.
+- [x] Record the verified publication receipt.
 
 ## 2. Design review
 
