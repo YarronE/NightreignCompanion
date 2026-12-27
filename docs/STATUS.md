@@ -6,6 +6,10 @@
 
 The operator observed a foreground comparison and the player ran solo as Ironeye through a results screen. The later guidance changes were checked on private replays. Taking a different bow and fighting a prisoner were not observed in that live run. [Usage](FIELD-TEST.md) · [decision rules](BUILD-GUIDE.md) · [evidence](VALIDATION.md).
 
+## Proposed next work
+
+The [expedition coaching proposal](../openspec/changes/expedition-coaching/spec.md) covers uncertain readiness, one decision at a time, following a friend and trying a different route with less help. It defines future acceptance tests. No coaching mode or learning outcome has been verified.
+
 ## Building this work branch
 
 A clean checkout includes the original recommendation rules, source links, manual mode, WPF host, calibration tools and synthetic tests. Private item catalogs, symbol profiles, screen captures, extracted tables and optional OCR weights stay outside Git. Where coverage is missing the assistant can ask for confirmation or calibration. A source build alone does not recreate an owner's live recognition setup.
