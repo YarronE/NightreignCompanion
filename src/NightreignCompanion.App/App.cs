@@ -12,9 +12,11 @@ public sealed class App : Application
     {
         if (args is ["--prepare-route-armory"]) return StaticArmory.Prepare();
         if (args is ["--check-client"]) return StaticArmory.ClientReport();
-        _ = InstalledClient.Begin();
+        if (args is not ["--ironeye-practice"]) _ = InstalledClient.Begin();
         var app = new App { ShutdownMode = ShutdownMode.OnMainWindowClose };
         app.InstallTheme();
+        if (args is ["--ironeye-practice"])
+            return app.Run(new CoachPracticeWindow { WindowStartupLocation = WindowStartupLocation.CenterScreen });
         if (args is ["--dodge-practice"])
             return app.Run(new FramePracticeWindow(startWithTells: true) { WindowStartupLocation = WindowStartupLocation.CenterScreen });
         if (args is ["--builds"] or ["--builds-smoke"])
@@ -49,17 +51,19 @@ public sealed class App : Application
         }
         if (args.FirstOrDefault() is "--window-replay" or "--rite-walkthrough")
         {
-            var play=new LivePilotWindow(playMode:true) {ShowActivated=false,ShowInTaskbar=false,
+            var play=new LivePilotWindow(playMode:true, coachPreferences: new(null)) {ShowActivated=false,ShowInTaskbar=false,
                 WindowStartupLocation=WindowStartupLocation.Manual,Left=-16000,Top=-16000};
             play.Loaded+=async (_,_)=>{
                 var root=Path.Combine(RepositoryPaths.FindRoot(),"local","validation");
-                Directory.CreateDirectory(root);
                 var ritual = args[0] == "--rite-walkthrough";
+                var coaching = !ritual && args.Length is 8 or 17 && args[1] == "--coaching";
+                if (coaching) root = Path.Combine(root, args.Length == 8 ? "ironeye-opening" : "ironeye-replay");
+                Directory.CreateDirectory(root);
                 var report=Path.Combine(root, ritual ? "rite-walkthrough.txt" : "window-replay.txt");
                 try
                 {
                     if (ritual) await play.RunRiteWalkthroughAsync(args[1..], report);
-                    else await play.RunWindowReplayAsync(args[1..], report);
+                    else await play.RunWindowReplayAsync(coaching ? args[2..] : args[1..], report, coaching);
                     app.Shutdown(0);
                 }
                 catch(Exception ex){File.AppendAllText(report,ex.ToString());app.Shutdown(1);}

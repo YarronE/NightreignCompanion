@@ -68,8 +68,9 @@ internal sealed partial class LivePilotWindow : Window
     private bool _runEndObserved;
     private nint _windowHandle;
 
-    internal LivePilotWindow(bool playMode=false)
+    internal LivePilotWindow(bool playMode=false, CoachPreferences? coachPreferences = null)
     {
+        _coach = new(coachPreferences ?? CoachPreferences.Local());
         Title = "黑夜君临 · 征战助手"; Width = 1420; Height = 940; MinWidth = 1050; MinHeight = 700;
         Background = Palette.Background; Foreground = Palette.Text; FontFamily = new("Microsoft YaHei UI"); WindowStartupLocation = WindowStartupLocation.CenterScreen;
         _settings = LiveSettings.Load();
@@ -148,7 +149,7 @@ internal sealed partial class LivePilotWindow : Window
         Grid.SetRow(tools, 1); center.Children.Add(tools); columns.Children.Add(center);
         var side = new StackPanel();
         side.Children.Add(Text("角色", 15)); _characters.ItemsSource = new[] { "追踪者", "守护者", "铁眼", "女爵", "无赖", "复仇者", "隐士", "执行者", "学者", "送葬者" }; _characters.SelectedItem = _settings.Character;
-        _characters.SelectionChanged += (_, _) => { if (!_editingBuild && _characters.SelectedItem is string character) { _autoRole.IsChecked=false; _settings = _settings with { Character = character, Checklist = null, Opening = null, AutoRole=false, PreferredBuild="", BuildLocked=false }; SaveChoices(); _overlay.Hide(); RenderAdvice(); } }; side.Children.Add(_characters);
+        _characters.SelectionChanged += (_, _) => { if (!_editingBuild && _characters.SelectedItem is string character) { if (character != "铁眼") _coach.Enable(false); _autoRole.IsChecked=false; _settings = _settings with { Character = character, Checklist = null, Opening = null, AutoRole=false, PreferredBuild="", BuildLocked=false }; SaveChoices(); _overlay.Hide(); RenderAdvice(); } }; side.Children.Add(_characters);
         side.Children.Add(BuildExpedition());
         side.Children.Add(Text("武器偏好", 13));
         var families = new[] { new FamilyChoice("", "跟随角色推荐"), new("greatsword", "大剑"), new("colossal_sword", "特大剑"), new("bow", "弓"), new("katana", "刀"), new("staff", "法杖"), new("seal", "圣印记"), new("shield", "盾"), new("dagger","短剑"), new("halberd","戟"), new("colossal_weapon","特大武器"), new("hammer","锤"), new("thrusting_sword","刺剑"), new("greatbow","大弓"), new("great_spear","大矛"), new("spear","矛"), new("heavy_thrusting_sword","重刺剑"), new("greataxe","大斧"), new("straight_sword","直剑"), new("curved_sword","曲剑"), new("great_hammer","大槌"), new("fist","拳头") };
@@ -231,6 +232,7 @@ internal sealed partial class LivePilotWindow : Window
             LeaveRite(); _preparation = Preparation.None; _update = new(); RefreshExpedition();
             _overlay.Hide(); RenderAdvice();
         }
+        RefreshCoachClock();
         if (_busy || _paused) return;
         if (!_capture.TryGetLatestFrame(out var frame) || frame is null)
         { ClearLiveAdvice("等待窗口画面"); if (_capture.LastFault is not null) _status.Text = _capture.LastFault; return; }
@@ -320,15 +322,15 @@ internal sealed partial class LivePilotWindow : Window
     }
     private void ObserveRunBoundary()
     {
+        if (_frame is not { } frame || frame.Target != _boundTarget || _update.FrameRevision != frame.Revision) return;
         var results = _update is { Accepted: true, RawScene: VisionScene.Results, StableScene: VisionScene.Results };
-        var home = _frame is { } frame && frame.Target == _boundTarget &&
-            _home.Observe(frame, _update, _preparation, _mapDirection is { PlayerVisible: true });
+        var home = _home.Observe(frame, _update, _preparation, _mapDirection is { PlayerVisible: true });
         if (results || home)
         {
             if (_runEndObserved) return;
             _runEndObserved = true;
             _workspaceExpired = true;
-            ResetExpedition();
+            ResetExpedition(completed: true);
             ResetOrb();
             _passives.Clear();
             _quote = null;
@@ -345,7 +347,10 @@ internal sealed partial class LivePilotWindow : Window
         else if (_update.Accepted && _update.RawScene == _update.StableScene &&
             (_update.StableScene is VisionScene.Map or VisionScene.Inventory or VisionScene.Loot ||
              _preparation is Preparation.None or Preparation.Quiet && _frame is { } hud && _readings.InField(hud)))
+        {
             _runEndObserved = false;
+            _coach.DismissRecap();
+        }
     }
     private void BindFrameTarget(CaptureIdentity target)
     {
@@ -396,6 +401,16 @@ internal sealed partial class LivePilotWindow : Window
                 _routeState.Text = "已对齐 · 自动随地图开关显示";
             }
             else { if (_gameOverlayMode) PresentGameCard(geometry.ClientBounds, new("地图 · " + _settings.Character, "需要重新校准地图", "当前视图与已确认地标不匹配，路线已隐藏。", _overlayHelp)); else _overlay.Hide(); _routeState.Text = projection.Gaps.FirstOrDefault() ?? "需要重新校准地图"; }
+        }
+        else if (_gameOverlayMode && Coaching(RunSettings()) && _update.MapIsOpen && _update.RawScene == VisionScene.Map)
+        {
+            var card = GameCard(true);
+            if (card.Coach is { Input.Fix: { } fix } decision && !card.Silent)
+            {
+                var visible = decision.Filter(fix).Geometry(frame.Revision);
+                PresentGameCard(geometry.ClientBounds, card, visible.Projection, visible.Marks);
+            }
+            else PresentGameCard(geometry.ClientBounds, card);
         }
         else if (_gameOverlayMode && _update.MapIsOpen && _update.RawScene == VisionScene.Map && _mapDirection is { } direction && (direction.Journey.HasNext || direction.LabelsOnly) && _marks.Count == 0)
         {
@@ -939,7 +954,9 @@ internal sealed partial class LivePilotWindow : Window
         _routeSession = SampleSession.Create(); _marks.Add(new("fixture", new(.5, .5))); ClearMarks();
         Check(_routeSession is null && _marks.Count == 0 && _anchorNode.Visibility == Visibility.Collapsed, "clearing an imported route restores current-view marking mode");
         _owned.Add(new(detail, "主手", "test-slot"));
-        _update = new() { Accepted = true, RawScene = VisionScene.Results, StableScene = VisionScene.Results };
+        _boundTarget = frame.Target;
+        _frame = frame;
+        _update = new() { Accepted = true, FrameRevision = frame.Revision, RawScene = VisionScene.Results, StableScene = VisionScene.Results };
         ObserveRunBoundary();
         Check(_owned.Count == 0 && _calibration is null && _runEndObserved, "actual results state clears prior-outing inventory and geometry once");
         var region = new NormalizedRect(.1, .1, .3, .3);

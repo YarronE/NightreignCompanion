@@ -39,6 +39,7 @@ internal sealed record JourneyNeeds(bool LowHealth, int? Flasks, int? Level, boo
     internal bool HasStoneswordKey { get; init; }
     internal bool PrioritizeGaol { get; init; }
     internal bool PartyKnown { get; init; } = true;
+    internal bool CoachSpending { get; init; }
     internal bool GaolAgreed { get; init; }
     internal int GaolLevel => Solo || !PartyKnown ? 4 : 3;
     internal bool CanTryGaol => HasStoneswordKey && !Recovery && !Urgent && Level >= GaolLevel &&

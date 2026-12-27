@@ -183,11 +183,11 @@ internal sealed partial class LivePilotWindow
             else if (!menu && _host._preparation is not (Preparation.SystemNotice or Preparation.Departure))
             {
                 _lead.Text = equipped ? "可以出击了" : chosen != null ? "核对这组遗物" :
-                    offers.Count == 0 ? "先到圆桌，打开遗物仪式" :
+                    offers.Count == 0 ? "用初始装备就能出发" :
                     draft != null ? "试试" + advice.Active.Spec.Name : "先核对供具";
                 _message.Text = equipped ? "落地后打开地图，先找沿途能拿武器的据点。" :
                     offers.Error.Length > 0 ? offers.Error : chosen != null ? "按槽位对照完整词条，装好再确认。" :
-                    offers.Count == 0 ? "先看供具，再依次停在前 3 槽，助手会根据词条推荐打法。" :
+                    offers.Count == 0 ? "第一次玩，可以点右侧「试走三段」。想先配遗物，再到圆桌打开遗物仪式。" :
                     draft == null ? "在「变更供具」里停一下，看看手里的遗物能装进哪一槽。" :
                     fit!.Supported ? fit.Why : "先用这组遗物过渡，拿到关键武器再调整。";
                 _candidate.Text = !equipped && offers.Pending > 0 ? $"上次还有 {offers.Pending} 件待核对" : "";

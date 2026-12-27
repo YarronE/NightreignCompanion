@@ -69,6 +69,13 @@ internal static class ExpeditionRoute
         var hasGrace = graces.Length > 0;
         var hasTown = close.Any(i => points[i].Kind == PoiKind.Township);
         var levelNow = n.CanLevel && recovery < 0 && hasGrace;
+        // For the first spending lesson, favor a reachable outer camp or ruins
+        // when short on runes. Never create a point or override a chosen end.
+        bool Outer(int i) => points[i].Kind is PoiKind.Camp or PoiKind.Ruins &&
+            LiveJourney.Distance(start, points[i].Position) is > .012 and <= .105 &&
+            (earlyCastles.Length == 0 || !NearCastle(start, points[i].Position, earlyCastles));
+        var gather = n.CoachSpending && needsIncome && !n.Recovery && !shortSupply && !outside &&
+            map.Circle != null && map.Endpoint < 0 && close.Any(Outer);
         var initial = new Path([], start, recovery >= 0 ? Opportunity.Level : Opportunity.None, 0, 0);
         var frontier = new List<Path> { initial };
         var best = initial;
@@ -87,6 +94,7 @@ internal static class ExpeditionRoute
                         points[end].Kind == PoiKind.Evergaol && index != end)) continue;
                     var point = points[index];
                     if (depth == 0 && levelNow && point.Kind != PoiKind.Grace) continue;
+                    if (depth == 0 && gather && !Outer(index)) continue;
                     var distance = LiveJourney.Distance(path.End, point.Position);
                     if (path.Length + distance > maxDistance) continue;
                     if (end >= 0 && index != end && path.Length + distance + LiveJourney.Distance(point.Position, points[end].Position) > maxDistance) continue;

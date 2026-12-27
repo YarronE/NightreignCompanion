@@ -123,6 +123,7 @@ internal sealed partial class LivePilotWindow
             host._update = new() { Accepted = true, RawScene = VisionScene.Unknown, StableScene = VisionScene.Unknown };
             host._settings = new() { Character = "铁眼", Nightlord = "三头野兽" };
             host._frame = Feed(8, 2, 8000);
+            host._update = host._update with { FrameRevision = host._frame.Revision };
             host._readings = readings;
             host.ObserveRunBoundary();
             check(!host._runEndObserved, "a sustained expedition HUD reopens recording without a map or inventory visit");
@@ -147,7 +148,8 @@ internal sealed partial class LivePilotWindow
             Feed(12, 1, 0); var loss = Feed(13, 1, 0);
             check(readings.LevelLossAt == loss.CapturedAt && readings.LevelUpAt == default && readings.FlaskGainAt == default,
                 "a level loss immediately retires positive progress cues");
-            host._update = new() { Accepted = true, RawScene = VisionScene.Results, StableScene = VisionScene.Results };
+            host._frame = loss;
+            host._update = new() { Accepted = true, FrameRevision = loss.Revision, RawScene = VisionScene.Results, StableScene = VisionScene.Results };
             host.ObserveRunBoundary();
             check(host._runEndObserved && host._readings.Runes == null && host._settings.Nightlord == "",
                 "a second results screen clears a HUD-only outing");

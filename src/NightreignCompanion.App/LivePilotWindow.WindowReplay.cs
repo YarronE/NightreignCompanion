@@ -187,7 +187,7 @@ internal sealed partial class LivePilotWindow
     }
 
     private async Task CheckSoloZoomAsync(Image image, BitmapFrame[] images, Func<Func<bool>, string, Task> until,
-        Action<bool, string> check, Action<string> log, string folder)
+        Action<bool, string> check, Action<string> log, string folder, bool coaching)
     {
         await until(() => _preparation == Preparation.Departure && _party.Observed == 1 &&
             !RunSettings().TeamPlay && !CanRecord, "only the departure row establishes a solo expedition");
@@ -209,6 +209,7 @@ internal sealed partial class LivePilotWindow
         check(_owned.Count == 0 && _mapDirection!.Journey.Steps[0].Why.Contains("卢恩") &&
             _mapDirection.Journey.Steps.Any(s => s.Name == "教堂" && s.Why.Contains("单人")),
             "newcomer advice explains the first fight and solo value of the church");
+        if (coaching) await CheckOpeningCoachAsync(until, check, log);
         image.Source = images[3];
         await until(() => _update.StableScene == VisionScene.Inventory &&
             _owned.Any(i => i.SlotId == "list-0" && BuildGuide.Label(i.Weapon) == "铁之眼的弓"),
@@ -251,7 +252,21 @@ internal sealed partial class LivePilotWindow
         RenderInventory();
         check(_mapDirection?.Journey is { NextName: "中毒遗迹", DecisionNeeds.BuildName: "异常弓", DecisionNeeds.CounterGoal: "圣" } &&
             _settings.PreferredBuild == "异常弓", "loss restores both the old first stop and the boss gap before panning");
+        if (coaching) await CheckOpeningMeetingAsync(folder, until, check);
         image.Source = images[4];
+        if (coaching)
+        {
+            await until(() => _mapDirection is { PlayerVisible: false, Mapping.Scale: > 3 } &&
+                GameCard(true).Coach is { Flag: null, Leg: null, Explanation: "" },
+                "a panned map without a player removes the old meeting, route and explanation");
+            Press(_board!, "关闭带练");
+            await until(() => _mapDirection is { PlayerVisible: false, Mapping.Scale: > 3, Journey.HasNext: false },
+                "changing planning mode without a player cannot resurrect the old itinerary");
+            image.Source = images[2];
+            await until(() => _mapDirection is { PlayerVisible: true, Mapping.Scale: 1, Journey.NextName: "中毒遗迹" },
+                "recentring on the player restores a newly computed regular route");
+            image.Source = images[4];
+        }
         await until(() => _mapDirection is { PlayerVisible: false, Mapping.Scale: > 3, Offscreen: true, Journey.NextName: "中毒遗迹" } &&
             GameCard(true).Body.Contains("在图外"), "the zoomed poison route flags its missing first stop without a stale bearing");
         SavePlayPreview(Path.Combine(folder, "window-solo-offscreen.png"));
@@ -325,7 +340,7 @@ internal sealed partial class LivePilotWindow
 
     // WGC integration check. Only captures this process's own WPF
     // fixture. It does not start a game, read a game window or change preferences.
-    internal async Task RunWindowReplayAsync(string[] files, string report)
+    internal async Task RunWindowReplayAsync(string[] files, string report, bool coaching = false)
     {
         File.WriteAllText(report, "Private WGC replay of owner screenshots in a local test window.\n");
         void Log(string s) => File.AppendAllText(report, s + Environment.NewLine);
@@ -380,7 +395,9 @@ internal sealed partial class LivePilotWindow
             while (!condition() && elapsed.Elapsed - start < TimeSpan.FromSeconds(9)) await Task.Delay(100);
             Log($"{scenario} {(elapsed.Elapsed - start).TotalMilliseconds:N0} ms, frame {_frame?.Revision} {_state.Text}, {_status.Text}, {_capture.LastFault}");
             if (!condition()) Log(_preparation + " / " + _relicNotice + " / " + _relicObservation?.Gap + " / " + _capture.Diagnostics + " / " + _update.RawScene + " / " + _update.SelectedWeapon?.DisplayName +
-                " / received frame " + _frame?.Revision);
+                " / received frame " + _frame?.Revision + " / HUD " + ActiveHud + " / usable player " +
+                _lastMapDirection?.PlayerVisible + " / key " + RunSettings().Kit.Contains(StoneswordKey.Name) +
+                " / field " + GameCard(true).Body);
             Check(condition(), scenario);
         }
         string Route() => string.Join(" → ", _mapDirection!.Journey.Steps.Select(s => s.Name + " " + s.Action));
@@ -414,7 +431,7 @@ internal sealed partial class LivePilotWindow
             _status.Text = "本机窗口回放 · 仅核对地图、装备和提示。";
             if (arrival)
             {
-                await CheckArrivalReplayAsync(image, images, Until, Check, Log, Path.GetDirectoryName(report)!);
+                await CheckArrivalReplayAsync(image, images, Until, Check, Log, Path.GetDirectoryName(report)!, coaching);
                 Disconnect();
                 Check(_party.Observed == null && _owned.Count == 0 && _lastMapDirection == null, "disconnect clears the pickup trial");
                 CheckArrivalScales(images, Check);
@@ -422,7 +439,7 @@ internal sealed partial class LivePilotWindow
             }
             if (files.Length == 6)
             {
-                await CheckSoloZoomAsync(image, images, Until, Check, Log, Path.GetDirectoryName(report)!);
+                await CheckSoloZoomAsync(image, images, Until, Check, Log, Path.GetDirectoryName(report)!, coaching);
                 Disconnect();
                 Check(_party.Observed == null && _owned.Count == 0 && _lastMapDirection == null, "disconnect clears the solo trial");
                 return;

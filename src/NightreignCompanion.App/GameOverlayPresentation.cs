@@ -7,6 +7,8 @@ internal enum OverlayCorner { RightTop, LeftTop, RightBottom, LeftBottom }
 internal enum OverlayPlacement { Corner, Map, Equipment, RelicDetail, RelicCandidate, Field }
 internal sealed record GameOverlayCard(string Title, string Body, string Detail, string Help, OverlayPlacement Placement = OverlayPlacement.Corner, double? DetailBottom = null)
 {
+    internal bool Silent { get; init; }
+    internal CoachDecision? Coach { get; init; }
     internal RiteHint? Rite { get; init; }
     internal FieldPin? Pin { get; init; }
     internal JourneyStep[]? Route { get; init; }

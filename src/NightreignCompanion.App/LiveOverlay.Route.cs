@@ -73,6 +73,11 @@ internal sealed partial class LiveOverlay
                 }
                 return;
             }
+            if (card.Coach is { } decision)
+            {
+                DrawCoach(dc, card, decision);
+                return;
+            }
             var route = card.Route!;
             var rect = GameOverlayPresentation.RouteBounds(ActualWidth, ActualHeight, _scale, route.Length);
             if (rect.Width < 120) return;
@@ -104,6 +109,28 @@ internal sealed partial class LiveOverlay
             var divider = h + trim - 102;
             dc.DrawLine(new(Quiet, .5), new(18, divider), new(426, divider));
             CardText(dc, card.Detail, 18, divider + 9, 15, 410, 4, Palette.Text);
+            dc.Pop(); dc.Pop();
+        }
+
+        private void DrawCoach(DrawingContext dc, GameOverlayCard card, CoachDecision decision)
+        {
+            var area = GameOverlayPresentation.RouteBounds(ActualWidth, ActualHeight, _scale, 0);
+            if (area.Width < 120) return;
+            var scale = area.Width / 444;
+            if (_geometry is { IsValid: true } && !_marks.IsDefaultOrEmpty) DrawPath(dc, scale);
+            var color = decision.Priority == CoachPriority.Meeting ? Trail : Lead;
+            var headline = TextHeight(card.Body, 21, 406, 2);
+            var detail = TextHeight(card.Detail, 16, 406, 2);
+            var height = 50 + headline + (detail > 0 ? 7 + detail : 0);
+            dc.PushTransform(new TranslateTransform(area.Left, area.Bottom - height * scale));
+            dc.PushTransform(new ScaleTransform(scale, scale));
+            dc.PushOpacity(_opacity);
+            dc.DrawRoundedRectangle(Ink, new Pen(Palette.Line, 1), new(0, 0, 444, height), 8, 8);
+            dc.DrawRectangle(color, null, new(0, 15, 3, height - 30));
+            dc.Pop();
+            CardText(dc, card.Title, 17, 10, 14, 406, 1, Quiet);
+            CardText(dc, card.Body, 17, 33, 21, 406, 2, color);
+            if (detail > 0) CardText(dc, card.Detail, 17, 40 + headline, 16, 406, 2, Palette.Text);
             dc.Pop(); dc.Pop();
         }
 
@@ -192,7 +219,23 @@ internal sealed partial class LiveOverlay
                 var point = points[i];
                 if (!area.Contains(point)) continue;
                 var landmark = _marks[i].LandmarkOnly;
-                var tint = landmark ? Quiet : i == 1 ? Lead : Trail;
+                var meeting = _marks[i].Meeting;
+                var tint = meeting ? Trail : landmark ? Quiet : i == 1 ? Lead : Trail;
+                if (meeting)
+                {
+                    var pole = new Point(point.X - 7 * size, point.Y - 4 * size);
+                    var top = new Point(pole.X, pole.Y - 27 * size);
+                    dc.DrawLine(new Pen(Ink, 6 * size), pole, top);
+                    dc.DrawLine(new Pen(Trail, 3 * size), pole, top);
+                    var flag = new StreamGeometry();
+                    using (var path = flag.Open())
+                    {
+                        path.BeginFigure(top, true, true);
+                        path.LineTo(new(top.X + 22 * size, top.Y + 7 * size), true, false);
+                        path.LineTo(new(top.X, top.Y + 15 * size), true, false);
+                    }
+                    dc.DrawGeometry(Trail, new Pen(Ink, size), flag);
+                }
                 var r = (i == 1 && !landmark ? 10 : 8) * size;
                 if (i == 1 && !landmark)
                 {

@@ -12,7 +12,7 @@ internal sealed partial class LivePilotWindow
     // The fixture feeds captured screens into the ordinary WGC loop. All
     // counterfactual gear, levels and key removals are local to this run.
     private async Task CheckArrivalReplayAsync(Image image, BitmapFrame[] frames, Func<Func<bool>, string, Task> until,
-        Action<bool, string> check, Action<string> log, string folder)
+        Action<bool, string> check, Action<string> log, string folder, bool coaching)
     {
         _settings = _settings with { Temporary = true };
         ApplyOpening(new("铁眼", "三头野兽", "", false, null));
@@ -68,6 +68,7 @@ internal sealed partial class LivePilotWindow
         log(first.Body + " / " + first.Readiness + " / " + first.Detail);
         check(first.Body.Contains("钥匙") && first.Readiness.Contains("3级") && first.Detail.Contains("4级") &&
             _mapDirection!.Journey.Steps.All(s => s.Name != "封印监牢"), "the key is held in reserve while underlevelled");
+        if (coaching) await CheckCoachReplayAsync(folder, until, check, log);
         SaveRouteProof(folder, "held");
         image.Source = frames[12];
         await until(() => _update.StableScene == VisionScene.Inventory &&
@@ -79,7 +80,10 @@ internal sealed partial class LivePilotWindow
         image.Source = frames[11];
         await until(() => _mapDirection is { Task.Heading: "大教堂", Journey.DecisionNeeds.HasStoneswordKey: true },
             "reopening the same map retains the key after the equipment view");
-        check(_mapDirection?.Journey.DecisionNeeds?.HasWeapon == false && SetOwnedPosition("list-0", "主手"),
+        check(_mapDirection?.Journey.DecisionNeeds?.HasWeapon == false,
+            "inspecting the physical slot alone cannot confirm the attack option");
+        if (coaching) await CheckConfirmedBowAsync(until, check);
+        else check(SetOwnedPosition("list-0", "主手"),
             "simulation explicitly confirms the starter bow as primary after inspecting its slot");
         var before = _frame!.Revision;
         _carried.Dismiss(StoneswordKey.Name);
@@ -116,15 +120,16 @@ internal sealed partial class LivePilotWindow
             _mapDirection.Journey.Steps.All(s => _mapDirection.Journey.Circle!.Contains(s.Point)),
             "simulated level five with starter bow and one key routes to one in-circle prison");
         log(string.Join(" > ", _mapDirection.Journey.Steps.Select(s => s.Name)));
-        saveMissing();
-        saveSearched();
-        SaveRouteProof(folder, "simulated-ready", true);
+        // PNG encoding can outlive the captured pose. Keep the real expiry
+        // checks active and defer encoding until both outdoor actions are done.
+        var saveReady = PrepareRouteProof(folder, "simulated-ready", true);
         // Reuse the outdoor HUD to exercise both actions after closing the
         // map. The chest outcome and age in this branch are counterfactual.
         var prepared = _mapDirection!;
         _lastMapDirection = _mapDirection = searchPlan;
         _carried.Dismiss(StoneswordKey.Name);
         SetRun(_settings with { Kit = _settings.Kit.Remove(StoneswordKey.Name) });
+        log($"Before closing: age={(ObservationTime - _frame.CapturedAt).TotalSeconds:F2}s, player={_lastMapDirection?.PlayerVisible}, boundary={_lastMapDirection?.NeedsBoundary}, chest={WaypointCoach.RecentChest(searchPlan, ObservationTime)?.Name}");
         image.Source = frames[10];
         await until(() => ActiveHud && FieldChest(RunSettings()) is { Missed: false, Name: "大教堂" },
             "closing the map retains access to the last nearby great church");
@@ -153,6 +158,9 @@ internal sealed partial class LivePilotWindow
             GameCard(true).Placement == OverlayPlacement.Field && GameCard(true).Body.Contains("石剑钥匙") && GameCard(true).Detail.Contains("监牢"),
             "correcting a missed pickup outdoors cannot restore obsolete geometry");
         var confirmProof = PrepareRouteProof(folder, "simulated-report", true);
+        saveMissing();
+        saveSearched();
+        saveReady();
         closedProof();
         confirmProof();
         _lastMapDirection = prepared;
@@ -209,6 +217,11 @@ internal sealed partial class LivePilotWindow
             "reopening the map after losing the holy bow restores the separate matchup gap");
         SetRun(_settings with { LevelOverride = null, PreferredBuild = "", Kit = [] });
         _carried = new(); // Test the dim field cell independently of the earlier inventory and pickup.
+        if (coaching)
+        {
+            ChangeCoach(true);
+            _showGladiusNotes = true;
+        }
         image.Source = frames[13];
         await until(() => ActiveHud && _readings.Level == 1 && _readings.RecentRunes(_frame!.CapturedAt, 1) == 0 &&
             _lastMapDirection is { PlayerVisible: false } && GameCard(true).Pin == null,
@@ -217,6 +230,8 @@ internal sealed partial class LivePilotWindow
             "two dim quick-slot readings establish possession without a map, toast or inventory selection");
         check(!GameCard(true).Body.Contains("监牢") && !GameCard(true).Detail.Contains("优先看圈内"),
             "a respawn takes precedence over a newly visible key");
+        if (coaching) check(GameCard(true).Coach is { Priority: CoachPriority.Recovery, Leg: null, Flag: null },
+            "the actual replayed loss clears coaching geometry and outranks pinned notes");
         image.Source = frames[14];
         await until(() => _update.StableScene == VisionScene.Results && _owned.Count == 0 &&
             _lastMapDirection == null && RunSettings().Kit.Count == 0, "the results screen clears the route, simulation and carried key");
@@ -305,7 +320,8 @@ internal sealed partial class LivePilotWindow
         if (simulated) scene = scene with { Title = scene.Placement == OverlayPlacement.Field
             ? "推演 · " + scene.Title.Replace("上次 · ", "") : "推演   /   " + scene.Title };
         if (_update.StableScene == VisionScene.Inventory) scene = scene with { Placement = OverlayPlacement.Equipment };
-        var overlay = _mapDirection?.Geometry(_frame.Revision);
+        var shown = scene.Coach is { } focus ? focus.Input.Fix is { } fix ? focus.Filter(fix) : null : _mapDirection;
+        var overlay = shown?.Geometry(_frame.Revision);
         var drawing = new LiveOverlay.LiveOverlayDrawing();
         drawing.Update(overlay?.Projection, overlay?.Marks ?? [], null, scene, _settings.OverlayScale, _settings.OverlayOpacity, _settings.OverlayCorner);
         int w = _frame.Width, h = _frame.Height;

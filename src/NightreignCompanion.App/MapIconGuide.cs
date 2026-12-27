@@ -13,6 +13,8 @@ internal sealed class MapIconGuide
     internal ImmutableArray<HeaderTemplate> Controls => _profile.MapControls is { Length: 2 } pair ? [.. pair] : [];
     internal sealed record Direction(NormalizedPoint Player, NormalizedPoint Destination, LiveJourney Journey)
     {
+        internal bool Coaching { get; init; }
+        internal JourneyPoi? Meeting { get; init; }
         internal MapViewLandmarks.Transform Mapping { get; init; } = new(1, 0, 0);
         public double Zoom { get; init; }
         internal MapViewLandmarks? Reference { get; init; }
@@ -137,6 +139,14 @@ internal sealed class MapIconGuide
         {
             var marks = ImmutableArray.CreateBuilder<LiveMark>();
             marks.Add(new(PlayerVisible ? "当前位置" : "", Player, Hidden: !PlayerVisible));
+            if (Meeting is { } meet)
+            {
+                var flag = Mapping.Apply(meet.Position);
+                var visible = MapViewLandmarks.Panel.Contains(flag);
+                if (visible) marks.Add(new(meet.Kind == PoiKind.Destination ? "集合" : "集合 · " + meet.Name,
+                    flag, LandmarkOnly: true, Meeting: true));
+                return (new(visible, [], [], revision), marks.ToImmutable());
+            }
             if (LabelsOnly)
             {
                 foreach (var step in PreviousStops.Where(s => s.Index >= 0))
@@ -149,7 +159,7 @@ internal sealed class MapIconGuide
                 return (new(marks.Count > 1, [], [], revision), marks.ToImmutable());
             }
             foreach (var step in Journey.Steps) marks.Add(new(step.Name, Mapping.Apply(step.Point)));
-            if (Task is { Alternative: >= 0 } tip && !Journey.Steps.Any(s => s.Index == tip.Alternative))
+            if (!Coaching && Task is { Alternative: >= 0 } tip && !Journey.Steps.Any(s => s.Index == tip.Alternative))
             {
                 var option = Journey.Points[tip.Alternative];
                 var location = Mapping.Apply(option.Position);

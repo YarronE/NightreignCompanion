@@ -49,7 +49,7 @@ internal sealed partial class LivePilotWindow
             if (selectGameOnly)
             {
                 var games = WindowCatalog.Enumerate().Where(IsAutoGameWindow).ToArray();
-                if (games.Length != 1) { ShowOverlaySettings(); _status.Text = games.Length == 0 ? (_board is null ? "请先启动游戏，再点击进入游戏叠加。" : "未找到游戏窗口。启动后点「连接游戏」，也可以先用本机地图推演。") : "检测到多个游戏窗口，请先明确选择后再进入叠加。"; return false; }
+                if (games.Length != 1) { ShowOverlaySettings(); _status.Text = games.Length == 0 ? (_board is null ? "请先启动游戏，再点击进入游戏叠加。" : "还没连接游戏。可以先试走三段，或在游戏启动后点「连接游戏」。") : "检测到多个游戏窗口，请先明确选择后再进入叠加。"; return false; }
                 _windows.ItemsSource = games; _windows.SelectedItem = games[0];
             }
             await ConnectAsync();
@@ -65,7 +65,13 @@ internal sealed partial class LivePilotWindow
     {
         if (!_gameOverlayMode) return;
         _gameOverlayEnabled = !_gameOverlayEnabled;
-        if (!_gameOverlayEnabled) _overlay.Hide(); else FollowGameOverlay();
+        if (!_gameOverlayEnabled)
+        {
+            _coach.Interrupt();
+            _coachView = null;
+            _overlay.Hide();
+        }
+        else FollowGameOverlay();
     }
     internal void ShowOverlaySettings()
     {
@@ -116,6 +122,7 @@ internal sealed partial class LivePilotWindow
     { _gameOverlayMode = false; _gameOverlayEnabled = true; _overlayWasUnavailable = false; _overlayResumeBlocked = false; _overlayTarget = null; _overlayFollow.Stop(); _overlay.Hide(); }
     private void PresentGameCard(PhysicalRect bounds, GameOverlayCard card, GeometryProjection? projection = null, ImmutableArray<LiveMark> marks = default)
     {
+        if (card.Silent) { _overlay.Hide(); return; }
         if (card.Placement == OverlayPlacement.Corner)
         {
             if (_update.MapIsOpen) card = card with { Placement = OverlayPlacement.Map };
@@ -136,7 +143,8 @@ internal sealed partial class LivePilotWindow
 
     private string BudgetLine(LiveSettings opt, DateTimeOffset at)
     {
-        if (!_autoRunes || opt.LevelOverride != null || _readings.Level is not { } level ||
+        if (!_autoRunes || opt.LevelOverride != null || opt.Kit.Contains(BuildGuide.Materials[2]) ||
+            _coach.Corrected && Coaching(opt) || _readings.Level is not { } level ||
             _readings.RecentRunes(at, level) is not { } amount) return "";
         var summary = $"Lv.{level}   ·   {amount:N0} 卢恩";
         if (_readings.Flasks is { } flask && (at - _readings.FlasksAt).TotalSeconds is >= 0 and <= 4)
@@ -206,6 +214,9 @@ internal sealed partial class LivePilotWindow
         if (!fresh) return new("已连接游戏 · " + role, "等待当前画面识别", "旧武器建议与地图连线已隐藏。", _overlayHelp);
         if (_update.RawScene != _update.StableScene) return new("已连接游戏 · " + role, "正在切换界面", "等待地图或物品界面稳定。", _overlayHelp);
         if (_update.StableScene == VisionScene.Relics) return RelicCard();
+        if (Coaching(settings) && (_update.StableScene is VisionScene.Map or VisionScene.Gameplay or VisionScene.Results ||
+            _update.StableScene == VisionScene.Unknown && _preparation is Preparation.None or Preparation.Quiet))
+            return CoachingView(settings) is { } decision ? CoachCard(decision) : new("", "", "", _overlayHelp) { Silent = true };
         if (_marks.Count == 0 && FieldStatus(settings) is { } field) return field;
         if (_update.StableScene == VisionScene.Unknown)
         {
@@ -227,6 +238,9 @@ internal sealed partial class LivePilotWindow
             }
             if (_preparation is Preparation.Roundtable or Preparation.Facilities)
             {
+                if (Coaching(settings) && settings.Opening == null && settings.Checklist == null)
+                    return new("铁眼 · " + _party.PartyLabel, "拿上初始弓就能出发",
+                        "落地后开图，看手里的卢恩够不够升一级。", _overlayHelp);
                 var build = BuildGuide.Rank(settings, []);
                 var boss = build.Nightlord.Length > 0 ? build.Nightlord : "夜王待定";
                 var party = _party.PartyLabel;

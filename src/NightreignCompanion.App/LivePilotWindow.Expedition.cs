@@ -117,6 +117,7 @@ internal sealed partial class LivePilotWindow
 
     private void AcceptReadings(RunReadings next)
     {
+        ObserveCoach(next);
         // A confirmed level loss can move the player to a respawn point.
         // Keep the landmark reference and kit, invalidate only the position.
         if (_readings.Level is { } before && next.Level < before)
@@ -136,8 +137,12 @@ internal sealed partial class LivePilotWindow
         if (RunSettings().Nightlord != GladiusPractice.Nightlord) _showGladiusNotes = false;
     }
 
-    private void ResetExpedition()
+    private void ResetExpedition(bool completed = false)
     {
+        if (completed) _coach.Finish(); else _coach.Reset();
+        _coachView = null;
+        _lastInjury = default;
+        _journeyRevision++;
         _expeditionRevision++;
         _confirmedKeyAt = default;
         _verifiedRiteRole = "";
@@ -189,7 +194,7 @@ internal sealed partial class LivePilotWindow
         _suggestion.Text = advice.Label + " · " + settings.Character + " / " + active.Spec.Name;
         _loadout.Text = advice.Matchup + "\n" + advice.PivotNote + active.Evidence + "\n" + advice.CostNote + active.Spec.Tactic;
         var plan = _mapDirection?.Journey ?? _fieldJourney;
-        _itinerary.Text = plan is { HasNext: true } ? plan.Objective + "\n" + string.Join(" → ", plan.Steps.Select(s => s.Name)) : "";
+        _itinerary.Text = !Coaching(settings) && plan is { HasNext: true } ? plan.Objective + "\n" + string.Join(" → ", plan.Steps.Select(s => s.Name)) : "";
         _itinerary.Visibility = _itinerary.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
         _buildWhy.Text = string.Join("\n", advice.Ranked.Select((o, i) => (i + 1) + "  " + o.Spec.Name + " · " + o.Evidence +
             (advice.Counter.Length > 0 && o.Spec.Affinity == advice.Counter ? " · 针对夜王" : ""))) +

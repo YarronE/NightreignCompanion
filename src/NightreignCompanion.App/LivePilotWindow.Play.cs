@@ -320,7 +320,8 @@ internal sealed partial class LivePilotWindow
                 }
             };
             SetDock(card, Dock.Right); Children.Add(card);
-            right.Children.Add(Pair(Field("角色", _role), Pair(Field("夜王", _boss), Field("人数", _partySize), 158), 116));
+            InstallCoaching(right);
+            right.Children.Add(Pair(Field("角色", _role), Pair(Field("夜王", _boss), Field("人数", _partySize), 150), 110));
             _levelField = Field("等级", _level);
             right.Children.Add(Pair(Field("开局倾向", _branch), _levelField, 244));
             _lockBuild.Click += (_, _) => _host.SetRun(_host._settings with
@@ -464,7 +465,14 @@ internal sealed partial class LivePilotWindow
                 _host.ReplanCurrentFrame(); _host.RefreshExpedition();
                 _host._status.Text = change.Journey.Circle is { Manual: true } ? "已限定手标范围。新安全圈排除它时会自动放弃。" : "已恢复自动识别圈线。";
             };
-            _map.Picked += (p, end) => { if (end) host.PickEndpoint(p); };
+            _map.Picked += (p, end) =>
+            {
+                if (!end) return;
+                if (host.Coaching(host.RunSettings()) && host._coach.Owner != GuideOwner.Companion)
+                    host.MeetFriend(_coachControls.Shown, p);
+                else if (!host.Coaching(host.RunSettings()) || host.CurrentCoach(_coachControls.Shown, out _))
+                    host.PickEndpoint(p);
+            };
             InstallSelectors();
         }
         private readonly Stack<string> _added = [];
@@ -684,7 +692,7 @@ internal sealed partial class LivePilotWindow
             _message.Visibility = _message.Text.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
         }
 
-        private void ShowPath(MapIconGuide.Direction dir, PixelFrame frame)
+        private void ShowPath(MapIconGuide.Direction dir, PixelFrame frame, CoachDecision? coaching = null)
         {
             _emptyHost.Visibility = Visibility.Collapsed;
             _mapText.Visibility = Visibility.Visible;
@@ -693,7 +701,15 @@ internal sealed partial class LivePilotWindow
             {
                 _map.ShowFrame(Bitmap(frame)); _painted = (frame.Target, frame.Revision);
             }
-            _map.ShowPlan(dir, frame.Revision);
+            _map.ShowPlan(dir, frame.Revision, coaching);
+            if (coaching != null)
+            {
+                var friend = _host._coach.Owner != GuideOwner.Companion;
+                _mapText.Text = !dir.PlayerVisible ? "缩小地图找到自己" : friend ? "右键标集合点   ·   蓝旗只在本机显示" :
+                    "右键选终点   ·   连线只表示方位";
+                _mapText.ToolTip = "滚轮缩放，中键拖动或双击复原。";
+                return;
+            }
             _mapText.Text = dir.ViewLabel + "    ·    " + (dir.PlayerVisible ? "右键选终点" : "预览中，未定位玩家") +
                 "    ·    滚轮缩放，双击复原。连线表示停靠顺序。";
             _mapText.ToolTip = $"{dir.Journey.Points.Length} 个地点，中键拖动。" +
@@ -734,11 +750,14 @@ internal sealed partial class LivePilotWindow
             var gear = ExpeditionBuild.Loadout(advice, held, opt.CurrentLevel);
             _tactic.Text = gear.Length > 0 && (held.Length > 1 || advice.Active.HasKey || advice.Temporary)
                 ? gear : advice.Active.Spec.Tactic;
+            var coaching = _host.Coaching(opt);
+            var decision = coaching ? replay?.Coach ?? _host.CoachingView(opt) : null;
+            if (coaching && decision?.Input.Map != true) direction = null;
             _shown = direction;
             _chest = direction == null ? _host.FieldChest(opt) : null;
             SetPhase(direction == null && (!_host._connected && replay == null || _host._update.StableScene == VisionScene.Relics ||
                 _host._preparation is Preparation.Title or Preparation.Roundtable or Preparation.Facilities or Preparation.Departure or Preparation.SystemNotice), advice);
-            if (direction != null && _host._frame is { } frame) ShowPath(direction, frame);
+            if (direction != null && _host._frame is { } frame) ShowPath(direction, frame, decision);
             else ShowLoadout(advice, opt, replay);
             var journey = direction?.Journey ?? _host._fieldJourney;
             var visible = direction is { ActionIndex: >= 0, PlayerVisible: true };
@@ -779,6 +798,7 @@ internal sealed partial class LivePilotWindow
                 _why.Text = chest.Missed ? "已跳过这个宝箱。后来找到钥匙仍可补记。" :
                     "拾取提示会自动更新。没找到或漏读时可在这里记录。";
             }
+            if (RenderCoach(opt, decision, coaching, key)) return;
             var routeKey = journey is null ? "" : journey.Objective + "/" + journey.Readiness + "/" + string.Join("|", journey.Steps.Select(s => (direction?.StopLabel(s) ?? s.Name) + s.Action + s.Guidance));
             if (routeKey == _stopsKey) return;
             _stopsKey = routeKey;

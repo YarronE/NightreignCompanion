@@ -12,8 +12,16 @@ internal sealed partial class LivePilotWindow
 
     private static void CheckCoaching(Action<bool, string> check)
     {
-        var window = new LivePilotWindow(true);
-        try { window.CheckReadiness(check); }
+        var window = new LivePilotWindow(true, coachPreferences: new(null));
+        try
+        {
+            window.CheckReadiness(check);
+            window.CheckGuidance(check);
+            window.CheckGuidanceReset(check);
+            CheckSavedAssistance(check);
+            CheckPractice(check);
+            CheckCoachBoard(check);
+        }
         finally { window.Close(); }
     }
 
@@ -40,6 +48,17 @@ internal sealed partial class LivePilotWindow
             foreach (int y in new[] { 30, 42, 54 }) { Dot(111, y); Dot(111, y + 1); }
             for (int y = 35; y < 53; y++) for (int x = 1120; x < 1124; x++) Dot(x, y);
             return pixels;
+        }
+        internal CoachMoment MapMoment(LiveJourney? basis = null, NormalizedPoint? player = null)
+        {
+            var here = player ?? Here;
+            var shown = new MapIconGuide.Direction(here, here, basis ?? Map)
+            {
+                ReferencePlayer = here, LastPlayerAt = Now, CircleAt = Now
+            };
+            host._mapDirection = host._lastMapDirection = shown.Plan(host.JourneyState(host._frame!, host._document!), Now);
+            var m = host.Moment(host.RunSettings(), host._frame!, host._document!, Now, true);
+            return m;
         }
         internal LiveOwned Item(string position, string family = "bow") =>
             new(new ObservedWeapon { Target = Target, CatalogId = "synthetic-" + family, AliasVerified = true,
@@ -84,7 +103,7 @@ internal sealed partial class LivePilotWindow
             _party = new() { ManualTeam = party };
             _owned.Clear();
             if (hand.Length > 0) _owned.Add(sim.Item(hand));
-            var needs = sim.Feed(level, flasks, level == 2 ? 9000 : null);
+            var needs = sim.Feed(level, flasks, level == 2 ? 11302 : null);
             var route = sim.Map.Advance(OutingFixture.Here, needs, sim.Now);
             var prison = route.Steps.Any(s => s.Name == "封印监牢");
             var expected = party == false && level == 4 && flasks == 4 && hand == "主手";

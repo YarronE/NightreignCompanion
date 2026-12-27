@@ -118,7 +118,7 @@ internal sealed record LiveOwned(ObservedWeapon Weapon, string Position, string?
         Techniques = present ? Techniques.Add(technique) : Techniques.Remove(technique)
     };
 }
-internal sealed record LiveMark(string Name, NormalizedPoint Point, bool Hidden = false, bool LandmarkOnly = false);
+internal sealed record LiveMark(string Name, NormalizedPoint Point, bool Hidden = false, bool LandmarkOnly = false, bool Meeting = false);
 
 /// <summary>Small local landmark patches exist only in RAM. No captured pixels are persisted.</summary>
 internal sealed class MapPatchTracker

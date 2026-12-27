@@ -15,6 +15,7 @@ internal sealed record RunReadings
     private int? RunesLevel { get; init; }
     private bool CandidateHud { get; init; }
     internal bool HudConfirmed { get; init; }
+    internal bool BelongsTo(CaptureIdentity source) => Source == source;
     internal bool InField(PixelFrame frame) => HudConfirmed && frame.Target == Source && frame.Revision == Revision && frame.CapturedAt == At;
     internal int? RecentRunes(DateTimeOffset at, int? level) => level != null && RunesLevel == level &&
         (at - RunesAt).TotalSeconds is >= 0 and <= 4 ? Runes : null;

@@ -25,6 +25,7 @@ internal sealed class ExpeditionMap : Viewbox
         Visibility = Visibility.Collapsed
     };
     private MapIconGuide.Direction? _shown;
+    private CoachDecision? _coaching;
     private NormalizedPoint? _circleCenter;
     private bool _drawing;
     internal readonly Button Mark = new() { Content = "手标圈线" };
@@ -128,7 +129,7 @@ internal sealed class ExpeditionMap : Viewbox
         _image.Source = source;
         if (source is null) ResetViewport();
     }
-    internal void ShowPlan(MapIconGuide.Direction? direction, long revision)
+    internal void ShowPlan(MapIconGuide.Direction? direction, long revision, CoachDecision? coaching = null)
     {
         if (direction is not { PlayerVisible: true } || !ReferenceEquals(_shown?.Reference, direction.Reference))
         {
@@ -139,6 +140,7 @@ internal sealed class ExpeditionMap : Viewbox
         var changed = _shown == null || direction == null || !ReferenceEquals(_shown.Reference, direction.Reference)
             || MapViewLandmarks.Different(_shown.Mapping, direction.Mapping);
         _shown = direction;
+        _coaching = coaching;
         _revision = revision;
         if (changed && _lens.Scale > 1) ResetViewport();
         else Paint();
@@ -182,6 +184,7 @@ internal sealed class ExpeditionMap : Viewbox
             _ink.Update(null, [], null, null, 1, 1, OverlayCorner.LeftTop);
             return;
         }
+        if (_coaching != null) original = _coaching.Filter(original);
         var t = original.Mapping;
         var player = _lens.Apply(original.Player);
         var direction = original with
@@ -192,7 +195,7 @@ internal sealed class ExpeditionMap : Viewbox
         };
         var geometry = direction.Geometry(_revision);
         var card = new GameOverlayCard("", "", "", "", OverlayPlacement.Map)
-            { Route = [.. direction.Journey.Steps], Boundary = direction.ProjectedBoundary };
+            { Route = [.. direction.Journey.Steps], Boundary = _coaching is { Input.Located: false } ? null : direction.ProjectedBoundary };
         _ink.Update(geometry.Projection, geometry.Marks, null, card, 1, 1, OverlayCorner.LeftTop);
     }
 }

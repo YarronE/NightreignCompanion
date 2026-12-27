@@ -97,13 +97,16 @@ internal sealed partial class LivePilotWindow
             manual.Intent.Objective != NightreignCompanion.Core.PlanningObjective.PreferredWeapon ? manual.Intent.TargetTag : "",
         Character = !_settings.AutoRole ? _settings.Character : _inferredRole.Length > 0 ? _inferredRole :
             _settings.PreferredBuild.Length == 0 && _settings.Opening == null && _settings.Checklist == null &&
-            _verifiedRiteRole.Length > 0 ? _verifiedRiteRole : _settings.Character,
+            _verifiedRiteRole.Length > 0 ? _verifiedRiteRole :
+            _coach.Enabled && _settings.PreferredBuild.Length == 0 && _settings.Opening == null && _settings.Checklist == null
+                ? "铁眼" : _settings.Character,
         PassiveNames = _passives.Where(p => p.Target == _boundTarget).SelectMany(p => p.Effects).Select(ItemCatalog.Normalize)
             .ToImmutableHashSet(StringComparer.Ordinal)
     });
 
-    private JourneyNeeds JourneyState(PixelFrame frame, OcrDocument document, RunReadings? observed = null)
+    private JourneyNeeds JourneyState(PixelFrame frame, OcrDocument document, RunReadings? observed = null, DateTimeOffset? at = null)
     {
+        var now = at ?? frame.CapturedAt;
         var session = !_workspaceExpired && _lastWorkspaceDocument is { SourceMode: "manual" } manual ? manual : null;
         var read = observed ?? _readings;
         var opt = RunSettings(read);
@@ -112,17 +115,19 @@ internal sealed partial class LivePilotWindow
         var build = advice.Active;
         var hasPreferred = build.HasFamily || !_manualInventoryInvalid &&
             session?.Inventory.Any(item => ExpeditionBuild.Family(item.WeaponFamily) == build.Spec.Family) == true;
-        var level = opt.LevelOverride ?? ((frame.CapturedAt - read.LevelAt).TotalSeconds is >= 0 and <= 90 ? read.Level : null) ?? session?.Player.Level;
-        var flasks = ((frame.CapturedAt - read.FlasksAt).TotalSeconds is >= 0 and <= 20 ? read.Flasks : null) ?? session?.Player.Flasks;
+        var level = opt.LevelOverride ?? ((now - read.LevelAt).TotalSeconds is >= 0 and <= 90 ? read.Level : null) ?? session?.Player.Level;
+        var flasks = ((now - read.FlasksAt).TotalSeconds is >= 0 and <= 20 ? read.Flasks : null) ?? session?.Player.Flasks;
         var hasWeapon = ExpeditionBuild.HasAttack(here, level) ||
             here.Length == 0 && !_manualInventoryInvalid && session?.Inventory.Any(i =>
                 i is { Confirmed: true, IsPoolOnly: false, Position: NightreignCompanion.Core.EquipmentPosition.MainHand } &&
                 ExpeditionBuild.AttackFamily(i.WeaponFamily)) == true;
         var needs = JourneyNeeds.FromBuild(opt, advice, hasWeapon, hasPreferred, level, flasks,
-            HudHasHealthDeficit(frame), session?.Player.Upgrade > 0, ReserveReached(DateTimeOffset.UtcNow));
-        var runes = opt.LevelOverride == null && !needs.CanLevel && _autoRunes ? read.RecentRunes(frame.CapturedAt, level) : null;
+            HudHasHealthDeficit(frame) || Coaching(opt) && (now - _lastInjury).TotalSeconds is >= 0 and <= 4,
+            session?.Player.Upgrade > 0, ReserveReached(at ?? ObservationTime));
+        var runes = opt.LevelOverride == null && !needs.CanLevel && _autoRunes && read.BelongsTo(frame.Target) &&
+            !(_coach.Corrected && Coaching(opt)) ? read.RecentRunes(now, level) : null;
         bool estimated = RuneBudget.EstimateGap(level, runes) == 0;
-        return needs with { Runes = runes, EstimatedLevel = estimated, CanLevel = needs.CanLevel || estimated };
+        return needs with { CoachSpending = Coaching(opt), Runes = runes, EstimatedLevel = estimated, CanLevel = needs.CanLevel || estimated };
     }
 
     // Only accept an empty dark stretch inside a bordered HP bar, above a visible FP bar.
