@@ -7,8 +7,39 @@ namespace NightreignCompanion.App;
 internal sealed record WaypointNote(string Heading, string Action, string Branch, string Reason,
     int Alternative = -1, string Label = "", int Searched = -1);
 
+// The site itself remains identifiable for a short report after the
+// geometry has expired. No bearings, player position or waypoints here.
+internal sealed record ChestRecall(int Index, string Name, bool GreatChurch, bool Missed,
+    DateTimeOffset ObservedAt)
+{
+    internal string Task => Missed ? "没找到钥匙，跳过监牢" : WaypointCoach.SearchAction(GreatChurch);
+    internal string FollowUp(bool canLevel)
+    {
+        var fallback = GreatChurch ? "路过要塞再搜顶层" : "路过大教堂再搜祭坛后";
+        return Missed ? (canLevel ? "有卢恩先去赐福升级。" : "") + fallback + "。" :
+            (canLevel ? "没找到就先去赐福升级，" : "没找到就走，") + fallback + "。";
+    }
+}
+
 internal static class WaypointCoach
 {
+    internal static string SearchAction(bool greatChurch) => (greatChurch ? "祭坛后" : "顶层") + "开宝箱找石剑钥匙";
+
+    internal static ChestRecall? RecentChest(MapIconGuide.Direction last, DateTimeOffset now)
+    {
+        if (!last.PlayerVisible || last.NeedsBoundary || last.Journey.Returning ||
+            (now - last.LastPlayerAt).TotalSeconds is < 0 or > 30) return null;
+        var plan = last.Journey;
+        if (plan.Circle?.Contains(last.ReferencePlayer) == false) return null;
+        var failed = plan.SearchedHere(last.ReferencePlayer);
+        var id = plan.Nearby(last.ReferencePlayer);
+        if (id < 0) id = failed;
+        if (id < 0 || plan.Points[id].Kind is not (PoiKind.GreatChurch or PoiKind.Fort) ||
+            plan.Circle?.Contains(plan.Points[id].Position) == false ||
+            id != failed && plan.DecisionNeeds is not { Urgent: false, Recovery: false, HasStoneswordKey: false }) return null;
+        return new(id, plan.Points[id].Name, plan.Points[id].Kind == PoiKind.GreatChurch, id == failed, last.LastPlayerAt);
+    }
+
     internal static int Alternative(LiveJourney plan, NormalizedPoint here, int local, params PoiKind[] kinds)
     {
         if (plan.Circle == null || !plan.Circle.Contains(here)) return -1;
@@ -120,7 +151,7 @@ internal static class WaypointCoach
                         routeIncludes ? "用钥匙开启挑战。先看圈线和剩余药量。" : "监牢不在当前路线上，先按计划走。";
                     var heading = next != null && plan.Points[next.Index].Kind == PoiKind.Grace && levelUp != ""
                         ? "钥匙已拿，先去赐福" : "已拿到石剑钥匙";
-                    return new(point.Name, heading, after + (levelUp != "" ? "  ·  " + levelUp : ""), explanation,
+                    return new(point.Name, heading, after + (next != null && plan.Points[next.Index].Kind == PoiKind.Grace && levelUp != "" ? "  ·  " + levelUp : ""), explanation,
                         !n.CanTryGaol ? prison : -1, n.Level < n.GaolLevel ? $"建议{n.GaolLevel}级后" : "整备后");
                 }
                 bool church = point.Kind == PoiKind.GreatChurch;
@@ -134,7 +165,7 @@ internal static class WaypointCoach
                         ? "没找到就去赐福，再搜" + (plan.Points[follow.Index].Kind == PoiKind.Fort ? "要塞顶层" : "大教堂祭坛后")
                     : other >= 0 ? "没找到就去 " + To(other) + (plan.Points[other].Kind == PoiKind.Fort ? "顶层" : "祭坛后")
                     : next != null ? "没找到就走  " + Here(next.Point, next.Name) : "没找到就走，别在圈边等";
-                return new(point.Name, (church ? "祭坛后" : "顶层") + "开宝箱找石剑钥匙", backup,
+                return new(point.Name, SearchAction(church), backup,
                     "石剑钥匙能开封印监牢。宝箱里未必有，顺手找" + loot + "。",
                     backup.StartsWith("没找到就去 ") ? other : -1, "备选");
             case PoiKind.Evergaol:

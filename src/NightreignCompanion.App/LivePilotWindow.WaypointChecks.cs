@@ -31,6 +31,28 @@ internal sealed partial class LivePilotWindow
         check(!missed.Steps.Any(s => s.Index == 0) && WaypointCoach.At(missed, player) is { Searched: 0 } after &&
             after.Action.Contains("没找到钥匙") && after.Reason.Contains("要塞") && !missed.Completed.Contains(0),
             "a missed chest retains the follow-up site without assuming a clear or repeating the search");
+        var seen = new MapIconGuide.Direction(player, player, reached) { ReferencePlayer = player, LastPlayerAt = at, CircleAt = at };
+        var closed = at.AddSeconds(12);
+        var recall = WaypointCoach.RecentChest(seen, closed);
+        check(!seen.CanGuideAt(closed) && recall is { Index: 0, Missed: false, Name: "大教堂" } &&
+            recall.Task.Contains("祭坛后") && recall.FollowUp(true).Contains("赐福") && recall.FollowUp(false).Contains("要塞"),
+            "the remembered task can outlast the compass but never borrows its direction");
+        var empty = WaypointCoach.RecentChest(seen with { Journey = reached.Mark(0, LiveJourney.SearchedWithoutKey) }, closed);
+        check(empty is { Index: 0, Missed: true } && empty.Task.Contains("跳过监牢") && !empty.Task.Contains("开宝箱"),
+            "a failed chest leaves only the correction for that site while replanning is deferred");
+        var fort = map.Points[1].Position;
+        var heldBesideFort = seen with { Journey = map.Advance(fort, ready, at), ReferencePlayer = fort };
+        check(WaypointCoach.RecentChest(heldBesideFort, closed) is { Index: 1 } fortRecall &&
+            fortRecall.Task.Contains("顶层") && fortRecall.FollowUp(false).Contains("大教堂"),
+            "a fort has a different chest and fallback from a great church");
+        check(WaypointCoach.RecentChest(seen, at.AddSeconds(31)) == null && WaypointCoach.RecentChest(seen, at.AddSeconds(-1)) == null &&
+            WaypointCoach.RecentChest(seen.PauseArrival(true), closed) == null &&
+            WaypointCoach.RecentChest(seen with { NeedsBoundary = true }, closed) == null &&
+            WaypointCoach.RecentChest(seen with { Journey = reached.Mark(0, "complete") }, closed) == null &&
+            WaypointCoach.RecentChest(seen with { Journey = map.Advance(new(.5, .5), ready, at) }, closed) == null &&
+            WaypointCoach.RecentChest(seen with { ReferencePlayer = map.Points[5].Position }, closed) == null &&
+            WaypointCoach.RecentChest(seen with { ReferencePlayer = new(.72, .58) }, closed) == null,
+            "expiry, invalidation, completed searches, a return and other sites do not offer a chest report");
         var blocked = map.Mark(1, "跳过").Advance(player, ready, at);
         check(WaypointCoach.At(blocked, player) is { Alternative: -1 } skip && !skip.Branch.Contains("要塞"),
             "a rejected fort is never suggested as a fallback");

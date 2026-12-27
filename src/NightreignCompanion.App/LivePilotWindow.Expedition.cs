@@ -95,8 +95,15 @@ internal sealed partial class LivePilotWindow
         return panel;
     }
 
+    private DateTimeOffset _confirmedKeyAt;
+    private bool RecentKey(DateTimeOffset now) => _carried.NewKey(_boundTarget, now) ||
+        _settings.Kit.Contains(StoneswordKey.Name) && RunReadings.RecentChange(_confirmedKeyAt, now);
+
     private void SetRun(LiveSettings settings)
     {
+        if (!_settings.Kit.Contains(StoneswordKey.Name) && settings.Kit.Contains(StoneswordKey.Name))
+            _confirmedKeyAt = ObservationTime;
+        else if (!settings.Kit.Contains(StoneswordKey.Name)) _confirmedKeyAt = default;
         _visibleRite = null;
         _settings = settings;
         if (RunSettings().Nightlord != GladiusPractice.Nightlord) _showGladiusNotes = false;
@@ -128,6 +135,7 @@ internal sealed partial class LivePilotWindow
     private void ResetExpedition()
     {
         _expeditionRevision++;
+        _confirmedKeyAt = default;
         _verifiedRiteRole = "";
         LeaveRite();
         _offers = null;

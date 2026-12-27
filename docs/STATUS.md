@@ -2,7 +2,7 @@
 
 ## Conditional route guidance, 2026-12-27
 
-[Start the assistant](../Start-Companion.cmd) to inspect relics or connect one supported game window. The field card now distinguishes a site task from the next travel leg. A failed chest search removes that stop. A later key can promote a reachable Evergaol if the circle and preparation allow it. A short-lived heading follows the camera relative to the last registered map fix. [Map rehearsal](../Plan-Route.cmd) can compare the same pickup with a failed search and a higher level. All markers belong to the companion.
+[Start the assistant](../Start-Companion.cmd) to inspect relics or connect one supported game window. The field card now distinguishes a site task from the next travel leg. A failed chest search removes that stop. A recent chest can be reported for 30 seconds on the field HUD after the map closes, independently of the shorter compass lifetime. A later key can promote a reachable Evergaol if the circle and preparation allow it. A short-lived heading follows the camera relative to the last registered map fix. [Map rehearsal](../Plan-Route.cmd) can compare the same pickup with a failed search and a higher level. All markers belong to the companion.
 
 The operator observed a foreground comparison and the player ran solo as Ironeye through a results screen. The later guidance changes were checked on private replays. Taking a different bow and fighting a prisoner were not observed in that live run. [Usage](FIELD-TEST.md) · [decision rules](BUILD-GUIDE.md) · [evidence](VALIDATION.md).
 

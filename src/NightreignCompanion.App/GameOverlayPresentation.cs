@@ -4,7 +4,7 @@ using NightreignCompanion.Vision;
 namespace NightreignCompanion.App;
 
 internal enum OverlayCorner { RightTop, LeftTop, RightBottom, LeftBottom }
-internal enum OverlayPlacement { Corner, Map, Equipment, RelicDetail, RelicCandidate }
+internal enum OverlayPlacement { Corner, Map, Equipment, RelicDetail, RelicCandidate, Field }
 internal sealed record GameOverlayCard(string Title, string Body, string Detail, string Help, OverlayPlacement Placement = OverlayPlacement.Corner, double? DetailBottom = null)
 {
     internal RiteHint? Rite { get; init; }
@@ -23,6 +23,11 @@ internal static class GameOverlayPresentation
     {
         if (!double.IsFinite(scale) || scale is < .8 or > 1.6 || !double.IsFinite(opacity) || opacity is < .55 or > 1 || !Enum.IsDefined(corner))
             throw new ArgumentException("叠加缩放须为 0.8–1.6，透明度须为 0.55–1，位置须有效。");
+    }
+    internal static Rect FieldBounds(double width, double height, double scale, int lines = 1)
+    {
+        double size = Math.Min(scale * height / 1000, width * .39 / 334);
+        return new((width - size * 334) / 2, height * .149, size * 334, size * (lines > 1 ? 83 : 62));
     }
     internal static Rect RouteBounds(double width, double height, double scale, int count)
     {
@@ -53,6 +58,7 @@ internal static class GameOverlayPresentation
     {
         if (!double.IsFinite(width) || !double.IsFinite(height) || width <= 0 || height <= 0) return Rect.Empty;
         Validate(scale, 1, corner);
+        if (placement == OverlayPlacement.Field) return FieldBounds(width, height, scale);
         if (placement is OverlayPlacement.RelicDetail or OverlayPlacement.RelicCandidate)
         {
             // Leave native captions above and the controls below unobstructed on the supported layout.
@@ -70,7 +76,7 @@ internal static class GameOverlayPresentation
         if (placement == OverlayPlacement.Equipment)
             return new((width - cardWidth) / 2, Math.Max(margin, height - cardHeight - Math.Min(70, height * .08)), cardWidth, cardHeight);
         var x = corner is OverlayCorner.LeftTop or OverlayCorner.LeftBottom ? margin : width - cardWidth - margin;
-        var y = corner is OverlayCorner.LeftBottom or OverlayCorner.RightBottom ? height - cardHeight - margin : Math.Min(96 * scale, height - cardHeight - margin);
+        var y = corner is OverlayCorner.LeftBottom or OverlayCorner.RightBottom ? height - cardHeight - margin : Math.Min(Math.Max(96 * scale, height * .102), height - cardHeight - margin);
         return new(x, Math.Max(margin, y), cardWidth, cardHeight);
     }
 }

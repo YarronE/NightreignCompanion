@@ -235,9 +235,9 @@ internal sealed partial class LiveOverlay : Window
                 DrawInventoryAdvice(dc, equipment);
                 return;
             }
-            if (_card is { Pin: { } field })
+            if (_card is { Pin: not null } or { Placement: OverlayPlacement.Field })
             {
-                DrawFieldPin(dc, field);
+                DrawFieldPin(dc, _card.Pin, _card.Placement == OverlayPlacement.Field ? _card : null);
                 return;
             }
             if (_card is { Route: not null } route)

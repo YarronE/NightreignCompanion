@@ -23,6 +23,25 @@ internal sealed partial class LivePilotWindow
         return _compassHeading = HudCompass.Heading(frame);
     }
 
+    // A confirmed nearby chest can be reported with the map closed. Restrict
+    // this to the captured run and a fresh, stable HUD. Never advance a stop
+    // or draw a route from this report.
+    private ChestRecall? FieldChest(LiveSettings opt)
+    {
+        var now = ObservationTime;
+        if (!CanRecord || !ActiveHud || _update.MapIsOpen || _mapDirection != null ||
+            _lastMapDirection is not { } last || _frame is not { } frame || frame.Target != _boundTarget ||
+            !CurrentOverlayObservation(frame, now) || _paused || _marking || _drawingRegion || _marks.Count > 0 ||
+            _calibration != null || ReserveReached(now) || opt.Kit.Contains(StoneswordKey.Name) ||
+            _readings.LevelLossAt >= last.LastPlayerAt || HudHasHealthDeficit(frame) ||
+            _readings.Flasks == 0 && (now - _readings.FlasksAt).TotalSeconds is >= 0 and <= 4) return null;
+        return WaypointCoach.RecentChest(last, now);
+    }
+
+    private bool CanBankRunes(LiveSettings opt) => opt.Kit.Contains(BuildGuide.Materials[2]) ||
+        _autoRunes && opt.LevelOverride == null && _readings.Level is { } level &&
+        RuneBudget.EstimateGap(level, _readings.RecentRunes(ObservationTime, level)) == 0;
+
     private GameOverlayCard? CompassCard(PixelFrame frame, bool injured, bool empty)
     {
         var now = ObservationTime;
@@ -38,7 +57,7 @@ internal sealed partial class LivePilotWindow
         if (!safety && (leveled && !needs.CanLevel && local?.Heading == "赐福" ||
             refilled && local?.Heading == "教堂"))
             local = null;
-        var sawKey = needs.HasStoneswordKey && _carried.NewKey(_boundTarget, now);
+        var sawKey = needs.HasStoneswordKey && RecentKey(now);
         if (!safety && local is { Searched: < 0 } && (!sawKey || local.Heading == "封印监牢") &&
             (!needs.HasStoneswordKey || local.Heading is not ("大教堂" or "要塞") || !plan.HasNext))
             return new(local.Heading, local.Action, local.Branch, _overlayHelp)

@@ -117,7 +117,45 @@ internal sealed partial class LivePilotWindow
         saveMissing();
         saveSearched();
         SaveRouteProof(folder, "simulated-ready", true);
-        // Encoding three full-size PNGs can outlast the production freshness
+        // Reuse the outdoor HUD to exercise both actions after closing the
+        // map. The chest outcome and age in this branch are counterfactual.
+        var prepared = _mapDirection!;
+        _lastMapDirection = _mapDirection = searchPlan;
+        _carried.Dismiss(StoneswordKey.Name);
+        SetRun(_settings with { Kit = _settings.Kit.Remove(StoneswordKey.Name) });
+        image.Source = frames[10];
+        await until(() => ActiveHud && FieldChest(RunSettings()) is { Missed: false, Name: "大教堂" },
+            "closing the map retains access to the last nearby great church");
+        var original = FieldChest(RunSettings())!;
+        _lastMapDirection = _lastMapDirection! with { LastPlayerAt = ObservationTime.AddSeconds(-22) };
+        ReplanCurrentFrame();
+        UpdateBoard();
+        var recalled = GameCard(true);
+        check(_mapDirection == null && _fieldJourney == null && recalled.Pin == null && recalled.Placement == OverlayPlacement.Field && recalled.Body.Contains("祭坛后") &&
+            recalled.Detail.Contains("要塞") && _board.SiteProgress.IsEnabled &&
+            _board.KeyCorrection.Visibility == Visibility.Visible,
+            "after geometry expires the outdoor card retains only the chest task and a conditional fallback");
+        ReportEmptyChest(original);
+        check(!_lastMapDirection.Journey.Excluded.ContainsKey(searched), "a report from a different sighting is rejected");
+        var closedProof = PrepareRouteProof(folder, "simulated-closed", true);
+        _board.SiteProgress.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
+        UpdateBoard();
+        check(_lastMapDirection.Journey.Excluded.GetValueOrDefault(searched) == LiveJourney.SearchedWithoutKey &&
+            !_lastMapDirection.Journey.Completed.Contains(searched) && _board.SiteProgress.Visibility == Visibility.Collapsed &&
+            _board.KeyCorrection.Visibility == Visibility.Visible && GameCard(true).Body.Contains("跳过监牢"),
+            "reporting a miss outdoors excludes the observed chest without advancing the next destination");
+        _board.KeyCorrection.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
+        UpdateBoard();
+        check(_settings.Kit.Contains(StoneswordKey.Name) && FieldChest(RunSettings()) == null &&
+            _board.KeyCorrection.Visibility == Visibility.Collapsed && _fieldJourney == null && GameCard(true).Pin == null &&
+            GameCard(true).Placement == OverlayPlacement.Field && GameCard(true).Body.Contains("石剑钥匙") && GameCard(true).Detail.Contains("监牢"),
+            "correcting a missed pickup outdoors cannot restore obsolete geometry");
+        var confirmProof = PrepareRouteProof(folder, "simulated-report", true);
+        closedProof();
+        confirmProof();
+        _lastMapDirection = prepared;
+        image.Source = frames[11];
+        // Encoding full-size PNGs can outlast the production freshness
         // limit. Test the next decision on a new observation of the same map.
         await until(() => _frame!.Revision > before && _mapDirection is { PlayerVisible: true } fresh &&
             fresh.Journey.Steps.Count(s => s.Name == "封印监牢") == 1 &&
@@ -262,7 +300,8 @@ internal sealed partial class LivePilotWindow
     {
         if (_frame == null) throw new InvalidOperationException("No observed frame for this proof.");
         var scene = GameCard(true);
-        if (simulated) scene = scene with { Title = "推演   /   " + scene.Title };
+        if (simulated) scene = scene with { Title = scene.Placement == OverlayPlacement.Field
+            ? "推演 · " + scene.Title.Replace("上次 · ", "") : "推演   /   " + scene.Title };
         if (_update.StableScene == VisionScene.Inventory) scene = scene with { Placement = OverlayPlacement.Equipment };
         var overlay = _mapDirection?.Geometry(_frame.Revision);
         var drawing = new LiveOverlay.LiveOverlayDrawing();

@@ -167,16 +167,25 @@ internal sealed partial class LivePilotWindow
             return new("普通三头野兽 · 手动速查", "看剑和嘴，留体力闪避",
                 GladiusPractice.ShortHelp, _overlayHelp);
         var now = ObservationTime;
-        var sawKey = _carried.NewKey(_boundTarget, now);
+        var sawKey = RecentKey(now);
         var leveled = _settings.LevelOverride is null && RunReadings.RecentChange(_readings.LevelUpAt, now);
         var refilled = RunReadings.RecentChange(_readings.FlaskGainAt, now);
         if (RunReadings.RecentChange(_readings.LevelLossAt, now))
             return new(header, "等级下降，先确认复活位置", "原来的方向已撤下。先看圈线，安全再去捡卢恩。", _overlayHelp);
         if ((sawKey || leveled || refilled) && _document != null &&
             WaypointCoach.Progress(JourneyState(frame, _document), sawKey, leveled, refilled) is { } progress)
+        {
+            if (sawKey)
+            {
+                var label = (opt.TeamPlay ? "组队" : "单人") + (opt.CurrentLevel is { } current ? $" · {current}级" : "");
+                return new(label, progress.Action, progress.Why, _overlayHelp, OverlayPlacement.Field);
+            }
             return new(header, progress.Action, progress.Why, _overlayHelp);
+        }
         if (_lastMapDirection is { } last && last.Journey.Returning && last.CanGuideAt(frame.CapturedAt))
             return new(header, "上次定位在圈外，先核对圈线", "重新开图确认是否进圈。先别停下来搜装备。", _overlayHelp);
+        if (FieldChest(opt) is { } chest)
+            return new("上次 · " + chest.Name, chest.Task, chest.FollowUp(CanBankRunes(opt)), _overlayHelp, OverlayPlacement.Field);
         if (opt.Kit.Contains(BuildGuide.Materials[2]))
             return new(header, "卢恩够升级，开图找赐福", "先升级再购物，别带着整级卢恩挑战强敌。", _overlayHelp);
         if (budget.Length == 0 || _readings.Level is not { } level ||

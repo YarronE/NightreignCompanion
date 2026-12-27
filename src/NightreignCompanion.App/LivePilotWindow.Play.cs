@@ -162,6 +162,15 @@ internal sealed partial class LivePilotWindow
         return true;
     }
 
+    private void ReportEmptyChest(ChestRecall shown)
+    {
+        if (shown.Missed || FieldChest(RunSettings()) != shown || _lastMapDirection is not { } last) return;
+        _lastMapDirection = last with { Journey = last.Journey.Mark(shown.Index, LiveJourney.SearchedWithoutKey) };
+        ReplanCurrentFrame();
+        _status.Text = "已记下" + shown.Name + "没找到钥匙。";
+        RefreshExpedition();
+    }
+
     private void MarkPlayStep(int index, MapIconGuide.Direction shown, string reason)
     {
         if (_frame is null || _frame.Target != _capture.CurrentTarget || _update.RawScene != VisionScene.Map ||
@@ -225,6 +234,7 @@ internal sealed partial class LivePilotWindow
         private readonly WrapPanel _actions = new(), _kitList = new();
         private readonly CheckBox _ready = new() { Content = "卢恩够升级" }, _stone = new() { Content = "有锻造石" }, _forged = new() { Content = "主武器已强化" };
         private MapIconGuide.Direction? _shown;
+        private ChestRecall? _chest;
         private (CaptureIdentity Target, long Revision)? _painted;
         private bool _sync;
         private string _roleKey = "", _rankKey = "", _stopsKey = "", _kitKey = "";
@@ -325,12 +335,22 @@ internal sealed partial class LivePilotWindow
             right.Children.Add(_notes);
             _duringRun.Children.Add(Rule());
             _duringRun.Children.Add(_next); _duringRun.Children.Add(_budget); _duringRun.Children.Add(_why); _duringRun.Children.Add(_stops);
-            _finish = Button("完成本站", () => Progress(_shown?.Task?.Heading is "大教堂" or "要塞" &&
-                !host.RunSettings().Kit.Contains(StoneswordKey.Name) ? LiveJourney.SearchedWithoutKey : "complete"));
+            _finish = Button("完成本站", () =>
+            {
+                if (_chest is { } chest) { host.ReportEmptyChest(chest); return; }
+                var search = _shown is { Task: not null, ActionIndex: >= 0 } site &&
+                    site.Journey.Points[site.ActionIndex].Kind is PoiKind.GreatChurch or PoiKind.Fort;
+                Progress(search && !host.RunSettings().Kit.Contains(StoneswordKey.Name) ? LiveJourney.SearchedWithoutKey : "complete");
+            });
             _avoid = Button("避开本站", () => Progress("通路危险"));
             _autoEnd = Button("自动选终点", () => host.PickEndpoint(null));
             _confirmKey = Button("拿到钥匙", () =>
             {
+                if (_chest is { } chest)
+                {
+                    if (host.FieldChest(host.RunSettings()) == chest) SetKit(StoneswordKey.Name, true);
+                    return;
+                }
                 if (_shown is not { } shown || !host.CanRecord || host._mapDirection is not { } current ||
                     current.ActionIndex != shown.ActionIndex || !ReferenceEquals(shown.Reference, current.Reference) ||
                     host._frame is not { } frame || !host.CurrentOverlayObservation(frame, DateTimeOffset.UtcNow)) return;
@@ -579,7 +599,7 @@ internal sealed partial class LivePilotWindow
 
         internal void ClearMap()
         {
-            _shown = null; _painted = null;
+            _shown = null; _chest = null; _painted = null;
             _added.Clear();
             _map.ShowFrame(null); _map.ShowPlan(null, 0);
             _map.Visibility = Visibility.Collapsed;
@@ -675,6 +695,7 @@ internal sealed partial class LivePilotWindow
             _tactic.Text = gear.Length > 0 && (held.Length > 1 || advice.Active.HasKey || advice.Temporary)
                 ? gear : advice.Active.Spec.Tactic;
             _shown = direction;
+            _chest = direction == null ? _host.FieldChest(opt) : null;
             SetPhase(direction == null && (!_host._connected && replay == null || _host._update.StableScene == VisionScene.Relics ||
                 _host._preparation is Preparation.Title or Preparation.Roundtable or Preparation.Facilities or Preparation.Departure or Preparation.SystemNotice), advice);
             if (direction != null && _host._frame is { } frame) ShowPath(direction, frame);
@@ -703,6 +724,17 @@ internal sealed partial class LivePilotWindow
                 var localized = replay ?? _host.GameCard(true);
                 _next.Text = localized.Body;
                 _why.Text = localized.Readiness + "\n" + localized.Detail;
+            }
+            if (_chest is { } chest)
+            {
+                _actions.Visibility = _confirmKey.Visibility = Visibility.Visible;
+                _finish.Visibility = chest.Missed ? Visibility.Collapsed : Visibility.Visible;
+                _finish.IsEnabled = !chest.Missed;
+                _finish.Content = "没找到，去下一站";
+                _avoid.Visibility = Visibility.Collapsed;
+                _next.Text = "上次查看  ·  " + chest.Name;
+                _why.Text = chest.Missed ? "已跳过这个宝箱。后来找到钥匙仍可补记。" :
+                    "拾取提示会自动更新。没找到或漏读时可在这里记录。";
             }
             var routeKey = journey is null ? "" : journey.Objective + "/" + journey.Readiness + "/" + string.Join("|", journey.Steps.Select(s => (direction?.StopLabel(s) ?? s.Name) + s.Action + s.Guidance));
             if (routeKey == _stopsKey) return;

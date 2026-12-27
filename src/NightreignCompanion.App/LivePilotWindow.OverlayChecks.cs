@@ -129,6 +129,16 @@ internal sealed partial class LivePilotWindow
             var rect = GameOverlayPresentation.CardBounds(640, 360, 1.6, corner);
             Check(rect.X >= 0 && rect.Y >= 0 && rect.Right <= 640 && rect.Bottom <= 360, "scaled " + corner + " card stays inside a small client");
         }
+        foreach (var width in new[] { 1280, 1366, 1536, 1600, 1920, 2560, 3840 })
+        {
+            double height = width * 9d / 16;
+            var field = GameOverlayPresentation.FieldBounds(width, height, 1);
+            var note = GameOverlayPresentation.FieldBounds(width, height, 1, 2);
+            var large = GameOverlayPresentation.FieldBounds(width, height, 1.6, 2);
+            var wallet = GameOverlayPresentation.CardBounds(width, height, .8, OverlayCorner.RightTop);
+            Check(field.X == note.X && field.Y == note.Y && note.Top > .13 * height && large.Bottom < .29 * height &&
+                wallet.Top > .095 * height, $"at {width} the task stays under the compass and the upper card clears the wallet");
+        }
         var tiny = GameOverlayPresentation.CardBounds(20, 18, 1, OverlayCorner.RightTop);
         Check(tiny.Right <= 20 && tiny.Bottom <= 18, "tiny client cannot create an offscreen or negative card");
         foreach (var size in new[] { (Width: 1920d, Height: 1080d), (Width: 2560d, Height: 1440d) })
