@@ -206,8 +206,13 @@ internal sealed partial class LivePilotWindow
             FontSize = 13, Margin = new(0, 7, 0, 2),
             ToolTip = "本局手动速查。只在探索画面显示，看剑和嘴判断招式。不会检测命中帧。"
         };
+        private readonly CheckBox _gaolAgreement = new()
+        {
+            Content = "队伍已约好一起打监牢", Foreground = Palette.Blue, FontSize = 13,
+            Margin = new(0, 6, 0, 4), ToolTip = "只有确认组队并持有钥匙才可勾选。只影响本局的可选挑战。"
+        };
         private readonly CheckBox _estimate = new() { Content = "按常规费用估算升级", Foreground = Palette.Muted, FontSize = 13 };
-        private readonly Button _confirmStarter, _reviewRelics;
+        private readonly Button _confirmStarter, _reviewRelics, _mainHand;
         private readonly StackPanel _duringRun = new(), _slotRows = new(), _before = new();
         private readonly StackPanel _levelField;
         internal readonly Button UseSuggestion;
@@ -360,6 +365,14 @@ internal sealed partial class LivePilotWindow
             });
             _actions.Children.Add(_confirmKey); _actions.Children.Add(_finish); _actions.Children.Add(_avoid); _actions.Children.Add(_autoEnd);
             _duringRun.Children.Add(_actions);
+            _gaolAgreement.Click += (_, _) =>
+            {
+                var live = host.RunSettings();
+                host._party.GaolAgreed = host.CanRecord && live.TeamPlay && live.Kit.Contains(StoneswordKey.Name)
+                    && _gaolAgreement.IsChecked == true;
+                host.SetRun(host._settings);
+            };
+            _duringRun.Children.Add(_gaolAgreement);
             _duringRun.Children.Add(Rule());
             _duringRun.Children.Add(Label("本局装备", 16, Palette.Blue));
             _duringRun.Children.Add(_bag);
@@ -374,6 +387,9 @@ internal sealed partial class LivePilotWindow
             var gearActions = new WrapPanel();
             gearActions.Children.Add(_hold); gearActions.Children.Add(_remove);
             manual.Children.Add(Pair(_keys, gearActions, 184));
+            _mainHand = Button("我能用这把主手武器", ToggleMainHand);
+            _mainHand.ToolTip = "在游戏中核对当前主手和可用等级。只记录手位，不会切换武器。";
+            manual.Children.Add(_mainHand);
             var kitActions = new WrapPanel();
             _addItem = Button("确认持有", AddKit);
             kitActions.Children.Add(_addItem); kitActions.Children.Add(_undo);
@@ -501,6 +517,29 @@ internal sealed partial class LivePilotWindow
             var existing = _host._owned.FirstOrDefault(x => BuildGuide.Label(x.Weapon) == selected);
             _hold.IsEnabled = selected is not null && existing is null && _host.CanRecord;
             _remove.IsEnabled = existing is not null;
+            var hand = HandSelection();
+            _mainHand.Visibility = hand is null ? Visibility.Collapsed : Visibility.Visible;
+            _mainHand.IsEnabled = _host.CanRecord;
+            _mainHand.Content = hand?.Position == "主手" ? "取消主手确认" : "我能用这把主手武器";
+            _mainHand.Tag = hand;
+        }
+        private LiveOwned? HandSelection()
+        {
+            if (_keys.SelectedIndex <= 0 || _keys.SelectedItem is not string name) return null;
+            var choices = _host._owned.Where(i => i.Weapon.Target == _host._boundTarget && BuildGuide.Label(i.Weapon) == name).ToArray();
+            return choices is [var item] && item.SlotId != null && (item.Position == "主手" ||
+                ExpeditionBuild.HasAttack([item with { Position = "主手" }], _host.RunSettings().CurrentLevel)) ? item : null;
+        }
+        private void ToggleMainHand()
+        {
+            if (_mainHand.Tag is not LiveOwned shown || !_host.CanRecord ||
+                HandSelection() is not { SlotId: { } slot } item || shown != item ||
+                !_host.SetOwnedPosition(slot, item.Position == "主手" ? "携带" : "主手", item.Weapon.FrameRevision))
+            {
+                _host._status.Text = "装备记录有变化，请重新核对主手。";
+                return;
+            }
+            _host._status.Text = item.Position == "主手" ? "已取消主手确认。" : "已确认主手能用" + BuildGuide.Label(item.Weapon) + "。";
         }
         private void Confirm()
         {
@@ -591,7 +630,7 @@ internal sealed partial class LivePilotWindow
                 _undo.IsEnabled = _added.Any(s => opt.Kit.Contains(s));
                 _techniques.Sync(opt.Character, held, false, _host.CanRecord, _host.SetTechnique);
                 _bag.Text = held.Length == 0 ? "背包待确认，检视武器或补录关键装备。" :
-                    string.Join("   ·   ", held.Select(h => BuildGuide.Label(h.Weapon) + (h.Weapon.Fingerprint.StartsWith("manual:", StringComparison.Ordinal) ? "（手动）" : "")));
+                    string.Join("   ·   ", held.Select(h => BuildGuide.Label(h.Weapon) + (h.Position == "主手" ? "（主手）" : "") + (h.Weapon.Fingerprint.StartsWith("manual:", StringComparison.Ordinal) ? "（手动）" : "")));
                 ShowKeyActions();
             }
             finally { _sync = false; }
@@ -665,8 +704,9 @@ internal sealed partial class LivePilotWindow
         {
             Sync(opt, advice, held);
             _connection.Text = (replay != null ? _host._state.Text : _host._connected ? "已连接游戏" : "未连接游戏") + "    ·    " + opt.Character +
-                "    ·    " + (opt.TeamPlay ? "组队" : "单人");
-            _connection.ToolTip = _host._state.Text + "\n" + _host._party.Status(opt.TeamPlay) + "\n" +
+                "    ·    " + _host._party.PartyLabel +
+                (_host._party.Disagrees ? $"（游戏显示{_host._party.Observed}人，按手选）" : "");
+            _connection.ToolTip = _host._state.Text + "\n" + _host._party.Status + "\n" +
                 InstalledClient.Current.Summary + "\n" + InstalledClient.Current.Detail;
             _budget.Text = _host.BudgetLine(opt, replay != null && _host._frame != null ? _host._frame.CapturedAt : DateTimeOffset.UtcNow);
             _budget.Visibility = _budget.Text.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
@@ -704,6 +744,9 @@ internal sealed partial class LivePilotWindow
             var visible = direction is { ActionIndex: >= 0, PlayerVisible: true };
             var local = visible && direction?.Task != null ? direction.Journey.Points[direction.ActionIndex] : null;
             var key = opt.Kit.Contains(StoneswordKey.Name);
+            _gaolAgreement.Visibility = key && opt.TeamPlay ? Visibility.Visible : Visibility.Collapsed;
+            _gaolAgreement.IsChecked = opt.GaolAgreed;
+            _gaolAgreement.IsEnabled = _host.CanRecord;
             var search = local?.Kind is PoiKind.GreatChurch or PoiKind.Fort;
             _confirmKey.Visibility = (search && !key || local?.Kind == PoiKind.Evergaol && key) ?
                 Visibility.Visible : Visibility.Collapsed;

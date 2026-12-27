@@ -85,7 +85,10 @@ internal sealed partial class LivePilotWindow
     private DateTimeOffset ObservationTime => _replayClock ?? DateTimeOffset.UtcNow;
     private LiveSettings RunSettings(RunReadings? readings = null) => ConsiderCollection(_settings with
     {
-        TeamPlay = _party.Resolve(_settings.TeamPlay),
+        // Build ranking can use team advantages only when a team is known.
+        TeamPlay = _party.Team == true,
+        PartyKnown = _party.Team.HasValue,
+        GaolAgreed = _party.Team == true && _party.GaolAgreed,
         CurrentLevel = _settings.LevelOverride ?? ((ObservationTime - (readings ?? _readings).LevelAt).TotalSeconds is >= 0 and <= 90 ?
             (readings ?? _readings).Level : null),
         Kit = _settings.Kit.Union(_carried.Active(_boundTarget, ObservationTime)),
@@ -107,12 +110,14 @@ internal sealed partial class LivePilotWindow
         var here = _owned.Where(i => i.Weapon.Target == frame.Target && i.Weapon.IsResolved && !InventoryCursor.Empty(i.Weapon)).ToArray();
         var advice = BuildGuide.Rank(opt, here);
         var build = advice.Active;
-        var hasWeapon = here.Length > 0 || !_manualInventoryInvalid && session?.Inventory.Any(item =>
-            item.Position is NightreignCompanion.Core.EquipmentPosition.MainHand or NightreignCompanion.Core.EquipmentPosition.OffHand) == true;
         var hasPreferred = build.HasFamily || !_manualInventoryInvalid &&
             session?.Inventory.Any(item => ExpeditionBuild.Family(item.WeaponFamily) == build.Spec.Family) == true;
         var level = opt.LevelOverride ?? ((frame.CapturedAt - read.LevelAt).TotalSeconds is >= 0 and <= 90 ? read.Level : null) ?? session?.Player.Level;
         var flasks = ((frame.CapturedAt - read.FlasksAt).TotalSeconds is >= 0 and <= 20 ? read.Flasks : null) ?? session?.Player.Flasks;
+        var hasWeapon = ExpeditionBuild.HasAttack(here, level) ||
+            here.Length == 0 && !_manualInventoryInvalid && session?.Inventory.Any(i =>
+                i is { Confirmed: true, IsPoolOnly: false, Position: NightreignCompanion.Core.EquipmentPosition.MainHand } &&
+                ExpeditionBuild.AttackFamily(i.WeaponFamily)) == true;
         var needs = JourneyNeeds.FromBuild(opt, advice, hasWeapon, hasPreferred, level, flasks,
             HudHasHealthDeficit(frame), session?.Player.Upgrade > 0, ReserveReached(DateTimeOffset.UtcNow));
         var runes = opt.LevelOverride == null && !needs.CanLevel && _autoRunes ? read.RecentRunes(frame.CapturedAt, level) : null;

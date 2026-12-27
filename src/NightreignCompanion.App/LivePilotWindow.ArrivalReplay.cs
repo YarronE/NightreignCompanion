@@ -79,6 +79,8 @@ internal sealed partial class LivePilotWindow
         image.Source = frames[11];
         await until(() => _mapDirection is { Task.Heading: "大教堂", Journey.DecisionNeeds.HasStoneswordKey: true },
             "reopening the same map retains the key after the equipment view");
+        check(_mapDirection?.Journey.DecisionNeeds?.HasWeapon == false && SetOwnedPosition("list-0", "主手"),
+            "simulation explicitly confirms the starter bow as primary after inspecting its slot");
         var before = _frame!.Revision;
         _carried.Dismiss(StoneswordKey.Name);
         SetRun(_settings with { LevelOverride = 5, PreferredBuild = "异常弓" });

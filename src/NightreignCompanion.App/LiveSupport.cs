@@ -41,6 +41,8 @@ internal sealed record LiveSettings
     [System.Text.Json.Serialization.JsonIgnore] public OpeningChecklist? Checklist { get; init; }
     [System.Text.Json.Serialization.JsonIgnore] public ConfirmedOpening? Opening { get; init; }
     [System.Text.Json.Serialization.JsonIgnore] public bool TeamPlay { get; init; } = true;
+    internal bool PartyKnown { get; init; } = true; // Explicit simulations have a selected size.
+    internal bool GaolAgreed { get; init; }
     internal ImmutableHashSet<string> OpeningTraits => Opening?.Role == Character ? Opening.Traits : [];
     [System.Text.Json.Serialization.JsonIgnore] public int? CurrentLevel { get; init; }
     [System.Text.Json.Serialization.JsonIgnore] public int? LevelOverride { get; init; }

@@ -56,10 +56,12 @@ internal static class WaypointCoach
     {
         if (n.Urgent) return "留好钥匙，先回圈";
         if (n.Recovery) return "留好钥匙，先休整";
+        if (!n.PartyKnown) return "人数待确认，先留好钥匙";
+        if (!n.Solo && !n.GaolAgreed) return "先和队友商量要不要打";
         if (n.Level == null) return "先核对等级再进监牢";
         if (n.Level < n.GaolLevel) return $"建议到{n.GaolLevel}级再打监牢";
         if (!n.HasWeapon) return "先在装备页确认主武器";
-        if (n.Solo && n.Flasks is null or < 2) return "先确认至少有两瓶药";
+        if (n.Flasks is null or < 2) return "先确认至少有两瓶药";
         return "优先看圈内封印监牢";
     }
 
@@ -72,6 +74,8 @@ internal static class WaypointCoach
         if (n.HasStoneswordKey && (sawKey || leveled || refilled))
         {
             var action = sawKey ? "已拿到石剑钥匙" : leveled ? $"已升到{n.Level}级，留好钥匙" : $"药瓶现有{n.Flasks}次，留好钥匙";
+            if (!n.PartyKnown || !n.Solo && !n.GaolAgreed)
+                return (action, (n.CanLevel ? "先到赐福升级。" : "") + KeyCondition(n) + "。");
             if (n.EstimatedLevel && RuneBudget.Affordable(n.Level, n.Runes) is { } upgrade)
                 return (action, $"先到赐福，预计可升到{upgrade.Level}级。" + (upgrade.Level < n.GaolLevel ?
                     $"建议{n.GaolLevel}级再打监牢。" : "再看圈内监牢。"));
@@ -144,9 +148,10 @@ internal static class WaypointCoach
             case PoiKind.Fort:
                 if (n.HasStoneswordKey)
                 {
-                    var prison = plan.GaolVisitedWithKey ? -1 : Alternative(plan, here, id, PoiKind.Evergaol);
+                    var prison = plan.GaolVisitedWithKey || !n.PartyKnown || !n.Solo && !n.GaolAgreed ? -1 : Alternative(plan, here, id, PoiKind.Evergaol);
                     var routeIncludes = prison >= 0 && plan.Steps.Any(s => s.Index == prison);
-                    var explanation = prison < 0 ? "附近没有已定位的可用监牢，钥匙先留着。" :
+                    var explanation = !n.PartyKnown || !n.Solo && !n.GaolAgreed ? KeyCondition(n) + "。" :
+                        prison < 0 ? "附近没有已定位的可用监牢，钥匙先留着。" :
                         !n.CanTryGaol ? KeyCondition(n) + "。之后看" + To(prison) + "。" :
                         routeIncludes ? "用钥匙开启挑战。先看圈线和剩余药量。" : "监牢不在当前路线上，先按计划走。";
                     var heading = next != null && plan.Points[next.Index].Kind == PoiKind.Grace && levelUp != ""

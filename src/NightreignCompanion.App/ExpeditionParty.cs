@@ -15,9 +15,16 @@ internal sealed class ExpeditionParty
     private DateTimeOffset _seen;
     private int? _candidate;
     internal int? Observed { get; private set; }
-    internal bool? ManualTeam { get; set; }
-    internal bool Resolve(bool fallback) => ManualTeam ?? (Observed.HasValue ? Observed > 1 : fallback);
-    internal string Status(bool team) => ManualTeam is not null ? (team ? "手选组队" : "手选单人") :
+    private bool? _manualTeam;
+    internal bool? ManualTeam
+    {
+        get => _manualTeam;
+        set { if (value != _manualTeam) GaolAgreed = false; _manualTeam = value; }
+    }
+    internal bool GaolAgreed { get; set; }
+    internal bool? Team => ManualTeam ?? (Observed.HasValue ? Observed > 1 : null);
+    internal string PartyLabel => Team switch { true => "组队", false => "单人", _ => "人数待确认" };
+    internal string Status => ManualTeam is not null ? (ManualTeam == true ? "手选组队" : "手选单人") :
         Observed is 1 ? "单人" : Observed is { } size ? size + "人组队" : "人数待确认";
     internal bool Disagrees => ManualTeam is { } team && Observed is { } count && (count > 1) != team;
 
@@ -75,6 +82,7 @@ internal sealed class ExpeditionParty
         if (frame.Target != _source)
         {
             _source = frame.Target;
+            if (_revision != 0) GaolAgreed = false;
             _revision = 0; _seen = default; _candidate = Observed = null;
         }
         if (frame.Revision <= _revision || frame.CapturedAt <= _seen) return;
@@ -86,7 +94,11 @@ internal sealed class ExpeditionParty
             _candidate = null;
             return;
         }
-        if (Observed != count) Observed = null;
+        if (Observed != count)
+        {
+            if (ManualTeam is null) GaolAgreed = false;
+            Observed = null;
+        }
         if (_candidate == count && (frame.CapturedAt - previous).TotalSeconds is >= .05 and <= 3) Observed = count;
         _candidate = count;
     }

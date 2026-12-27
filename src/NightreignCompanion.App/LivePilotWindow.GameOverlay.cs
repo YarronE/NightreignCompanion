@@ -163,21 +163,21 @@ internal sealed partial class LivePilotWindow
             return new(header, "药瓶已空，先脱离战斗", "打开地图找圈内赐福。赐福补满次数，教堂增加上限。", _overlayHelp);
         if (injured)
             return new(header, "血量偏低，先保命", "脱离敌群再恢复。需要休整时开图找赐福。", _overlayHelp);
-        if (_showGladiusNotes && opt.Nightlord == GladiusPractice.Nightlord)
-            return new("普通三头野兽 · 手动速查", "看剑和嘴，留体力闪避",
-                GladiusPractice.ShortHelp, _overlayHelp);
         var now = ObservationTime;
         var sawKey = RecentKey(now);
         var leveled = _settings.LevelOverride is null && RunReadings.RecentChange(_readings.LevelUpAt, now);
         var refilled = RunReadings.RecentChange(_readings.FlaskGainAt, now);
         if (RunReadings.RecentChange(_readings.LevelLossAt, now))
             return new(header, "等级下降，先确认复活位置", "原来的方向已撤下。先看圈线，安全再去捡卢恩。", _overlayHelp);
+        if (_showGladiusNotes && opt.Nightlord == GladiusPractice.Nightlord)
+            return new("普通三头野兽 · 手动速查", "看剑和嘴，留体力闪避",
+                GladiusPractice.ShortHelp, _overlayHelp);
         if ((sawKey || leveled || refilled) && _document != null &&
             WaypointCoach.Progress(JourneyState(frame, _document), sawKey, leveled, refilled) is { } progress)
         {
             if (sawKey)
             {
-                var label = (opt.TeamPlay ? "组队" : "单人") + (opt.CurrentLevel is { } current ? $" · {current}级" : "");
+                var label = _party.PartyLabel + (opt.CurrentLevel is { } current ? $" · {current}级" : "");
                 return new(label, progress.Action, progress.Why, _overlayHelp, OverlayPlacement.Field);
             }
             return new(header, progress.Action, progress.Why, _overlayHelp);
@@ -218,7 +218,7 @@ internal sealed partial class LivePilotWindow
                 var build = BuildGuide.Rank(settings, []);
                 var preview = _document != null && !ExpeditionParty.Settings(_document) ? ExpeditionParty.Highlight(_document) : "";
                 var mismatch = preview != "" && build.Nightlord.Length > 0 && preview != build.Nightlord;
-                return new($"出击设置 · {_party.Status(settings.TeamPlay)} · {role}",
+                return new($"出击设置 · {_party.Status} · {role}",
                     (build.Nightlord.Length > 0 ? build.Nightlord : "夜王待定") + "  /  " + build.Active.Spec.Name,
                     _party.Disagrees ? $"游戏显示 {_party.Observed} 人，当前沿用手选人数。可在本局计划切回自动。" :
                         mismatch ? $"正在查看{preview}。出击前核对目标，当前计划仍按{build.Nightlord}。" :
@@ -229,7 +229,7 @@ internal sealed partial class LivePilotWindow
             {
                 var build = BuildGuide.Rank(settings, []);
                 var boss = build.Nightlord.Length > 0 ? build.Nightlord : "夜王待定";
-                var party = settings.TeamPlay ? "组队计划" : "单人计划";
+                var party = _party.PartyLabel;
                 var detail = settings.Opening?.Role == role
                     ? $"已确认 {settings.Opening.Vessel} · {settings.Opening.Items.Length} 件。换装后请重新核对。"
                     : settings.Checklist?.Role == role

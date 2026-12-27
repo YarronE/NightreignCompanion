@@ -15,6 +15,18 @@ internal static class ExpeditionBuild
         _ => value ?? ""
     };
 
+    internal static bool AttackFamily(string? family) =>
+        Family(family) is not ("" or "unknown" or "shield" or "small_shield" or "greatshield" or "medium_shield");
+
+    // Ownership alone says nothing about the active hand. A conservative
+    // equipment reference can delay a suggestion, never establish ownership.
+    internal static bool HasAttack(IEnumerable<LiveOwned> items, int? level) =>
+        items.Any(o => o.Position == "主手" && o.Weapon.IsResolved && !InventoryCursor.Empty(o.Weapon) &&
+            AttackFamily(o.Weapon.WeaponFamily) && MeetsLevel(level, StaticArmory.Find(o.Weapon)?.SuggestedLevel));
+
+    internal static bool MeetsLevel(int? level, int? minimum) =>
+        minimum is null or <= 1 || level >= minimum;
+
     // A novice preference, never a restriction on what a character can equip.
     internal static string Goal(string role, string preferred) => preferred.Length > 0 ? Family(preferred) : role switch
     {

@@ -100,7 +100,7 @@ internal static class ExpeditionRoute
                     // not a known impassable tile. Shorten the unbanked part
                     // of the opening especially while the player is alone.
                     if (earlyCastles.Length > 0 && NearCastle(path.End, point.Position, earlyCastles))
-                        value -= n.Solo ? 32 : 20;
+                        value -= n.Solo || !n.PartyKnown ? 32 : 20;
                     if (low && !path.Seen.HasFlag(Opportunity.Level))
                     {
                         if (depth == 0 && needsLevels && !shortSupply && !n.CanLevel &&
@@ -177,7 +177,7 @@ internal static class ExpeditionRoute
                         n.CanLevel ? "卢恩已够，先升级，再看下一站。" : "到赐福核对卢恩，够了就升级，顺便休整。");
                 case PoiKind.Church:
                     if (seen.HasFlag(Opportunity.Supply) || churchTaken && !shortSupply) return default;
-                    return new(shortSupply ? 65 : n.Flasks >= 4 ? 8 : n.Solo ? 44 : 34, Opportunity.Supply, "加药瓶",
+                    return new(shortSupply ? 65 : n.Flasks >= 4 ? 8 : n.Solo || !n.PartyKnown ? 44 : 34, Opportunity.Supply, "加药瓶",
                         "进教堂找圣杯，增加药瓶次数。敌人挡路就先绕开。");
                 case PoiKind.Tunnel:
                     if (!wantsStone || stone || seen.HasFlag(Opportunity.Merchant)) return default;

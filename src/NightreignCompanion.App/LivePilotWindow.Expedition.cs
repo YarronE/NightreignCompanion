@@ -105,6 +105,8 @@ internal sealed partial class LivePilotWindow
             _confirmedKeyAt = ObservationTime;
         else if (!settings.Kit.Contains(StoneswordKey.Name)) _confirmedKeyAt = default;
         _visibleRite = null;
+        if (!settings.Kit.Contains(StoneswordKey.Name) && !_carried.Active(_boundTarget, ObservationTime).Contains(StoneswordKey.Name))
+            _party.GaolAgreed = false;
         _settings = settings;
         if (RunSettings().Nightlord != GladiusPractice.Nightlord) _showGladiusNotes = false;
         ReplanCurrentFrame();
@@ -120,6 +122,8 @@ internal sealed partial class LivePilotWindow
         if (_readings.Level is { } before && next.Level < before)
         {
             _fieldJourney = null;
+            _mapDirection = _pendingMap = null;
+            _board?.ClearMap();
             _lastMapDirection = _lastMapDirection?.PauseArrival(lost: true);
             _compassFrame = null;
         }

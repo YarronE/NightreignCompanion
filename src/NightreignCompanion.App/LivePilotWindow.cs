@@ -285,6 +285,7 @@ internal sealed partial class LivePilotWindow : Window
             _mapAlignment = calibrated is not null && ReferenceEquals(calibrated, _calibration) ? alignment : null;
             if (_update.Accepted && (map || hasHud) && _update.RawScene is not (VisionScene.Results or VisionScene.Relics)) AcceptReadings(readings);
             if (sceneProfile.InventoryItemNameRegion is { } caption) _carried.Observe(frame, _update, _document, caption);
+            if (_party.GaolAgreed && !RunSettings().Kit.Contains(StoneswordKey.Name)) _party.GaolAgreed = false;
             var needs = JourneyState(frame, document, readings);
             _sceneChanging=false;
             // Reuse landmarks across the two required frames. The first frame
@@ -632,7 +633,9 @@ internal sealed partial class LivePilotWindow : Window
         if (unlocated.Length == 1)
         {
             var prior = unlocated[0];
-            item = prior with { SlotId = slot, Weapon = weapon, Techniques = [] };
+            if (prior.Weapon.Fingerprint == weapon.Fingerprint)
+                item = prior with { SlotId = slot, Weapon = weapon, Techniques = [] };
+            else if (prior.Position == "主手") ClearMainUpgrade();
             _owned.Remove(prior);
         }
         if (index >= 0)
@@ -652,14 +655,17 @@ internal sealed partial class LivePilotWindow : Window
         if (index >= 0)
         {
             var changed = _owned[index].Weapon.Fingerprint != weapon.Fingerprint;
-            _owned[index] = _owned[index] with { Weapon = weapon, Techniques = changed ? [] : _owned[index].Techniques };
+            if (changed && _owned[index].Position == "主手") ClearMainUpgrade();
+            _owned[index] = changed ? new(weapon, "位置待确认", slot) : _owned[index] with { Weapon = weapon };
             return changed;
         }
         var existing=_owned.Where(item=>item.Weapon.Target==weapon.Target && item.Weapon.CatalogId==weapon.CatalogId).ToArray();
         if(existing is [var prior] && prior.SlotId=="manual:"+weapon.CatalogId)
         {
-            _owned[_owned.IndexOf(prior)]=prior with {Weapon=weapon,SlotId=slot,Techniques=[],
-                Position=prior.Position=="手动确认持有" ? "位置待确认" : prior.Position};
+            // A manual entry has no prior pixels to contradict. A unique first
+            // inspection enriches the same confirmation, never adds another copy.
+            _owned[_owned.IndexOf(prior)] = prior with { Weapon = weapon, SlotId = slot, Techniques = [],
+                Position = prior.Position == "手动确认持有" ? "位置待确认" : prior.Position };
             return true;
         }
         if (_owned.Count >= 6 || existing.Length>0) return false;

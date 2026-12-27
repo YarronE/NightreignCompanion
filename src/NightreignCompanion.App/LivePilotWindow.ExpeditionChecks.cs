@@ -448,6 +448,12 @@ internal sealed partial class LivePilotWindow
             Check(pinned.ObserveDetail(found.Weapon with { VisibleUpgradeSuffix = "+1" }) && pinned._owned is
                 [{ Position: "主手", Weapon.VisibleUpgradeSuffix: "+1" }],
                 "unlocated inventory evidence upgrades a unique manual entry without duplicating a weapon");
+            Check(pinned.ObserveDetail(found.Weapon with { Fingerprint = "changed detail" }) &&
+                pinned._owned is [{ Position: "位置待确认", PositionConfirmedAt: null }],
+                "a subsequent change to inspected evidence clears the main hand");
+            pinned._owned[0] = pinned._owned[0] with { Position = "主手" };
+            Check(pinned.ObserveSlot("list-2", found.Weapon) && pinned._owned is [{ Position: "位置待确认", SlotId: "list-2" }],
+                "an inconsistent first physical slot cannot inherit the hand of the prior detail");
             pinned._owned.Clear();
             pinned._settings = jump with { PreferredBuild = "双大剑跳劈" };
             pinned._boundTarget = id;

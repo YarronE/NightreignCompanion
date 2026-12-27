@@ -38,9 +38,11 @@ internal sealed record JourneyNeeds(bool LowHealth, int? Flasks, int? Level, boo
     internal string Pivot { get; init; } = "";
     internal bool HasStoneswordKey { get; init; }
     internal bool PrioritizeGaol { get; init; }
-    internal int GaolLevel => Solo ? 4 : 3;
+    internal bool PartyKnown { get; init; } = true;
+    internal bool GaolAgreed { get; init; }
+    internal int GaolLevel => Solo || !PartyKnown ? 4 : 3;
     internal bool CanTryGaol => HasStoneswordKey && !Recovery && !Urgent && Level >= GaolLevel &&
-        HasWeapon && (!Solo || Flasks >= 2);
+        PartyKnown && (Solo || GaolAgreed) && HasWeapon && Flasks >= 2;
     internal string KeyStatus => CanTryGaol ? "钥匙已备" : HasStoneswordKey ? "留好石剑钥匙" : "";
     // Soft milestones shared by the live panel and isolated screenshot rehearsal.
     internal static JourneyNeeds FromBuild(LiveSettings opt, BuildAdvice advice, bool hasWeapon,
@@ -68,8 +70,10 @@ internal sealed record JourneyNeeds(bool LowHealth, int? Flasks, int? Level, boo
             advice.CounterItem, milestone, opt.Kit.Contains(BuildGuide.Materials[0]),
             build.Upgraded || opt.Kit.Contains(BuildGuide.Materials[1]) || upgraded,
             opt.Kit.Contains(BuildGuide.Materials[2]), urgent, advice.CounterWeapon, advice.EquipmentLevel, build.HasKey ? "" : build.Spec.Affinity,
-            build.HeldItem.Length > 0 ? "" : build.ItemGoal, build.HeldItem, growth, !opt.TeamPlay, advice.BaseGap, advice.MenuVerified, opt.LevelTarget.HasValue)
+            build.HeldItem.Length > 0 ? "" : build.ItemGoal, build.HeldItem, growth, opt.PartyKnown && !opt.TeamPlay, advice.BaseGap, advice.MenuVerified, opt.LevelTarget.HasValue)
         {
+            PartyKnown = opt.PartyKnown,
+            GaolAgreed = opt.GaolAgreed,
             Pivot = advice.PivotNote,
             HasStoneswordKey = opt.Kit.Contains(StoneswordKey.Name),
             PrioritizeGaol = opt.OpeningTraits.Contains("gaol")

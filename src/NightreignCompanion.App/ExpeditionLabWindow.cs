@@ -26,8 +26,9 @@ internal sealed partial class ExpeditionLabWindow : Window
     private ConfirmedOpening? _opening;
     private readonly TechniqueReview _techniques = new();
     private readonly HashSet<(string? Slot, string Label, string Technique)> _simulated = [];
-    private bool _team = true;
-    private readonly ComboBox _partyMode = new() { ItemsSource = new[] { "单人", "组队" } };
+    private bool _team;
+    private readonly CheckBox _gaolAgreed = Toggle("模拟队伍约好打监牢");
+    private readonly ComboBox _partyMode = new() { ItemsSource = new[] { "单人", "组队", "人数待确认" } };
     private readonly ComboBox _flasks = new() { ItemsSource = Enumerable.Range(0, 21).ToArray(), SelectedIndex = 3 };
     private readonly TextBox _wallet = new() { MaxLength = 7, ToolTip = "只填数字，留空表示余额未知" };
     private readonly Expander _situation = new() { Foreground = Palette.Blue, Margin = new(0, 0, 0, 8) };
@@ -152,7 +153,7 @@ internal sealed partial class ExpeditionLabWindow : Window
         right.Children.Add(selectors);
         var checks = new WrapPanel { Margin = new(0, 4, 0, 10) };
         _lockBuild.ToolTip = "锁定后即使拿到别的关键武器，也不会自动转型。";
-        foreach (var item in new[] { _gaolKey, _runes, _low, _stone, _lockBuild, _initialProperty, _shield })
+        foreach (var item in new[] { _gaolKey, _gaolAgreed, _runes, _low, _stone, _lockBuild, _initialProperty, _shield })
         {
             item.Click += (_, _) => Replan();
             checks.Children.Add(item);
@@ -168,6 +169,7 @@ internal sealed partial class ExpeditionLabWindow : Window
             situation.Children.Add(field);
         }
         _situation.Content = situation;
+        _situation.ToolTip = "推演假定初始主武器在主手，人数和药瓶可调整。";
         right.Children.Insert(right.Children.IndexOf(checks), _situation);
 
         _map.Picked += Pick;
@@ -195,13 +197,14 @@ internal sealed partial class ExpeditionLabWindow : Window
         _editedLevel = seed?.CurrentLevel != null;
         _editedKey = seed?.Kit.Contains(StoneswordKey.Name) == true;
         _gaolKey.Click += (_, _) => _editedKey = true;
-        _partyMode.SelectedIndex = _team ? 1 : 0;
+        if (!_partySelected) _partyMode.SelectedIndex = 2;
         _changing = false;
         _partyMode.SelectionChanged += (_, _) =>
         {
             if (_changing) return;
             _partySelected = true;
             _team = _partyMode.SelectedIndex == 1;
+            _gaolAgreed.IsChecked = false;
             Replan();
         };
         _flasks.SelectionChanged += (_, _) => { if (!_changing) { _editedFlasks = true; Replan(); } };
@@ -369,8 +372,12 @@ internal sealed partial class ExpeditionLabWindow : Window
         _portrait = "";
         _pending = null; _start = null; _source = _overview = null; _map.ShowFrame(null);
         _changing = true;
-        if (!_partySelected) _team = source.Team ?? true;
-        _partyMode.SelectedIndex = _team ? 1 : 0;
+        _gaolAgreed.IsChecked = false;
+        if (!_partySelected)
+        {
+            _team = source.Team == true;
+            _partyMode.SelectedIndex = source.Team switch { true => 1, false => 0, _ => 2 };
+        }
         if (!_editedFlasks) _flasks.SelectedIndex = source.Flasks ?? 3;
         if (!_editedLevel) _level.SelectedIndex = source.Level is >= 1 and <= 15 ? source.Level.Value - 1 : 0;
         if (!_editedKey) _gaolKey.IsChecked = source.KeyHeld;
@@ -450,7 +457,7 @@ internal sealed partial class ExpeditionLabWindow : Window
         var previous = _changing;
         _changing = true;
         ApplyRehearsal(new(seed.Character, seed.Nightlord, seed.PreferredBuild.Length > 0 ? seed.PreferredBuild : seed.CollectionBuild,
-            seed.TeamPlay, seed.Opening, Locked: seed.BuildLocked));
+            seed.TeamPlay, seed.Opening, PartyChosen: seed.PartyKnown, Locked: seed.BuildLocked));
         if (seed.CurrentLevel is >= 1 and <= 15) _level.SelectedIndex = seed.CurrentLevel.Value - 1;
         _shield.IsChecked = BuildGuide.StartingShield(seed.Character).Length > 0;
         _gaolKey.IsChecked = seed.Kit.Contains(StoneswordKey.Name);
@@ -482,6 +489,8 @@ internal sealed partial class ExpeditionLabWindow : Window
         var bag = pickup.Inventory(role, _catalog, _initialProperty.IsChecked == true && _opening?.Role == role ? InitialProperty() : "");
         if (_shield.IsChecked == false && BuildGuide.StartingShield(role).Length > 0)
             bag = bag.Where(o => o.SlotId != "list-1").ToArray();
+        // Only this isolated exercise starts with the starter in the main hand.
+        if (bag.Length > 0 && bag[0].SlotId == "list-0") bag[0] = bag[0] with { Position = "主手" };
         _simulated.RemoveWhere(k => !bag.Any(o => o.SlotId == k.Slot && BuildGuide.Label(o.Weapon) == k.Label));
         for (int i = 0; i < bag.Length; i++)
             foreach (var k in _simulated.Where(k => k.Slot == bag[i].SlotId))
@@ -503,7 +512,6 @@ internal sealed partial class ExpeditionLabWindow : Window
 
     private void ApplyRehearsal(OpeningSelection plan)
     {
-        _partySelected = true;
         var changing = _changing;
         _changing = true;
         if (!Equals(_role.SelectedItem, plan.Role))
@@ -512,8 +520,14 @@ internal sealed partial class ExpeditionLabWindow : Window
             ResetLoadout();
         }
         if (!Equals(_opening, plan.Confirmed)) _initialProperty.IsChecked = false;
-        _opening = plan.Confirmed; _team = plan.Team;
-        _partyMode.SelectedIndex = _team ? 1 : 0;
+        _opening = plan.Confirmed;
+        if (plan.PartyChosen)
+        {
+            _partySelected = true;
+            _team = plan.Team;
+            _partyMode.SelectedIndex = _team ? 1 : 0;
+            _gaolAgreed.IsChecked = false;
+        }
         _boss.SelectedIndex = plan.Nightlord switch { "" => 0, "unknown" => 1, _ => _boss.Items.IndexOf(plan.Nightlord) };
         _build.SelectedIndex = Math.Max(0, _build.Items.IndexOf(plan.Preference));
         _lockBuild.IsChecked = plan.Locked && _build.SelectedIndex > 0;
@@ -531,7 +545,9 @@ internal sealed partial class ExpeditionLabWindow : Window
             BuildLocked = _build.SelectedIndex > 0 && _lockBuild.IsChecked == true,
             CurrentLevel = _level.SelectedIndex + 1,
             Opening = _opening,
-            TeamPlay = _team
+            TeamPlay = _team,
+            PartyKnown = _partyMode.SelectedIndex is 0 or 1,
+            GaolAgreed = _team && _gaolAgreed.IsChecked == true
         };
         var kit = options.Kit;
         if (_runes.IsChecked == true) kit = kit.Add(BuildGuide.Materials[2]);
@@ -583,6 +599,8 @@ internal sealed partial class ExpeditionLabWindow : Window
         var tag = InitialProperty();
         _initialProperty.Visibility = tag.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
         _initialProperty.Content = "初始武器已附加" + tag;
+        _gaolAgreed.Visibility = _team && _gaolKey.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+        if (_gaolAgreed.Visibility != Visibility.Visible) _gaolAgreed.IsChecked = false;
         var options = RehearsalSettings(role);
         var gear = SimulateInventory(role);
         _techniques.Sync(role, gear, true, true, (item, technique, value) =>
@@ -592,7 +610,7 @@ internal sealed partial class ExpeditionLabWindow : Window
             Replan();
         });
         var advice = BuildGuide.Rank(options, gear);
-        var needs = JourneyNeeds.FromBuild(options, advice, gear.Length > 0, advice.Active.HasFamily,
+        var needs = JourneyNeeds.FromBuild(options, advice, ExpeditionBuild.HasAttack(gear, options.CurrentLevel), advice.Active.HasFamily,
             options.CurrentLevel, _flasks.SelectedIndex, _low.IsChecked == true);
         _wallet.IsEnabled = !needs.CanLevel;
         bool valid = _wallet.Text.Length is > 0 and <= 7 && _wallet.Text.All(char.IsAsciiDigit);
@@ -601,7 +619,7 @@ internal sealed partial class ExpeditionLabWindow : Window
         needs = needs with { Runes = balance, EstimatedLevel = enough, CanLevel = needs.CanLevel || enough };
         var funds = _runes.IsChecked == true ? "已勾选够升级" : balance.HasValue ? $"{balance:N0} 卢恩" :
             _wallet.Text.Length == 0 ? "卢恩未知" : "余额请填数字";
-        _situation.Header = (_team ? "组队" : "单人") + $"   ·   药瓶 {needs.Flasks}   ·   " + funds;
+        _situation.Header = _partyMode.SelectedItem + $"   ·   药瓶 {needs.Flasks}   ·   " + funds;
         _needs = needs;
         ShowForks(needs);
         _summary.Text = advice.Label + "  ·  " + needs.Objective;

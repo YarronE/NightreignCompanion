@@ -20,6 +20,7 @@ internal sealed partial class LivePilotWindow
         CheckExpeditions(Check); CheckLiveJourney(Check); CheckOpeningRelics(Check); CheckRelicResume(Check);
         CheckCommunity(Check);
         CheckWaypointTasks(Check); CheckKeyEvidence(Check);
+        CheckCoaching(Check);
         CheckFieldDocumentPairing(Check);
         var timing=new NightreignCompanion.Core.FramePractice(60,90,12);
         timing.Record(TimeSpan.FromSeconds(1.45));

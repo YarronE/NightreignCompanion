@@ -76,7 +76,7 @@ internal sealed partial class LivePilotWindow
             empty ? "药瓶已空，先脱离战斗" : injured ? "血量偏低，先脱离战斗" :
             needs.EstimatedLevel && plan.Points[stop.Index].Kind == PoiKind.Grace ? needs.Budget : stop.Action;
         var caption = safety ? action : sawKey || needs.HasStoneswordKey && local?.Heading is ("大教堂" or "要塞")
-            ? "已拿钥匙  ·  " + (needs.Level < needs.GaolLevel && !needs.CanLevel ? $"建议{needs.GaolLevel}级再打监牢" : action)
+            ? "已拿钥匙  ·  " + (needs.PartyKnown && (needs.Solo || needs.GaolAgreed) && needs.Level < needs.GaolLevel && !needs.CanLevel ? $"建议{needs.GaolLevel}级再打监牢" : action)
             : leveled ? $"已升到{needs.Level}级  ·  " + action
             : refilled ? $"药瓶现有{needs.Flasks}次  ·  " + action : action;
         var label = "上次定位";

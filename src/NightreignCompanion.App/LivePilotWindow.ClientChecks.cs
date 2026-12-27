@@ -57,14 +57,14 @@ internal sealed partial class LivePilotWindow
         Feed(3, "1人"); Feed(3, "1人"); Feed(4, "1人", "2"); Feed(5, "1人");
         check(tracker.Observed == null, "replayed revisions and conflicting focused digits cannot confirm a party");
         Feed(6, "]人", "1");
-        check(tracker.Observed == 1 && !tracker.Resolve(true), "two independent labelled single-player readings change build ranking");
+        check(tracker.Observed == 1 && tracker.Team == false, "two independent labelled single-player readings change build ranking");
         tracker.ManualTeam = true;
-        check(tracker.Disagrees && tracker.Resolve(false), "a deliberate party override wins against a conflicting observation");
+        check(tracker.Disagrees && tracker.Team == true, "a deliberate party override wins against a conflicting observation");
         tracker.ManualTeam = null;
         Feed(7, "2人"); Feed(8, "2人", age: 4000);
         check(tracker.Observed == null, "a changed setting and a long pause invalidate the earlier party reading");
         Feed(9, "2人", age: 4100);
-        check(tracker.Observed == 2 && tracker.Resolve(false), "duos use team-capable recommendations");
+        check(tracker.Observed == 2 && tracker.Team == true, "duos use team-capable recommendations");
         Feed(10, "2人", generation: 2, age: 4200);
         check(tracker.Observed == null, "the new window has no party until it is independently confirmed");
     }
