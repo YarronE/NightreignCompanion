@@ -1,0 +1,1051 @@
+{
+  "schemaVersion": 1,
+  "sourceMode": "synthetic",
+  "mapId": "synthetic-diagram-not-game-map",
+  "day": 1,
+  "currentNodeId": "start",
+  "player": {
+    "level": 5,
+    "upgrade": 1,
+    "flasks": 2,
+    "maxNoviceBurden": 3
+  },
+  "intent": {
+    "characterId": "\u8FD1\u6218\u89D2\u8272A",
+    "targetTag": "holy",
+    "preferredWeaponFamily": "greatsword",
+    "objective": "OverallValue"
+  },
+  "timeBudgetSeconds": 400,
+  "reserveSeconds": 40,
+  "completedNodeIds": [],
+  "skippedNodeIds": [],
+  "nodes": [
+    {
+      "id": "start",
+      "name": "\u5408\u6210\u5F53\u524D\u4F4D\u7F6E",
+      "day": 1,
+      "isRewardStop": false,
+      "hasEncounter": false,
+      "position": {
+        "x": 0.12,
+        "y": 0.52
+      },
+      "clearanceSeconds": 0,
+      "requirements": null,
+      "tags": [],
+      "rewards": [],
+      "counterUtilities": [],
+      "weaponUtilities": [],
+      "sourceIds": [
+        "fixture"
+      ]
+    },
+    {
+      "id": "church",
+      "name": "\u5408\u6210\u8865\u7ED9\u70B9",
+      "day": 1,
+      "isRewardStop": true,
+      "hasEncounter": false,
+      "position": {
+        "x": 0.28,
+        "y": 0.65
+      },
+      "clearanceSeconds": 20,
+      "requirements": null,
+      "tags": [
+        "church"
+      ],
+      "rewards": [
+        {
+          "key": "broad",
+          "label": "\u5408\u6210\u901A\u7528\u4EF7\u503C",
+          "value": 10,
+          "sourceIds": [
+            "fixture"
+          ]
+        }
+      ],
+      "counterUtilities": [],
+      "weaponUtilities": [],
+      "sourceIds": [
+        "fixture"
+      ]
+    },
+    {
+      "id": "camp",
+      "name": "\u5408\u6210\u4F4E\u8D1F\u62C5\u8425\u5730",
+      "day": 1,
+      "isRewardStop": true,
+      "hasEncounter": true,
+      "position": {
+        "x": 0.46,
+        "y": 0.68
+      },
+      "clearanceSeconds": 30,
+      "requirements": {
+        "minimumLevel": 3,
+        "minimumUpgrade": 1,
+        "minimumFlasks": 1,
+        "noviceBurden": 2,
+        "expertOnly": false,
+        "requiredCounterTags": [],
+        "sourceIds": [
+          "fixture"
+        ]
+      },
+      "tags": [],
+      "rewards": [
+        {
+          "key": "broad",
+          "label": "\u5408\u6210\u901A\u7528\u4EF7\u503C",
+          "value": 20,
+          "sourceIds": [
+            "fixture"
+          ]
+        }
+      ],
+      "counterUtilities": [],
+      "weaponUtilities": [],
+      "sourceIds": [
+        "fixture"
+      ]
+    },
+    {
+      "id": "value",
+      "name": "\u5408\u6210\u9AD8\u901A\u7528\u4EF7\u503C\u70B9",
+      "day": 1,
+      "isRewardStop": true,
+      "hasEncounter": true,
+      "position": {
+        "x": 0.65,
+        "y": 0.65
+      },
+      "clearanceSeconds": 40,
+      "requirements": {
+        "minimumLevel": 3,
+        "minimumUpgrade": 1,
+        "minimumFlasks": 1,
+        "noviceBurden": 2,
+        "expertOnly": false,
+        "requiredCounterTags": [],
+        "sourceIds": [
+          "fixture"
+        ]
+      },
+      "tags": [],
+      "rewards": [
+        {
+          "key": "broad",
+          "label": "\u5408\u6210\u901A\u7528\u4EF7\u503C",
+          "value": 25,
+          "sourceIds": [
+            "fixture"
+          ]
+        }
+      ],
+      "counterUtilities": [],
+      "weaponUtilities": [],
+      "sourceIds": [
+        "fixture"
+      ]
+    },
+    {
+      "id": "counter",
+      "name": "\u5408\u6210\u76EE\u6807\u5BF9\u7B56\u70B9",
+      "day": 1,
+      "isRewardStop": true,
+      "hasEncounter": true,
+      "position": {
+        "x": 0.37,
+        "y": 0.31
+      },
+      "clearanceSeconds": 40,
+      "requirements": {
+        "minimumLevel": 3,
+        "minimumUpgrade": 1,
+        "minimumFlasks": 1,
+        "noviceBurden": 2,
+        "expertOnly": false,
+        "requiredCounterTags": [],
+        "sourceIds": [
+          "fixture"
+        ]
+      },
+      "tags": [],
+      "rewards": [
+        {
+          "key": "broad",
+          "label": "\u5408\u6210\u901A\u7528\u4EF7\u503C",
+          "value": 4,
+          "sourceIds": [
+            "fixture"
+          ]
+        }
+      ],
+      "counterUtilities": [
+        {
+          "key": "holy",
+          "label": "\u5408\u6210\u5BF9\u7B56\u8986\u76D6",
+          "value": 12,
+          "sourceIds": [
+            "fixture"
+          ]
+        }
+      ],
+      "weaponUtilities": [],
+      "sourceIds": [
+        "fixture"
+      ]
+    },
+    {
+      "id": "preferred",
+      "name": "\u5408\u6210\u504F\u597D\u6B66\u5668\u70B9",
+      "day": 1,
+      "isRewardStop": true,
+      "hasEncounter": true,
+      "position": {
+        "x": 0.25,
+        "y": 0.2
+      },
+      "clearanceSeconds": 40,
+      "requirements": {
+        "minimumLevel": 3,
+        "minimumUpgrade": 1,
+        "minimumFlasks": 1,
+        "noviceBurden": 2,
+        "expertOnly": false,
+        "requiredCounterTags": [],
+        "sourceIds": [
+          "fixture"
+        ]
+      },
+      "tags": [],
+      "rewards": [
+        {
+          "key": "broad",
+          "label": "\u5408\u6210\u901A\u7528\u4EF7\u503C",
+          "value": 4,
+          "sourceIds": [
+            "fixture"
+          ]
+        }
+      ],
+      "counterUtilities": [],
+      "weaponUtilities": [
+        {
+          "key": "greatsword",
+          "label": "\u5408\u6210\u6B66\u5668\u504F\u597D",
+          "value": 12,
+          "sourceIds": [
+            "fixture"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "fixture"
+      ]
+    },
+    {
+      "id": "hard",
+      "name": "\u5408\u6210\u9AD8\u6536\u76CA\u96BE\u6218\u9677\u9631",
+      "day": 1,
+      "isRewardStop": true,
+      "hasEncounter": true,
+      "position": {
+        "x": 0.78,
+        "y": 0.22
+      },
+      "clearanceSeconds": 40,
+      "requirements": {
+        "minimumLevel": 30,
+        "minimumUpgrade": 1,
+        "minimumFlasks": 1,
+        "noviceBurden": 9,
+        "expertOnly": false,
+        "requiredCounterTags": [],
+        "sourceIds": [
+          "fixture"
+        ]
+      },
+      "tags": [],
+      "rewards": [
+        {
+          "key": "broad",
+          "label": "\u5408\u6210\u901A\u7528\u4EF7\u503C",
+          "value": 1000,
+          "sourceIds": [
+            "fixture"
+          ]
+        }
+      ],
+      "counterUtilities": [],
+      "weaponUtilities": [],
+      "sourceIds": [
+        "fixture"
+      ]
+    },
+    {
+      "id": "unknown",
+      "name": "\u5408\u6210\u6761\u4EF6\u672A\u77E5\u6218\u6597",
+      "day": 1,
+      "isRewardStop": true,
+      "hasEncounter": true,
+      "position": {
+        "x": 0.79,
+        "y": 0.42
+      },
+      "clearanceSeconds": 40,
+      "requirements": {
+        "minimumLevel": 3,
+        "minimumUpgrade": null,
+        "minimumFlasks": 1,
+        "noviceBurden": 2,
+        "expertOnly": false,
+        "requiredCounterTags": [],
+        "sourceIds": [
+          "fixture"
+        ]
+      },
+      "tags": [],
+      "rewards": [
+        {
+          "key": "broad",
+          "label": "\u5408\u6210\u901A\u7528\u4EF7\u503C",
+          "value": 500,
+          "sourceIds": [
+            "fixture"
+          ]
+        }
+      ],
+      "counterUtilities": [],
+      "weaponUtilities": [],
+      "sourceIds": [
+        "fixture"
+      ]
+    },
+    {
+      "id": "expert",
+      "name": "\u5408\u6210\u9AD8\u624B\u4E13\u7528\u5206\u652F",
+      "day": 1,
+      "isRewardStop": true,
+      "hasEncounter": true,
+      "position": {
+        "x": 0.56,
+        "y": 0.12
+      },
+      "clearanceSeconds": 40,
+      "requirements": {
+        "minimumLevel": 3,
+        "minimumUpgrade": 1,
+        "minimumFlasks": 1,
+        "noviceBurden": 2,
+        "expertOnly": true,
+        "requiredCounterTags": [],
+        "sourceIds": [
+          "fixture"
+        ]
+      },
+      "tags": [],
+      "rewards": [
+        {
+          "key": "broad",
+          "label": "\u5408\u6210\u901A\u7528\u4EF7\u503C",
+          "value": 400,
+          "sourceIds": [
+            "fixture"
+          ]
+        }
+      ],
+      "counterUtilities": [],
+      "weaponUtilities": [],
+      "sourceIds": [
+        "fixture"
+      ]
+    },
+    {
+      "id": "isolated",
+      "name": "\u5408\u6210\u672A\u8FDE\u901A\u5907\u9009",
+      "day": 1,
+      "isRewardStop": true,
+      "hasEncounter": false,
+      "position": {
+        "x": 0.85,
+        "y": 0.81
+      },
+      "clearanceSeconds": 20,
+      "requirements": null,
+      "tags": [],
+      "rewards": [
+        {
+          "key": "broad",
+          "label": "\u5408\u6210\u901A\u7528\u4EF7\u503C",
+          "value": 300,
+          "sourceIds": [
+            "fixture"
+          ]
+        }
+      ],
+      "counterUtilities": [],
+      "weaponUtilities": [],
+      "sourceIds": [
+        "fixture"
+      ]
+    },
+    {
+      "id": "matchup",
+      "name": "\u5408\u6210\u7F3A\u5C11\u5F53\u524D\u5BF9\u7B56\u7684\u6218\u6597",
+      "day": 1,
+      "isRewardStop": true,
+      "hasEncounter": true,
+      "position": {
+        "x": 0.61,
+        "y": 0.4
+      },
+      "clearanceSeconds": 40,
+      "requirements": {
+        "minimumLevel": 3,
+        "minimumUpgrade": 1,
+        "minimumFlasks": 1,
+        "noviceBurden": 2,
+        "expertOnly": false,
+        "requiredCounterTags": [
+          "holy"
+        ],
+        "sourceIds": [
+          "fixture"
+        ]
+      },
+      "tags": [],
+      "rewards": [
+        {
+          "key": "broad",
+          "label": "\u5408\u6210\u901A\u7528\u4EF7\u503C",
+          "value": 600,
+          "sourceIds": [
+            "fixture"
+          ]
+        }
+      ],
+      "counterUtilities": [],
+      "weaponUtilities": [],
+      "sourceIds": [
+        "fixture"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "church",
+      "travelSeconds": 20,
+      "confirmed": true,
+      "sourceIds": [
+        "fixture"
+      ]
+    },
+    {
+      "from": "church",
+      "to": "camp",
+      "travelSeconds": 20,
+      "confirmed": true,
+      "sourceIds": [
+        "fixture"
+      ]
+    },
+    {
+      "from": "camp",
+      "to": "value",
+      "travelSeconds": 20,
+      "confirmed": true,
+      "sourceIds": [
+        "fixture"
+      ]
+    },
+    {
+      "from": "start",
+      "to": "counter",
+      "travelSeconds": 40,
+      "confirmed": true,
+      "sourceIds": [
+        "fixture"
+      ]
+    },
+    {
+      "from": "counter",
+      "to": "church",
+      "travelSeconds": 20,
+      "confirmed": true,
+      "sourceIds": [
+        "fixture"
+      ]
+    },
+    {
+      "from": "start",
+      "to": "preferred",
+      "travelSeconds": 50,
+      "confirmed": true,
+      "sourceIds": [
+        "fixture"
+      ]
+    },
+    {
+      "from": "preferred",
+      "to": "church",
+      "travelSeconds": 20,
+      "confirmed": true,
+      "sourceIds": [
+        "fixture"
+      ]
+    },
+    {
+      "from": "start",
+      "to": "hard",
+      "travelSeconds": 20,
+      "confirmed": true,
+      "sourceIds": [
+        "fixture"
+      ]
+    },
+    {
+      "from": "start",
+      "to": "unknown",
+      "travelSeconds": 20,
+      "confirmed": true,
+      "sourceIds": [
+        "fixture"
+      ]
+    },
+    {
+      "from": "start",
+      "to": "expert",
+      "travelSeconds": 20,
+      "confirmed": true,
+      "sourceIds": [
+        "fixture"
+      ]
+    },
+    {
+      "from": "counter",
+      "to": "matchup",
+      "travelSeconds": 20,
+      "confirmed": true,
+      "sourceIds": [
+        "fixture"
+      ]
+    }
+  ],
+  "inventory": [
+    {
+      "id": "held-blade",
+      "name": "\u5408\u6210\u5F53\u524D\u77ED\u5251",
+      "weaponFamily": "dagger",
+      "confirmed": true,
+      "isPoolOnly": false,
+      "position": "MainHand",
+      "baseUtility": 8,
+      "characterUtilities": [
+        {
+          "key": "\u8FD1\u6218\u89D2\u8272A",
+          "label": "\u5408\u6210\u8FD1\u6218\u89D2\u8272\u9002\u6027",
+          "value": 4,
+          "sourceIds": [
+            "fixture"
+          ]
+        },
+        {
+          "key": "\u8FDC\u7A0B\u89D2\u8272B",
+          "label": "\u5408\u6210\u8FDC\u7A0B\u89D2\u8272\u9002\u6027",
+          "value": 0,
+          "sourceIds": [
+            "fixture"
+          ]
+        }
+      ],
+      "counterUtilities": [
+        {
+          "key": "holy",
+          "label": "\u5408\u6210\u5BF9\u7B56\u8986\u76D6",
+          "value": 0,
+          "sourceIds": [
+            "fixture"
+          ]
+        }
+      ],
+      "weaponUtilities": [
+        {
+          "key": "greatsword",
+          "label": "\u5408\u6210\u6B66\u5668\u504F\u597D",
+          "value": 0,
+          "sourceIds": [
+            "fixture"
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "id": "old-carried",
+          "name": "\u5408\u6210\u643A\u5E26\u8BCD\u6761",
+          "confirmed": true,
+          "utility": 2,
+          "scope": "Carried",
+          "condition": "Satisfied",
+          "stacking": "Unique",
+          "stackingKey": "carried-a",
+          "characterId": "",
+          "targetTag": "",
+          "sourceIds": [
+            "fixture"
+          ]
+        }
+      ],
+      "tactics": [
+        {
+          "characterId": "\u8FD1\u6218\u89D2\u8272A",
+          "text": "\u7B49\u5F85\u76EE\u6807\u52A8\u4F5C\u7ED3\u675F\u540E\u518D\u51FA\u624B\uFF0C\u5B8C\u6210\u4E00\u8F6E\u653B\u51FB\u5C31\u89C2\u5BDF\u9000\u8DEF\u3002",
+          "conditions": "\u76EE\u6807\u52A8\u4F5C\u5DF2\u7ED3\u675F\uFF0C\u5468\u56F4\u6709\u53EF\u9000\u51FA\u7684\u7A7A\u95F4\u3002",
+          "condition": "Satisfied",
+          "sourceIds": [
+            "fixture"
+          ]
+        },
+        {
+          "characterId": "\u8FDC\u7A0B\u89D2\u8272B",
+          "text": "\u5148\u4FDD\u6301\u89C6\u91CE\u548C\u9000\u8DEF\uFF0C\u518D\u5728\u76EE\u6807\u52A8\u4F5C\u7ED3\u675F\u540E\u5C1D\u8BD5\u4E00\u6B21\u653B\u51FB\u3002",
+          "conditions": "\u5DF2\u4FDD\u6301\u76EE\u6807\u89C6\u91CE\uFF0C\u8EAB\u540E\u6709\u53EF\u7528\u7684\u9000\u8DEF\u3002",
+          "condition": "Satisfied",
+          "sourceIds": [
+            "fixture"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "fixture"
+      ]
+    },
+    {
+      "id": "held-passive",
+      "name": "\u5408\u6210\u80CC\u5305\u7269\u54C1",
+      "weaponFamily": "tool",
+      "confirmed": true,
+      "isPoolOnly": false,
+      "position": "Carried",
+      "baseUtility": 0,
+      "characterUtilities": [
+        {
+          "key": "\u8FD1\u6218\u89D2\u8272A",
+          "label": "\u5408\u6210\u8FD1\u6218\u89D2\u8272\u9002\u6027",
+          "value": 0,
+          "sourceIds": [
+            "fixture"
+          ]
+        },
+        {
+          "key": "\u8FDC\u7A0B\u89D2\u8272B",
+          "label": "\u5408\u6210\u8FDC\u7A0B\u89D2\u8272\u9002\u6027",
+          "value": 0,
+          "sourceIds": [
+            "fixture"
+          ]
+        }
+      ],
+      "counterUtilities": [
+        {
+          "key": "holy",
+          "label": "\u5408\u6210\u5BF9\u7B56\u8986\u76D6",
+          "value": 0,
+          "sourceIds": [
+            "fixture"
+          ]
+        }
+      ],
+      "weaponUtilities": [
+        {
+          "key": "greatsword",
+          "label": "\u5408\u6210\u6B66\u5668\u504F\u597D",
+          "value": 0,
+          "sourceIds": [
+            "fixture"
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "id": "inactive-hand",
+          "name": "\u5408\u6210\u9700\u8981\u624B\u6301\u7684\u8BCD\u6761",
+          "confirmed": true,
+          "utility": 100,
+          "scope": "InHand",
+          "condition": "Satisfied",
+          "stacking": "Unique",
+          "stackingKey": "inactive-a",
+          "characterId": "",
+          "targetTag": "",
+          "sourceIds": [
+            "fixture"
+          ]
+        }
+      ],
+      "tactics": [
+        {
+          "characterId": "\u8FD1\u6218\u89D2\u8272A",
+          "text": "\u7B49\u5F85\u76EE\u6807\u52A8\u4F5C\u7ED3\u675F\u540E\u518D\u51FA\u624B\uFF0C\u5B8C\u6210\u4E00\u8F6E\u653B\u51FB\u5C31\u89C2\u5BDF\u9000\u8DEF\u3002",
+          "conditions": "\u76EE\u6807\u52A8\u4F5C\u5DF2\u7ED3\u675F\uFF0C\u5468\u56F4\u6709\u53EF\u9000\u51FA\u7684\u7A7A\u95F4\u3002",
+          "condition": "Satisfied",
+          "sourceIds": [
+            "fixture"
+          ]
+        },
+        {
+          "characterId": "\u8FDC\u7A0B\u89D2\u8272B",
+          "text": "\u5148\u4FDD\u6301\u89C6\u91CE\u548C\u9000\u8DEF\uFF0C\u518D\u5728\u76EE\u6807\u52A8\u4F5C\u7ED3\u675F\u540E\u5C1D\u8BD5\u4E00\u6B21\u653B\u51FB\u3002",
+          "conditions": "\u5DF2\u4FDD\u6301\u76EE\u6807\u89C6\u91CE\uFF0C\u8EAB\u540E\u6709\u53EF\u7528\u7684\u9000\u8DEF\u3002",
+          "condition": "Satisfied",
+          "sourceIds": [
+            "fixture"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "fixture"
+      ]
+    }
+  ],
+  "inventoryCapacity": 8,
+  "inventoryCapacitySourceIds": [
+    "fixture"
+  ],
+  "orbCandidates": [
+    {
+      "id": "orb-sword",
+      "name": "\u5408\u6210\u7403\u4F53\u5927\u5251",
+      "weaponFamily": "greatsword",
+      "confirmed": true,
+      "isPoolOnly": false,
+      "position": "None",
+      "baseUtility": 14,
+      "characterUtilities": [
+        {
+          "key": "\u8FD1\u6218\u89D2\u8272A",
+          "label": "\u5408\u6210\u8FD1\u6218\u89D2\u8272\u9002\u6027",
+          "value": 8,
+          "sourceIds": [
+            "fixture"
+          ]
+        },
+        {
+          "key": "\u8FDC\u7A0B\u89D2\u8272B",
+          "label": "\u5408\u6210\u8FDC\u7A0B\u89D2\u8272\u9002\u6027",
+          "value": 1,
+          "sourceIds": [
+            "fixture"
+          ]
+        }
+      ],
+      "counterUtilities": [
+        {
+          "key": "holy",
+          "label": "\u5408\u6210\u5BF9\u7B56\u8986\u76D6",
+          "value": 2,
+          "sourceIds": [
+            "fixture"
+          ]
+        }
+      ],
+      "weaponUtilities": [
+        {
+          "key": "greatsword",
+          "label": "\u5408\u6210\u6B66\u5668\u504F\u597D",
+          "value": 8,
+          "sourceIds": [
+            "fixture"
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "id": "sword-hand",
+          "name": "\u5408\u6210\u624B\u6301\u8BCD\u6761",
+          "confirmed": true,
+          "utility": 3,
+          "scope": "InHand",
+          "condition": "Satisfied",
+          "stacking": "Unique",
+          "stackingKey": "hand-a",
+          "characterId": "",
+          "targetTag": "",
+          "sourceIds": [
+            "fixture"
+          ]
+        }
+      ],
+      "tactics": [
+        {
+          "characterId": "\u8FD1\u6218\u89D2\u8272A",
+          "text": "\u7B49\u5F85\u76EE\u6807\u52A8\u4F5C\u7ED3\u675F\u540E\u518D\u51FA\u624B\uFF0C\u5B8C\u6210\u4E00\u8F6E\u653B\u51FB\u5C31\u89C2\u5BDF\u9000\u8DEF\u3002",
+          "conditions": "\u76EE\u6807\u52A8\u4F5C\u5DF2\u7ED3\u675F\uFF0C\u5468\u56F4\u6709\u53EF\u9000\u51FA\u7684\u7A7A\u95F4\u3002",
+          "condition": "Satisfied",
+          "sourceIds": [
+            "fixture"
+          ]
+        },
+        {
+          "characterId": "\u8FDC\u7A0B\u89D2\u8272B",
+          "text": "\u5148\u4FDD\u6301\u89C6\u91CE\u548C\u9000\u8DEF\uFF0C\u518D\u5728\u76EE\u6807\u52A8\u4F5C\u7ED3\u675F\u540E\u5C1D\u8BD5\u4E00\u6B21\u653B\u51FB\u3002",
+          "conditions": "\u5DF2\u4FDD\u6301\u76EE\u6807\u89C6\u91CE\uFF0C\u8EAB\u540E\u6709\u53EF\u7528\u7684\u9000\u8DEF\u3002",
+          "condition": "Satisfied",
+          "sourceIds": [
+            "fixture"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "fixture"
+      ]
+    },
+    {
+      "id": "orb-bow",
+      "name": "\u5408\u6210\u7403\u4F53\u5F13",
+      "weaponFamily": "bow",
+      "confirmed": true,
+      "isPoolOnly": false,
+      "position": "None",
+      "baseUtility": 13,
+      "characterUtilities": [
+        {
+          "key": "\u8FD1\u6218\u89D2\u8272A",
+          "label": "\u5408\u6210\u8FD1\u6218\u89D2\u8272\u9002\u6027",
+          "value": 0,
+          "sourceIds": [
+            "fixture"
+          ]
+        },
+        {
+          "key": "\u8FDC\u7A0B\u89D2\u8272B",
+          "label": "\u5408\u6210\u8FDC\u7A0B\u89D2\u8272\u9002\u6027",
+          "value": 12,
+          "sourceIds": [
+            "fixture"
+          ]
+        }
+      ],
+      "counterUtilities": [
+        {
+          "key": "holy",
+          "label": "\u5408\u6210\u5BF9\u7B56\u8986\u76D6",
+          "value": 6,
+          "sourceIds": [
+            "fixture"
+          ]
+        }
+      ],
+      "weaponUtilities": [
+        {
+          "key": "greatsword",
+          "label": "\u5408\u6210\u6B66\u5668\u504F\u597D",
+          "value": 0,
+          "sourceIds": [
+            "fixture"
+          ]
+        }
+      ],
+      "effects": [],
+      "tactics": [
+        {
+          "characterId": "\u8FD1\u6218\u89D2\u8272A",
+          "text": "\u7B49\u5F85\u76EE\u6807\u52A8\u4F5C\u7ED3\u675F\u540E\u518D\u51FA\u624B\uFF0C\u5B8C\u6210\u4E00\u8F6E\u653B\u51FB\u5C31\u89C2\u5BDF\u9000\u8DEF\u3002",
+          "conditions": "\u76EE\u6807\u52A8\u4F5C\u5DF2\u7ED3\u675F\uFF0C\u5468\u56F4\u6709\u53EF\u9000\u51FA\u7684\u7A7A\u95F4\u3002",
+          "condition": "Satisfied",
+          "sourceIds": [
+            "fixture"
+          ]
+        },
+        {
+          "characterId": "\u8FDC\u7A0B\u89D2\u8272B",
+          "text": "\u5148\u4FDD\u6301\u89C6\u91CE\u548C\u9000\u8DEF\uFF0C\u518D\u5728\u76EE\u6807\u52A8\u4F5C\u7ED3\u675F\u540E\u5C1D\u8BD5\u4E00\u6B21\u653B\u51FB\u3002",
+          "conditions": "\u5DF2\u4FDD\u6301\u76EE\u6807\u89C6\u91CE\uFF0C\u8EAB\u540E\u6709\u53EF\u7528\u7684\u9000\u8DEF\u3002",
+          "condition": "Satisfied",
+          "sourceIds": [
+            "fixture"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "fixture"
+      ]
+    },
+    {
+      "id": "orb-unknown",
+      "name": "\u5408\u6210\u8BCD\u6761\u672A\u77E5\u5019\u9009",
+      "weaponFamily": "greatsword",
+      "confirmed": true,
+      "isPoolOnly": false,
+      "position": "None",
+      "baseUtility": 50,
+      "characterUtilities": [
+        {
+          "key": "\u8FD1\u6218\u89D2\u8272A",
+          "label": "\u5408\u6210\u8FD1\u6218\u89D2\u8272\u9002\u6027",
+          "value": 20,
+          "sourceIds": [
+            "fixture"
+          ]
+        },
+        {
+          "key": "\u8FDC\u7A0B\u89D2\u8272B",
+          "label": "\u5408\u6210\u8FDC\u7A0B\u89D2\u8272\u9002\u6027",
+          "value": 20,
+          "sourceIds": [
+            "fixture"
+          ]
+        }
+      ],
+      "counterUtilities": [
+        {
+          "key": "holy",
+          "label": "\u5408\u6210\u5BF9\u7B56\u8986\u76D6",
+          "value": 10,
+          "sourceIds": [
+            "fixture"
+          ]
+        }
+      ],
+      "weaponUtilities": [
+        {
+          "key": "greatsword",
+          "label": "\u5408\u6210\u6B66\u5668\u504F\u597D",
+          "value": 10,
+          "sourceIds": [
+            "fixture"
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "id": "unknown-effect",
+          "name": "\u5408\u6210\u53E0\u52A0\u672A\u77E5\u8BCD\u6761",
+          "confirmed": true,
+          "utility": 200,
+          "scope": "InHand",
+          "condition": "Satisfied",
+          "stacking": "Unknown",
+          "stackingKey": "unknown-a",
+          "characterId": "",
+          "targetTag": "",
+          "sourceIds": [
+            "fixture"
+          ]
+        }
+      ],
+      "tactics": [
+        {
+          "characterId": "\u8FD1\u6218\u89D2\u8272A",
+          "text": "\u7B49\u5F85\u76EE\u6807\u52A8\u4F5C\u7ED3\u675F\u540E\u518D\u51FA\u624B\uFF0C\u5B8C\u6210\u4E00\u8F6E\u653B\u51FB\u5C31\u89C2\u5BDF\u9000\u8DEF\u3002",
+          "conditions": "\u76EE\u6807\u52A8\u4F5C\u5DF2\u7ED3\u675F\uFF0C\u5468\u56F4\u6709\u53EF\u9000\u51FA\u7684\u7A7A\u95F4\u3002",
+          "condition": "Satisfied",
+          "sourceIds": [
+            "fixture"
+          ]
+        },
+        {
+          "characterId": "\u8FDC\u7A0B\u89D2\u8272B",
+          "text": "\u5148\u4FDD\u6301\u89C6\u91CE\u548C\u9000\u8DEF\uFF0C\u518D\u5728\u76EE\u6807\u52A8\u4F5C\u7ED3\u675F\u540E\u5C1D\u8BD5\u4E00\u6B21\u653B\u51FB\u3002",
+          "conditions": "\u5DF2\u4FDD\u6301\u76EE\u6807\u89C6\u91CE\uFF0C\u8EAB\u540E\u6709\u53EF\u7528\u7684\u9000\u8DEF\u3002",
+          "condition": "Satisfied",
+          "sourceIds": [
+            "fixture"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "fixture"
+      ]
+    },
+    {
+      "id": "pool-only",
+      "name": "\u5408\u6210\u6389\u843D\u6C60\u5360\u4F4D",
+      "weaponFamily": "greatsword",
+      "confirmed": false,
+      "isPoolOnly": true,
+      "position": "None",
+      "baseUtility": 9999,
+      "characterUtilities": [
+        {
+          "key": "\u8FD1\u6218\u89D2\u8272A",
+          "label": "\u5408\u6210\u8FD1\u6218\u89D2\u8272\u9002\u6027",
+          "value": 999,
+          "sourceIds": [
+            "fixture"
+          ]
+        },
+        {
+          "key": "\u8FDC\u7A0B\u89D2\u8272B",
+          "label": "\u5408\u6210\u8FDC\u7A0B\u89D2\u8272\u9002\u6027",
+          "value": 999,
+          "sourceIds": [
+            "fixture"
+          ]
+        }
+      ],
+      "counterUtilities": [
+        {
+          "key": "holy",
+          "label": "\u5408\u6210\u5BF9\u7B56\u8986\u76D6",
+          "value": 999,
+          "sourceIds": [
+            "fixture"
+          ]
+        }
+      ],
+      "weaponUtilities": [
+        {
+          "key": "greatsword",
+          "label": "\u5408\u6210\u6B66\u5668\u504F\u597D",
+          "value": 999,
+          "sourceIds": [
+            "fixture"
+          ]
+        }
+      ],
+      "effects": [],
+      "tactics": [
+        {
+          "characterId": "\u8FD1\u6218\u89D2\u8272A",
+          "text": "\u7B49\u5F85\u76EE\u6807\u52A8\u4F5C\u7ED3\u675F\u540E\u518D\u51FA\u624B\uFF0C\u5B8C\u6210\u4E00\u8F6E\u653B\u51FB\u5C31\u89C2\u5BDF\u9000\u8DEF\u3002",
+          "conditions": "\u76EE\u6807\u52A8\u4F5C\u5DF2\u7ED3\u675F\uFF0C\u5468\u56F4\u6709\u53EF\u9000\u51FA\u7684\u7A7A\u95F4\u3002",
+          "condition": "Satisfied",
+          "sourceIds": [
+            "fixture"
+          ]
+        },
+        {
+          "characterId": "\u8FDC\u7A0B\u89D2\u8272B",
+          "text": "\u5148\u4FDD\u6301\u89C6\u91CE\u548C\u9000\u8DEF\uFF0C\u518D\u5728\u76EE\u6807\u52A8\u4F5C\u7ED3\u675F\u540E\u5C1D\u8BD5\u4E00\u6B21\u653B\u51FB\u3002",
+          "conditions": "\u5DF2\u4FDD\u6301\u76EE\u6807\u89C6\u91CE\uFF0C\u8EAB\u540E\u6709\u53EF\u7528\u7684\u9000\u8DEF\u3002",
+          "condition": "Satisfied",
+          "sourceIds": [
+            "fixture"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "fixture"
+      ]
+    }
+  ],
+  "guidanceRules": [],
+  "sources": {
+    "fixture": {
+      "title": "\u5408\u6210\u6D4B\u8BD5\u6570\u636E\uFF1B\u4E0D\u662F\u6E38\u620F\u53C2\u6570\u6216\u653B\u7565\u7ED3\u8BBA",
+      "kind": "synthetic",
+      "location": "samples/novice-session.synthetic.json",
+      "locator": "SampleSession.Create / synthetic fixture v1",
+      "buildVersion": "synthetic-v1-not-game",
+      "observedAt": null,
+      "confidence": "high",
+      "confirmationStatus": "synthetic",
+      "noviceApplicability": "\u4EC5\u7528\u4E8E\u9A8C\u8BC1\u8F6F\u4EF6\u8FC7\u6EE4\u4E0E\u6BD4\u8F83\uFF1B\u6240\u6709\u95E8\u69DB\u3001\u5750\u6807\u4E0E\u6570\u503C\u5747\u4E3A\u4EBA\u4E3A\u6784\u9020\u3002",
+      "conflictsWith": []
+    }
+  }
+}

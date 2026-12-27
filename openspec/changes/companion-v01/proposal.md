@@ -1,6 +1,6 @@
 # Companion v0.1 proposal
 
-Status: pending review. Repository bootstrap is authorized; runtime implementation awaits review of this complete design.
+Status: broader live design retains its review gates. The owner's 2026-10-25 continuation request authorizes the bounded manual route/loot slice in ../novice-route-loot. That change supersedes the implementation hold for its scope only; this proposal does not claim game capability or cue approval.
 
 ## Why
 

@@ -1,6 +1,6 @@
 # Companion behavior specification
 
-Status: proposed, pending review. No runtime requirement below is implemented by the bootstrap.
+Status: broader live specification. The 2026-10-25 manual route/loot change in ../../../novice-route-loot implements a bounded subset; automatic observation, controllers, live encounters and cues remain open. Consult that change and docs/STATUS.md for current evidence.
 
 ## ADDED Requirements
 

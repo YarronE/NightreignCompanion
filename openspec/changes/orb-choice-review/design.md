@@ -1,0 +1,1 @@
+Hold a bounded, target-bound review in the live host. An explicitly opened review can collect stable loot details from a configured selection ROI or manual entries. Keep the round for confirmation after the menu closes. Reset on new outing, replacement source or new review. Reuse the actual owned list and current journey needs.

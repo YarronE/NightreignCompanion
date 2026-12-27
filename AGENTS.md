@@ -4,7 +4,7 @@ Read README.md, ETHAN.md, docs/STATUS.md, and the active OpenSpec change before 
 
 ## Scope and review
 
-Repository bootstrap and publication of original design documents are authorized. The complete v0.1 design is pending review. Do not interpret creating this repository, a mode change, or synthetic tests as approval or completion of runtime features. Record the approved design version and scope before feature implementation.
+The implemented work branch covers the offline workspace, selected-window observation, game-attached companion, ordinary relic planning, expedition route and build guidance. See [live expedition](openspec/changes/live-expedition/spec.md) and [community builds](openspec/changes/community-relic-builds/spec.md). Preserve the separate per-move and hardware validation gates. A successful replay establishes behavior on its fixture only.
 
 Keep the project independent of CombatLens. Do not change the game, its launch or protection settings, or the upstream workbench. Do not inject, write process memory, install bypass drivers, or generate gameplay input. Ordinary read-only access may be investigated only within the approved capability test.
 

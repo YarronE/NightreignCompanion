@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Guides/*.json" />
+    <ProjectReference Include="../NightreignCompanion.Core/NightreignCompanion.Core.csproj" />
+    <ProjectReference Include="../NightreignCompanion.Capture/NightreignCompanion.Capture.csproj" />
+    <ProjectReference Include="../NightreignCompanion.Vision/NightreignCompanion.Vision.csproj" />
+    <ProjectReference Include="../NightreignCompanion.Data/NightreignCompanion.Data.csproj" />
+  </ItemGroup>
+</Project>

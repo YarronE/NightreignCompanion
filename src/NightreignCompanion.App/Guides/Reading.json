@@ -1,0 +1,3935 @@
+[
+  {
+    "Id": "b00",
+    "Role": "铁眼",
+    "Title": "出血毒弓的附魔思路",
+    "Note": "早期视频把初始弓中毒和血焰搭配，先在本局核对能否附魔。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1Nb7NzDESt/",
+    "Scope": "旧版",
+    "Published": "2025-05-31",
+    "Author": "幻岛Avalon",
+    "Duration": 187
+  },
+  {
+    "Id": "b03",
+    "Role": "铁眼",
+    "Title": "冰冻与出血弓",
+    "Note": "关注开局异常词条和弓能使用的战技，别把冻霜踏地当成弓战技。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1GB76zhEyf/",
+    "Scope": "旧版",
+    "Author": "幻岛Avalon",
+    "Published": "2025-06-01",
+    "Duration": 134
+  },
+  {
+    "Id": "b05",
+    "Role": "铁眼",
+    "Title": "高深度单人铁眼",
+    "Note": "对照单人局的走位和节奏。深夜遗物不纳入普通槽。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1Cf1KBKEgn/",
+    "Scope": "深夜",
+    "Author": "就叫做小右吧",
+    "Published": "2025-10-31",
+    "Duration": 1354
+  },
+  {
+    "Id": "a02",
+    "Role": "铁眼",
+    "Title": "铁之眼上手",
+    "Note": "先熟悉弓的站位，再练习标记后保持射线。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1LDKAzqEBN/",
+    "Author": "尚辞-",
+    "Published": "2025-06-20",
+    "Duration": 234,
+    "Start": 104,
+    "Segments": {
+      "被动": 18,
+      "技艺": 30,
+      "绝招": 59,
+      "武器": 84,
+      "遗物": 104,
+      "实战上篇": 116,
+      "实战下篇": 169
+    }
+  },
+  {
+    "Id": "a09",
+    "Role": "铁眼",
+    "Title": "左手弓的首日思路",
+    "Note": "研究左手留弓时能腾出哪只手处理近身敌人。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1FdGAzdErQ/",
+    "Author": "萨摩定春",
+    "Published": "2025-07-09",
+    "Duration": 2305,
+    "Topic": "跑图发育"
+  },
+  {
+    "Id": "y00",
+    "Role": "铁眼",
+    "Title": "射击节奏和标记",
+    "Note": "遗物章节在 13 分。09:23 起另讲异常，蓄力时注意体力和站位。",
+    "Site": "YouTube",
+    "Kind": "视频",
+    "Url": "https://www.youtube.com/watch?v=oeE3Pff7BMQ",
+    "Author": "Your Average Gamer",
+    "Published": "2025-06-05",
+    "Start": 780,
+    "Segments": {
+      "异常": 563,
+      "遗物": 780
+    }
+  },
+  {
+    "Id": "y01",
+    "Role": "铁眼",
+    "Title": "武器和遗物对照",
+    "Note": "先在 04:31 了解武器，再看遗物怎么配。",
+    "Site": "YouTube",
+    "Kind": "视频",
+    "Url": "https://www.youtube.com/watch?v=lVRAhXcztRM",
+    "Author": "banana mode",
+    "Published": "2025-07-04",
+    "Start": 346,
+    "Segments": {
+      "武器": 271,
+      "遗物": 346
+    }
+  },
+  {
+    "Id": "b11",
+    "Role": "追踪者",
+    "Title": "追踪者开局冰系战技",
+    "Note": "对照冻霜踏地的起手和追击，留意替换原战技的代价。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1k77QzCENA/",
+    "Published": "2025-06-03",
+    "Author": "御宅理论及其周边",
+    "Duration": 1897
+  },
+  {
+    "Id": "b14",
+    "Role": "追踪者",
+    "Title": "双大剑跳劈演示",
+    "Note": "用两把独立的大剑练落点，跳劈后先留撤退空间。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1yV7QzjEtt/",
+    "Author": "乱斗爆爆炒",
+    "Published": "2025-06-03",
+    "Duration": 819
+  },
+  {
+    "Id": "b16",
+    "Role": "追踪者",
+    "Title": "追踪者操作教学",
+    "Note": "结合钩爪位移观察什么时候适合近身。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1xQ7QznEvC/",
+    "Author": "乱斗爆爆炒",
+    "Published": "2025-06-03",
+    "Duration": 45
+  },
+  {
+    "Id": "b17",
+    "Role": "追踪者",
+    "Title": "钩爪、路线和配装",
+    "Note": "把首日发育顺序和遗物搭配放在同一局里看。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1c5MyzcEjE/",
+    "Published": "2025-06-14",
+    "Author": "靡靡之音1",
+    "Duration": 677,
+    "Topic": "跑图发育"
+  },
+  {
+    "Id": "y10",
+    "Role": "追踪者",
+    "Title": "钩爪与配装基础",
+    "Note": "04:58 起看武器和被动，08:20 起看遗物。",
+    "Site": "YouTube",
+    "Kind": "视频",
+    "Url": "https://www.youtube.com/watch?v=7ZmnHDOzNwg",
+    "Author": "Fextralife",
+    "Published": "2025-05-30",
+    "Start": 500,
+    "Segments": {
+      "武器与被动": 298,
+      "遗物": 500
+    }
+  },
+  {
+    "Id": "y11",
+    "Role": "追踪者",
+    "Title": "夜王战和遗物",
+    "Note": "先看实战和技能衔接，再对照作者携带的遗物。",
+    "Site": "YouTube",
+    "Kind": "视频",
+    "Url": "https://www.youtube.com/watch?v=_3IuL8DbvP8",
+    "Author": "Your Average Gamer",
+    "Published": "2025-07-09",
+    "Start": 783
+  },
+  {
+    "Id": "b22",
+    "Role": "守护者",
+    "Title": "守护者单人摇铃",
+    "Note": "研究单人远程补伤和团队专属词条的取舍，先看专注值。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1FVTBzCEHx/",
+    "Author": "Cinderella小辛",
+    "Published": "2025-06-10",
+    "Duration": 1740
+  },
+  {
+    "Id": "b25",
+    "Role": "守护者",
+    "Title": "守护者前排实战",
+    "Note": "对照持盾迎击与戟的出手机会，手测数据只作参考。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1p1GGzWEyP/",
+    "Author": "噢吼吼吼吼吼嘿",
+    "Published": "2025-07-11",
+    "Duration": 3303,
+    "Start": 838,
+    "Segments": {
+      "戟与轻重击": 139,
+      "防御": 257,
+      "旋风": 453,
+      "绝招": 544,
+      "输出": 652,
+      "遗物与词条": 838,
+      "单人发育": 1077,
+      "夜王战": 2893
+    }
+  },
+  {
+    "Id": "b26",
+    "Role": "守护者",
+    "Title": "守护者上手",
+    "Note": "结合盾牌与反击操作，判断挡完最后一下还剩多少精力。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1rFNbzCEsz/",
+    "Author": "奥利维诺",
+    "Published": "2025-06-16",
+    "Duration": 840
+  },
+  {
+    "Id": "y20",
+    "Role": "守护者",
+    "Title": "深夜守护者配装",
+    "Note": "02:10 先看普通遗物，05:17 后的深层词条另算。",
+    "Site": "YouTube",
+    "Kind": "视频",
+    "Url": "https://www.youtube.com/watch?v=A3iSo0tCFls",
+    "Scope": "深夜",
+    "Author": "Fextralife",
+    "Published": "2025-09-15",
+    "Start": 130,
+    "Segments": {
+      "普通遗物": 130,
+      "深层遗物": 317
+    }
+  },
+  {
+    "Id": "y21",
+    "Role": "守护者",
+    "Title": "盾戟与队伍定位",
+    "Note": "12:09 先看武器和被动，接着看遗物与组队。",
+    "Site": "YouTube",
+    "Kind": "视频",
+    "Url": "https://www.youtube.com/watch?v=2juHp7A9kCo",
+    "Author": "Fextralife",
+    "Published": "2025-05-30",
+    "Start": 851,
+    "Segments": {
+      "武器与被动": 729,
+      "遗物": 851
+    }
+  },
+  {
+    "Id": "b30",
+    "Role": "女爵",
+    "Title": "女爵的技能和流派",
+    "Note": "对照技能使用方式选择近战、法术或混合取向。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1sjzZBNEHa/",
+    "Author": "擦子离我远点",
+    "Published": "2026-01-29",
+    "Duration": 607
+  },
+  {
+    "Id": "b34",
+    "Role": "女爵",
+    "Title": "近战法师单人局",
+    "Note": "观察迅剑、重演与隐身如何安排，地图资源只作当局参考。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1vvTHzWEsC/",
+    "Author": "晴天_Amo",
+    "Published": "2025-06-05",
+    "Duration": 1259,
+    "Topic": "跑图发育"
+  },
+  {
+    "Id": "b37",
+    "Role": "女爵",
+    "Title": "女爵的武器、遗物和路线",
+    "Note": "从单人发育看什么时候换武器、什么时候绕路。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1T4MBzZEoL/",
+    "Author": "晴天_Amo",
+    "Published": "2025-06-13",
+    "Duration": 1702,
+    "Segments": {
+      "武器与遗物": 0,
+      "有迅剑": 155,
+      "没拿到迅剑": 1244
+    },
+    "Topic": "跑图发育"
+  },
+  {
+    "Id": "y30",
+    "Role": "女爵",
+    "Title": "女爵魔法与致命一击",
+    "Note": "02:06 起有入门组合，13:36 讲魔力，28:38 讲致命攻击。",
+    "Site": "YouTube",
+    "Kind": "视频",
+    "Url": "https://www.youtube.com/watch?v=nYy7fbXF94Q",
+    "Author": "Sgt. Jager",
+    "Published": "2026-06-14",
+    "Start": 816,
+    "Segments": {
+      "基础组合": 126,
+      "魔力": 816,
+      "致命一击": 1718
+    }
+  },
+  {
+    "Id": "y31",
+    "Role": "女爵",
+    "Title": "近战、法师和隐身背刺",
+    "Note": "03:50 看职业遗物，12:44 看法师，15:17 看隐身致命攻击。",
+    "Site": "YouTube",
+    "Kind": "视频",
+    "Url": "https://www.youtube.com/watch?v=hQ13mJaCP58",
+    "Author": "Tamahowk",
+    "Published": "2025-07-12",
+    "Start": 230,
+    "Segments": {
+      "角色遗物": 230,
+      "法师": 764,
+      "隐身背刺": 917
+    }
+  },
+  {
+    "Id": "b42",
+    "Role": "无赖",
+    "Title": "无赖的忍耐双持跳劈",
+    "Note": "对照跳劈落点与忍耐的使用时机。先核对战技是否会被覆盖。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV11yNqz1E5Q/",
+    "Author": "御宅理论及其周边",
+    "Published": "2025-06-17",
+    "Duration": 2104
+  },
+  {
+    "Id": "b43",
+    "Role": "无赖",
+    "Title": "无赖单人发育",
+    "Note": "从清怪顺序、路线和武器选择看重武器如何过渡。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1bN7hzwEzw/",
+    "Published": "2025-06-03",
+    "Author": "晴天_Amo",
+    "Duration": 1146,
+    "Topic": "跑图发育"
+  },
+  {
+    "Id": "b410",
+    "Role": "无赖",
+    "Title": "无赖单人遗物思路",
+    "Note": "对照高深度的发育思路，保留普通局能满足的条件。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1pYw7zrEpJ/",
+    "Scope": "深夜",
+    "Published": "2026-03-16",
+    "Author": "乐观地散散步",
+    "Duration": 2348
+  },
+  {
+    "Id": "y40",
+    "Role": "无赖",
+    "Title": "无赖武器与遗物",
+    "Note": "06:05 看重武器，08:11 看遗物，随后是组队分工。",
+    "Site": "YouTube",
+    "Kind": "视频",
+    "Url": "https://www.youtube.com/watch?v=x1s8ln9zFdo",
+    "Author": "Fextralife",
+    "Published": "2025-05-30",
+    "Start": 491,
+    "Segments": {
+      "武器": 365,
+      "遗物": 491
+    }
+  },
+  {
+    "Id": "y41",
+    "Role": "无赖",
+    "Title": "无赖不同出手方式",
+    "Note": "05:16 看优先词条，08:00 看成品，09:44 看整套搭配。",
+    "Site": "YouTube",
+    "Kind": "视频",
+    "Url": "https://www.youtube.com/watch?v=7MXWODkBZD4",
+    "Author": "banana mode",
+    "Published": "2025-07-18",
+    "Start": 316,
+    "Segments": {
+      "优先词条": 316,
+      "成品": 480,
+      "组合": 584
+    }
+  },
+  {
+    "Id": "b51",
+    "Role": "复仇者",
+    "Title": "复仇者入门",
+    "Note": "优先检查实际附带的祷告属性，留机会给队友解围。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV11X7kzZEDR/",
+    "Published": "2025-06-02",
+    "Author": "hoshiのai",
+    "Duration": 237
+  },
+  {
+    "Id": "b53",
+    "Role": "复仇者",
+    "Title": "祷告与团队支援",
+    "Note": "对照光环祷告和团队卢恩收益，未核实的多人叠加不计。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1X5TtzwETv/",
+    "Published": "2025-06-05",
+    "Author": "弃壳之龟Shelless",
+    "Duration": 415,
+    "Segments": {
+      "发育": 0,
+      "首领战": 100
+    }
+  },
+  {
+    "Id": "b54",
+    "Role": "复仇者",
+    "Title": "复仇者入门",
+    "Note": "分开看召唤、路线和遗物选择，视频后段含角色剧情。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1EBNfzFEGd/",
+    "Author": "排骨不长肉ler",
+    "Published": "2025-06-20",
+    "Duration": 575
+  },
+  {
+    "Id": "b57",
+    "Role": "复仇者",
+    "Title": "兽石与兽爪",
+    "Note": "把远程投石和近距离范围祷告分工，先检查圣印记上的法术。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1KezLBXE6B/",
+    "Scope": "深夜",
+    "Author": "Cinderella小辛",
+    "Published": "2026-01-21",
+    "Duration": 1250,
+    "Start": 141,
+    "Segments": {
+      "第一日": 141,
+      "第二日": 556,
+      "决战": 1068
+    }
+  },
+  {
+    "Id": "y50",
+    "Role": "复仇者",
+    "Title": "召唤与黑焰祷告",
+    "Note": "01:46 讲召唤，08:18 看黑焰与绝招，13:02 看遗物。",
+    "Site": "YouTube",
+    "Kind": "视频",
+    "Url": "https://www.youtube.com/watch?v=fVcH9EUFRbY",
+    "Author": "Your Average Gamer",
+    "Published": "2025-06-18",
+    "Start": 782,
+    "Segments": {
+      "召唤": 106,
+      "黑焰与绝招": 498,
+      "遗物": 782
+    }
+  },
+  {
+    "Id": "y51",
+    "Role": "复仇者",
+    "Title": "复仇者的遗物和武器",
+    "Note": "对照 07:25 的遗物和 09:30 的武器、被动。",
+    "Site": "YouTube",
+    "Kind": "视频",
+    "Url": "https://www.youtube.com/watch?v=J06q6cdwans",
+    "Author": "Fextralife",
+    "Published": "2025-05-30",
+    "Start": 445,
+    "Segments": {
+      "遗物": 445,
+      "武器与被动": 570
+    }
+  },
+  {
+    "Id": "b60",
+    "Role": "隐士",
+    "Title": "隐士混合魔法",
+    "Note": "关注收集不同属性痕的顺序，按队友能提供的属性调整。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV14FRjBfEMg/",
+    "Published": "2026-05-02",
+    "Author": "Cinderella小辛",
+    "Duration": 1216,
+    "Start": 116,
+    "Segments": {
+      "入门": 12,
+      "混合魔法": 116,
+      "雷循环": 735,
+      "白雷": 821
+    }
+  },
+  {
+    "Id": "b62",
+    "Role": "隐士",
+    "Title": "隐士的专注值管理",
+    "Note": "比较专注值上限和续航词条，别只看单次施法输出。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV11uKozNEGh/",
+    "Author": "排骨不长肉ler",
+    "Published": "2025-06-26",
+    "Duration": 202
+  },
+  {
+    "Id": "b66",
+    "Role": "隐士",
+    "Title": "获取法术与混合魔法",
+    "Note": "确认两种施法输入和吸收属性痕的回蓝，再决定是否绕塔。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1Hw7nzWE6q/",
+    "Published": "2025-05-30",
+    "Author": "张北生",
+    "Duration": 284,
+    "Start": 29,
+    "Segments": {
+      "获取法术": 29,
+      "混合魔法": 141
+    }
+  },
+  {
+    "Id": "y60",
+    "Role": "隐士",
+    "Title": "施法资源与法术选择",
+    "Note": "02:30 看回蓝，07:10 看熔岩与追踪弹，09:04 看遗物。",
+    "Site": "YouTube",
+    "Kind": "视频",
+    "Url": "https://www.youtube.com/watch?v=G64Z3NuwUME",
+    "Author": "Your Average Gamer",
+    "Published": "2025-06-21",
+    "Start": 544,
+    "Segments": {
+      "回蓝": 150,
+      "熔岩与追踪弹": 430,
+      "遗物": 544
+    }
+  },
+  {
+    "Id": "y61",
+    "Role": "隐士",
+    "Title": "属性痕组合与遗物",
+    "Note": "04:23 整理混合魔法，10:16 讲遗物，后续有追忆内容。",
+    "Site": "YouTube",
+    "Kind": "视频",
+    "Url": "https://www.youtube.com/watch?v=99_qUEwt6Fo",
+    "Author": "Fextralife",
+    "Published": "2025-05-31",
+    "Start": 263,
+    "Segments": {
+      "混合魔法": 263,
+      "遗物": 616
+    }
+  },
+  {
+    "Id": "b70",
+    "Role": "执行者",
+    "Title": "中毒与冻伤轮换",
+    "Note": "先看队友有没有持续火伤，再决定是否围绕冻伤状态配装。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1E61qBSETt/",
+    "Scope": "深夜",
+    "Published": "2025-11-03",
+    "Author": "小松鼠_Squirrel",
+    "Duration": 217,
+    "Segments": {
+      "思路": 0,
+      "实战": 67
+    }
+  },
+  {
+    "Id": "b75",
+    "Role": "执行者",
+    "Title": "妖刀攻防的实战取舍",
+    "Note": "聚焦执行者对敌操作和不同玩家的配装习惯。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1mJaUz1EZX/",
+    "Published": "2025-09-04",
+    "Author": "过期选手罗南",
+    "Duration": 1158,
+    "Start": 314,
+    "Segments": {
+      "角色定位": 70,
+      "遗物": 314,
+      "局内武器": 609,
+      "实战": 878
+    }
+  },
+  {
+    "Id": "b79",
+    "Role": "执行者",
+    "Title": "执行者入门与装备",
+    "Note": "03:43 讲技能，08:22 看遗物，11:12 看武器。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1mZT5zsEV9/",
+    "Author": "anfengren",
+    "Published": "2025-06-07",
+    "Start": 502,
+    "Duration": 1032,
+    "Segments": {
+      "角色": 39,
+      "关键技能": 224,
+      "遗物": 502,
+      "武器": 672,
+      "搭配": 804
+    }
+  },
+  {
+    "Id": "y70",
+    "Role": "执行者",
+    "Title": "执行者的武器和遗物",
+    "Note": "08:34 看武器与被动，10:58 看职业遗物。",
+    "Site": "YouTube",
+    "Kind": "视频",
+    "Url": "https://www.youtube.com/watch?v=lLLZL_6CyP0",
+    "Author": "Fextralife",
+    "Published": "2025-05-30",
+    "Start": 658,
+    "Segments": {
+      "武器与被动": 514,
+      "角色遗物": 658
+    }
+  },
+  {
+    "Id": "y71",
+    "Role": "执行者",
+    "Title": "刀与被动技能",
+    "Note": "05:46 从武器开始，06:55 对照遗物和队友。",
+    "Site": "YouTube",
+    "Kind": "视频",
+    "Url": "https://www.youtube.com/watch?v=hw8ZNLhuoqs",
+    "Author": "Stelazios",
+    "Published": "2025-06-04",
+    "Start": 415,
+    "Segments": {
+      "武器": 346,
+      "遗物与队友": 415
+    }
+  },
+  {
+    "Id": "b82",
+    "Role": "学者",
+    "Title": "重刺剑与王朝剑技",
+    "Note": "把鲜血旋流的位移和学者保命需求一起看。转职词条另算。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV18WF8zEEkm/",
+    "Scope": "深夜",
+    "Author": "--扎心了吗",
+    "Published": "2026-02-08",
+    "Duration": 118
+  },
+  {
+    "Id": "b83",
+    "Role": "学者",
+    "Title": "学者投壶实战",
+    "Note": "观察存壶数量和出手距离，避免把高风险低血打法当入门配置。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV11gd4BdErk/",
+    "Scope": "深夜",
+    "Author": "紫鸢陌璃殇血梦",
+    "Published": "2026-04-16",
+    "Duration": 2085,
+    "Segments": {
+      "第一日": 0,
+      "第二日": 947,
+      "夜王战": 1952
+    }
+  },
+  {
+    "Id": "s80",
+    "Role": "学者",
+    "Title": "辅助学者的分工",
+    "Note": "对照队友的输出窗口，安排投壶和支援动作。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV11VBSB3ExD/",
+    "Author": "山桃不谙",
+    "Published": "2025-12-25",
+    "Duration": 253
+  },
+  {
+    "Id": "y80",
+    "Role": "学者",
+    "Title": "学者的道具、联结和盾戳",
+    "Note": "10:46 比较道具和角色词条，20:52 讲武器，24:10 看盾戳。",
+    "Site": "YouTube",
+    "Kind": "视频",
+    "Url": "https://www.youtube.com/watch?v=D5laA7bR_-I",
+    "Author": "Brophades",
+    "Published": "2025-12-05",
+    "Start": 646,
+    "Segments": {
+      "道具与词条": 646,
+      "武器": 1252,
+      "盾刺": 1450
+    }
+  },
+  {
+    "Id": "y81",
+    "Role": "学者",
+    "Title": "学者入门配装",
+    "Note": "先核对开局遗物，04:10 看基础用法，06:27 看实战。",
+    "Site": "YouTube",
+    "Kind": "视频",
+    "Url": "https://www.youtube.com/watch?v=VQz8bV0YxZs",
+    "Author": "NIGHTREIGN ビルド紹介・検証",
+    "Published": "2025-12-13",
+    "Start": 53,
+    "Segments": {
+      "遗物": 53,
+      "基础": 250,
+      "实战": 387
+    }
+  },
+  {
+    "Id": "b91",
+    "Role": "送葬者",
+    "Title": "送葬者近身连攻",
+    "Note": "用短蓄力找机会，看到受击回复词条仍需先判断能否安全还手。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1ww2BBbEHW/",
+    "Author": "晓月轻辞繁星醉",
+    "Published": "2025-12-05",
+    "Duration": 500
+  },
+  {
+    "Id": "s90",
+    "Role": "送葬者",
+    "Title": "双十字镐与双曲剑",
+    "Note": "比较两种双持的出手空档，深度五的收益不直接套用普通局。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1NxvDB3Efv/",
+    "Scope": "深夜",
+    "Published": "2026-01-01",
+    "Author": "路可一下",
+    "Duration": 991
+  },
+  {
+    "Id": "s95",
+    "Role": "送葬者",
+    "Title": "送葬者力量与信仰",
+    "Note": "发售前的技能分析，具体机制以当前游戏和后续实战为准。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1GkSWB1ECd/",
+    "Scope": "旧版",
+    "Published": "2025-12-02",
+    "Author": "乱希丶",
+    "Duration": 79
+  },
+  {
+    "Id": "s97",
+    "Role": "送葬者",
+    "Title": "送葬者的战技衔接",
+    "Note": "对照单人挑战中的战技和机动性，注意实际武器消耗。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1JHqCBmEBH/",
+    "Author": "路可一下",
+    "Published": "2025-12-21",
+    "Duration": 992,
+    "Scope": "永夜"
+  },
+  {
+    "Id": "y90",
+    "Role": "送葬者",
+    "Title": "送葬者按夜王换遗物",
+    "Note": "00:45 讲角色词条，01:45 从三头野兽开始分目标讨论。",
+    "Site": "YouTube",
+    "Kind": "视频",
+    "Url": "https://www.youtube.com/watch?v=ZjOhGMOp1yA",
+    "Author": "Puff Dragon",
+    "Published": "2025-12-10",
+    "Start": 45,
+    "Segments": {
+      "词条": 45,
+      "三头野兽": 105
+    }
+  },
+  {
+    "Id": "y91",
+    "Role": "送葬者",
+    "Title": "送葬者的配装顺序",
+    "Note": "08:46 看武器，12:23 看遗物，14:26 看队伍分工。",
+    "Site": "YouTube",
+    "Kind": "视频",
+    "Url": "https://www.youtube.com/watch?v=W2jW1vOeaaY",
+    "Author": "Fextralife",
+    "Published": "2025-12-06",
+    "Start": 743,
+    "Segments": {
+      "武器": 526,
+      "遗物": 743,
+      "协作": 866
+    }
+  },
+  {
+    "Id": "t03",
+    "Role": "",
+    "Title": "八名初始角色入门",
+    "Note": "按角色对照技能、武器、被动和遗物，不含后续两名角色。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1nwgDznEpN/",
+    "Author": "欧皇博士V",
+    "Published": "2025-07-01",
+    "Duration": 1759,
+    "Chapters": {
+      "无赖": 0,
+      "追踪者": 373,
+      "铁眼": 558,
+      "隐士": 736,
+      "守护者": 1011,
+      "执行者": 1196,
+      "女爵": 1370,
+      "复仇者": 1500
+    }
+  },
+  {
+    "Id": "t04",
+    "Role": "",
+    "Title": "通用与专属词条比较",
+    "Note": "留意火伤和冻伤的冲突。排行榜与数值不参与自动评估。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1T5KKzfEdP/",
+    "Published": "2025-06-21",
+    "Author": "天命人_五蕴",
+    "Duration": 1173
+  },
+  {
+    "Id": "t06",
+    "Role": "",
+    "Title": "监牢成长与各职业搭配",
+    "Note": "关注成长词条需要多少沿途战斗，路线太远就放弃绕路。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1GyeozJEHU/",
+    "Scope": "旧版",
+    "Author": "月下南笙梦",
+    "Published": "2025-08-25",
+    "Duration": 471,
+    "Chapters": {
+      "追踪者": 89,
+      "守护者": 146,
+      "铁眼": 190,
+      "女爵": 220,
+      "无赖": 263,
+      "复仇者": 297,
+      "隐士": 371,
+      "执行者": 400
+    }
+  },
+  {
+    "Id": "t08",
+    "Role": "",
+    "Title": "深夜多流派参考",
+    "Note": "看不同战斗节奏的组合方式。深层槽和负面词条单独处理。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1VPC8B5EPY/",
+    "Scope": "深夜",
+    "Author": "月下南笙梦",
+    "Published": "2025-11-17",
+    "Duration": 1235,
+    "Chapters": {
+      "追踪者": 45,
+      "守护者": 367,
+      "铁眼": 451,
+      "女爵": 662,
+      "无赖": 891,
+      "复仇者": 942,
+      "隐士": 1086,
+      "执行者": 1129
+    }
+  },
+  {
+    "Id": "t010",
+    "Role": "执行者",
+    "Title": "执行者四类搭配",
+    "Note": "从角色招式到地图发育，对照不同配装怎么打。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV19KhMzuE12/",
+    "Author": "靡靡之音1",
+    "Published": "2025-08-03",
+    "Duration": 672
+  },
+  {
+    "Id": "t011",
+    "Role": "",
+    "Title": "深夜词条的利弊",
+    "Note": "对照普通词条、深层词条和副作用，只收录普通局适用方向。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1JLpxzmEdv/",
+    "Scope": "深夜",
+    "Author": "Cinderella小辛",
+    "Published": "2025-09-17",
+    "Duration": 1040,
+    "Start": 23,
+    "Segments": {
+      "遗物": 23,
+      "局内效果": 379,
+      "负面效果条件": 698,
+      "负面效果": 754
+    }
+  },
+  {
+    "Id": "t00",
+    "Role": "",
+    "Title": "全十人固定遗物参考",
+    "Note": "按当前角色跳到相应章节，先看固定来源，再用收藏补位。",
+    "Site": "YouTube",
+    "Kind": "视频",
+    "Url": "https://www.youtube.com/watch?v=EFeVMVsa_Kk",
+    "Author": "Oroboro",
+    "Published": "2025-12-20",
+    "Chapters": {
+      "铁眼": 618,
+      "追踪者": 23,
+      "守护者": 286,
+      "女爵": 853,
+      "无赖": 1146,
+      "复仇者": 1310,
+      "隐士": 1532,
+      "执行者": 1728,
+      "学者": 1903,
+      "送葬者": 2121
+    }
+  },
+  {
+    "Id": "t01",
+    "Role": "",
+    "Title": "首发八人遗物搭配",
+    "Note": "首发版本记录。更新后的固定遗物优先看同作者十人版。",
+    "Site": "YouTube",
+    "Kind": "视频",
+    "Url": "https://www.youtube.com/watch?v=ZhLP_bj1MqI",
+    "Scope": "旧版",
+    "Author": "Oroboro",
+    "Published": "2025-05-31",
+    "Chapters": {
+      "铁眼": 327,
+      "追踪者": 30,
+      "守护者": 221,
+      "女爵": 430,
+      "无赖": 460,
+      "复仇者": 573,
+      "隐士": 739,
+      "执行者": 859
+    }
+  },
+  {
+    "Id": "t02",
+    "Role": "",
+    "Title": "深夜三人队的配置取舍",
+    "Note": "16:12 从短剑女爵开始，再到法术复仇者和混合魔法隐士。",
+    "Site": "YouTube",
+    "Kind": "视频",
+    "Url": "https://www.youtube.com/watch?v=I-LH9ENfDEs",
+    "Scope": "深夜",
+    "Author": "MuscleMunchkin",
+    "Published": "2026-06-02",
+    "Start": 972
+  },
+  {
+    "Id": "m00",
+    "Role": "铁眼",
+    "Title": "铁眼的输出与辅助遗物",
+    "Note": "对照弓伤、命中回精、延长弱点和额外技艺，辅助打法也可留共享道具。",
+    "Site": "EIP Gaming",
+    "Kind": "图文",
+    "Url": "https://eip.gg/nightreign/guides/ironeye-best-relics/",
+    "Author": "Mila Grish"
+  },
+  {
+    "Id": "m01",
+    "Role": "铁眼",
+    "Title": "圣弓对三头野兽",
+    "Note": "已有开局圣伤时先用初始弓，后续拿到合适的圣弓再换。",
+    "Site": "EIP Gaming",
+    "Kind": "图文",
+    "Url": "https://eip.gg/nightreign/guides/holy-ironeye-build/",
+    "Author": "Mila Grish"
+  },
+  {
+    "Id": "m02",
+    "Role": "铁眼",
+    "Title": "远程站位和精力",
+    "Note": "射程和满血条件需要保持距离，近身压力大时优先提升生存。",
+    "Site": "Mobalytics",
+    "Kind": "图文",
+    "Url": "https://mobalytics.gg/elden-ring-nightreign/builds/general-ironeye-build",
+    "Scope": "构想"
+  },
+  {
+    "Id": "m03",
+    "Role": "铁眼",
+    "Title": "多异常弓轮换",
+    "Note": "区分起手中毒与后续武器的异常，触发后切另一种有效手段。",
+    "Site": "Mobalytics",
+    "Kind": "图文",
+    "Url": "https://mobalytics.gg/elden-ring-nightreign/builds/multi-status-effect-ironeye-shaggymcswaggy",
+    "Author": "ShaggyMcSwaggy"
+  },
+  {
+    "Id": "m04",
+    "Role": "铁眼",
+    "Title": "雷属性目标与油脂",
+    "Note": "油脂有消耗，遇到能稳定打对策属性的武器再换掉临时方案。",
+    "Site": "Mobalytics",
+    "Kind": "图文",
+    "Url": "https://mobalytics.gg/elden-ring-nightreign/builds/fulghor-expedition-ironeye-build"
+  },
+  {
+    "Id": "m05",
+    "Role": "铁眼",
+    "Title": "弱点标记与状态增益",
+    "Note": "延长弱点适合持续输出。对异常目标增伤先确认队伍能触发。",
+    "Site": "Mobalytics",
+    "Kind": "图文",
+    "Url": "https://mobalytics.gg/elden-ring-nightreign/builds/libra-expedition-ironeye-build"
+  },
+  {
+    "Id": "m011",
+    "Role": "铁眼",
+    "Title": "弓与副手选择",
+    "Note": "兼顾射击频率和副手功能，蓄力或大型武器需要额外空档。",
+    "Site": "EIP Gaming",
+    "Kind": "图文",
+    "Url": "https://eip.gg/nightreign/guides/ironeye-best-weapons/"
+  },
+  {
+    "Id": "c02",
+    "Role": "铁眼",
+    "Title": "短弓、长弓和清群",
+    "Note": "先看射击频率，敌人扎堆时考虑标记后再使用绝招。",
+    "Site": "游民星空",
+    "Kind": "图文",
+    "Url": "https://www.gamersky.com/handbook/202506/1937400.shtml",
+    "Author": "雨落十九声",
+    "Published": "2025-06-03"
+  },
+  {
+    "Id": "c05",
+    "Role": "铁眼",
+    "Title": "常规射击与生存铁眼",
+    "Note": "遇到连续受压的局，留一格补血量，降低对全程无伤的依赖。",
+    "Site": "3DM",
+    "Kind": "图文",
+    "Url": "https://www.3dmgame.com/gl/3976389.html"
+  },
+  {
+    "Id": "c010",
+    "Role": "铁眼",
+    "Title": "出血弓与召咒魂铃",
+    "Note": "把血弓和铃分开确认。没带铃或专注值不足时先射击。",
+    "Site": "游民星空",
+    "Kind": "图文",
+    "Url": "https://www.gamersky.com/handbook/202506/1937832.shtml",
+    "Author": "利库意志体"
+  },
+  {
+    "Id": "r01",
+    "Role": "铁眼",
+    "Title": "铁眼异常流实战讨论",
+    "Note": "比较标记、支援和多种异常的分工，单次通关表现不当作固定收益。",
+    "Site": "Reddit",
+    "Kind": "讨论",
+    "Url": "https://www.reddit.com/r/Nightreign/comments/1lggaxl"
+  },
+  {
+    "Id": "r02",
+    "Role": "铁眼",
+    "Title": "不依赖中毒的铁眼",
+    "Note": "关注切换武器、短剑或刀连击，武器数量不够时先保留弓。",
+    "Site": "Reddit",
+    "Kind": "讨论",
+    "Url": "https://www.reddit.com/r/Nightreign/comments/1sgazvh"
+  },
+  {
+    "Id": "m10",
+    "Role": "追踪者",
+    "Title": "冰冻与火焰追击",
+    "Note": "追踪者钩爪的火焰追击可能解除冻伤。先决定保留减益还是重新积累。",
+    "Site": "Mobalytics",
+    "Kind": "图文",
+    "Url": "https://mobalytics.gg/elden-ring-nightreign/builds/oceatwo-frostbite-wylder-build",
+    "Author": "Oceatwo"
+  },
+  {
+    "Id": "m13",
+    "Role": "追踪者",
+    "Title": "大剑与防守选择",
+    "Note": "根据对手补减伤，先用合手的大剑，再比较战技与被动。",
+    "Site": "Mobalytics",
+    "Kind": "图文",
+    "Url": "https://mobalytics.gg/elden-ring-nightreign/builds/general-wylder-build"
+  },
+  {
+    "Id": "m17",
+    "Role": "追踪者",
+    "Title": "低掉落依赖的追踪者",
+    "Note": "保留初始武器的同时，比较双持、剑盾和矛盾。",
+    "Site": "Mobalytics",
+    "Kind": "图文",
+    "Url": "https://mobalytics.gg/elden-ring-nightreign/builds/jt5609-0-rng-wylder-builds",
+    "Author": "Jt5609"
+  },
+  {
+    "Id": "m110",
+    "Role": "追踪者",
+    "Title": "王斧蓄力",
+    "Note": "葛瑞克的王斧适合把蓄力放进较长空档。找不到时先保留现有重武器。",
+    "Site": "Mobalytics",
+    "Kind": "图文",
+    "Url": "https://mobalytics.gg/elden-ring-nightreign/builds/axe-of-godrick-wylder-build"
+  },
+  {
+    "Id": "c11",
+    "Role": "追踪者",
+    "Title": "钩爪位移与遗物",
+    "Note": "把机动、贴身和大剑追加攻击分开练，判断追击前是否安全。",
+    "Site": "游民星空",
+    "Kind": "图文",
+    "Url": "https://www.gamersky.com/handbook/202506/1941277.shtml",
+    "Author": "goodgood999",
+    "Published": "2025-06-10"
+  },
+  {
+    "Id": "c17",
+    "Role": "追踪者",
+    "Title": "弹反与绝招控场",
+    "Note": "盾牌战技和绝招可留给关键空档，优先让队友安全输出。",
+    "Site": "3DM",
+    "Kind": "图文",
+    "Url": "https://www.3dmgame.com/gl/3976422.html"
+  },
+  {
+    "Id": "c110",
+    "Role": "",
+    "Title": "各角色遗物的条件",
+    "Note": "比较大剑追击、火伤和冻伤的冲突，监牢收益还取决于路线。",
+    "Site": "游民星空",
+    "Kind": "图文",
+    "Url": "https://www.gamersky.com/handbook/202506/1942160.shtml"
+  },
+  {
+    "Id": "r12",
+    "Role": "追踪者",
+    "Title": "稳健与高输出的取舍",
+    "Note": "社区对续航、耳环和战技增伤各有侧重，按手中装备选择。",
+    "Site": "Reddit",
+    "Kind": "讨论",
+    "Url": "https://www.reddit.com/r/Nightreign/comments/1ww18l0/what_are_the_best_builds_for_wylder/"
+  },
+  {
+    "Id": "m21",
+    "Role": "守护者",
+    "Title": "守护者对三头野兽",
+    "Note": "优先维持正面防线，再检查能否同时提供圣伤。",
+    "Site": "Mobalytics",
+    "Kind": "图文",
+    "Url": "https://mobalytics.gg/elden-ring-nightreign/builds/gladius-expedition-guardian-build"
+  },
+  {
+    "Id": "m23",
+    "Role": "守护者",
+    "Title": "单手武器与盾牌",
+    "Note": "确认盾牌和武器是否能配合，再考虑戟或其他主手。",
+    "Site": "EIP Gaming",
+    "Kind": "图文",
+    "Url": "https://eip.gg/nightreign/guides/how-to-play-guardian/"
+  },
+  {
+    "Id": "m24",
+    "Role": "守护者",
+    "Title": "大盾配大矛",
+    "Note": "持盾突刺要同时看防御与攻击耗精，普通矛可以先过渡。",
+    "Site": "Mobalytics",
+    "Kind": "图文",
+    "Url": "https://mobalytics.gg/elden-ring-nightreign/builds/mohgwyns-sacred-spear-build"
+  },
+  {
+    "Id": "m211",
+    "Role": "守护者",
+    "Title": "前排牵制",
+    "Note": "控住敌人后为队友留下出手机会，冰冻手段要核对来源。",
+    "Site": "Mobalytics",
+    "Kind": "图文",
+    "Url": "https://mobalytics.gg/elden-ring-nightreign/builds/jt5609-tank-guardian-build",
+    "Author": "Jt5609"
+  },
+  {
+    "Id": "c20",
+    "Role": "守护者",
+    "Title": "守护者技能资料",
+    "Note": "确认盾牌动作与精力需求，先分清普通防御和角色能力。",
+    "Site": "哔哩资料站",
+    "Kind": "图文",
+    "Url": "https://wiki.biligame.com/nightreign/%E5%AE%88%E6%8A%A4%E8%80%85"
+  },
+  {
+    "Id": "c24",
+    "Role": "守护者",
+    "Title": "防御冲击的反伤思路",
+    "Note": "能力生效期间成功防御才谈反击收益，不能只看盾牌颜色。",
+    "Site": "游民星空",
+    "Kind": "图文",
+    "Url": "https://www.gamersky.com/handbook/202506/1941907.shtml",
+    "Author": "ym00086583"
+  },
+  {
+    "Id": "c28",
+    "Role": "守护者",
+    "Title": "单人守护者",
+    "Note": "单人局缺少队友补伤，安排能独立清小怪的武器。",
+    "Site": "游民星空",
+    "Kind": "图文",
+    "Url": "https://www.gamersky.com/handbook/202506/1941447.shtml",
+    "Author": "最后的灾厄"
+  },
+  {
+    "Id": "r21",
+    "Role": "守护者",
+    "Title": "持盾与圣属性支援",
+    "Note": "比较盾防减伤、圣伤战技和支援资源，未确认法术前不计收益。",
+    "Site": "Reddit",
+    "Kind": "讨论",
+    "Url": "https://www.reddit.com/r/Nightreign/comments/1x1sh0c/paladin_guardian_build_aka_double_balancerdouble/"
+  },
+  {
+    "Id": "m30",
+    "Role": "女爵",
+    "Title": "女爵技能与成长",
+    "Note": "熟悉重演和敏捷施法取向，再选触媒或短剑。",
+    "Site": "Mobalytics",
+    "Kind": "图文",
+    "Url": "https://mobalytics.gg/elden-ring-nightreign/guides/duchess-character-overview"
+  },
+  {
+    "Id": "m33",
+    "Role": "女爵",
+    "Title": "出血接重演",
+    "Note": "在造成集中伤害后使用重演，不要把每轮短连击都当成出血。",
+    "Site": "Mobalytics",
+    "Kind": "图文",
+    "Url": "https://mobalytics.gg/elden-ring-nightreign/builds/blood-loss-duchess-build"
+  },
+  {
+    "Id": "m34",
+    "Role": "女爵",
+    "Title": "初始短剑积累冻伤",
+    "Note": "先核对出击时的异常属性，后续再找合适的替换武器。",
+    "Site": "Mobalytics",
+    "Kind": "图文",
+    "Url": "https://mobalytics.gg/elden-ring-nightreign/builds/0-rng-duchess-jt5609",
+    "Author": "Jt5609"
+  },
+  {
+    "Id": "m36",
+    "Role": "女爵",
+    "Title": "圣伤直剑与法术",
+    "Note": "遇到需要圣伤的对局，可把直剑作为短剑之外的选择。",
+    "Site": "Mobalytics",
+    "Kind": "图文",
+    "Url": "https://mobalytics.gg/elden-ring-nightreign/builds/gladius-expedition-duchess-build"
+  },
+  {
+    "Id": "c31",
+    "Role": "女爵",
+    "Title": "法杖获取与绕路",
+    "Note": "先看沿途要塞和魔法师塔，有近战法术时再转施法。",
+    "Site": "3DM",
+    "Kind": "图文",
+    "Url": "https://www.3dmgame.com/gl/3976439.html",
+    "Author": "四里sl",
+    "Published": "2026-01-13"
+  },
+  {
+    "Id": "c32",
+    "Role": "女爵",
+    "Title": "战技爆发后重演",
+    "Note": "黑刀和名刀月隐等可接重演，蓝量不足时保留初始短剑。",
+    "Site": "游民星空",
+    "Kind": "图文",
+    "Url": "https://www.gamersky.com/handbook/202506/1939801.shtml",
+    "Author": "KMK-",
+    "Published": "2025-06-07"
+  },
+  {
+    "Id": "c33",
+    "Role": "女爵",
+    "Title": "女爵的开局词条",
+    "Note": "比较能配合技艺的词条和通用生存收益，避开无条件乘区估算。",
+    "Site": "游民星空",
+    "Kind": "图文",
+    "Url": "https://www.gamersky.com/handbook/202506/1936522.shtml",
+    "Author": "麒奇奇",
+    "Published": "2025-06-01"
+  },
+  {
+    "Id": "r31",
+    "Role": "女爵",
+    "Title": "重演窗口与近战手感",
+    "Note": "从队友爆发和近身攻防两个角度安排重演。",
+    "Site": "Reddit",
+    "Kind": "讨论",
+    "Url": "https://www.reddit.com/r/Nightreign/comments/1lkw6n2/duchess_guide_tips_gear_relic_recommendations/"
+  },
+  {
+    "Id": "r36",
+    "Role": "女爵",
+    "Title": "双曲剑女爵",
+    "Note": "对照跳攻、短连击和绝招期间击杀的收益，先拿齐两把曲剑。",
+    "Site": "Reddit",
+    "Kind": "讨论",
+    "Url": "https://www.reddit.com/r/Nightreign/comments/1vbwvy2/dual_curved_sword_duchess_build/"
+  },
+  {
+    "Id": "m42",
+    "Role": "无赖",
+    "Title": "无赖前排与重武器",
+    "Note": "短空档用一次攻击，破势后再考虑重武器的蓄力追击。",
+    "Site": "Mobalytics",
+    "Kind": "图文",
+    "Url": "https://mobalytics.gg/elden-ring-nightreign/builds/general-raider-build",
+    "Scope": "构想"
+  },
+  {
+    "Id": "m43",
+    "Role": "无赖",
+    "Title": "慢武器应对延迟攻击",
+    "Note": "面对延迟攻击缩短连段，再看能否利用火伤补齐对策。",
+    "Site": "Mobalytics",
+    "Kind": "图文",
+    "Url": "https://mobalytics.gg/elden-ring-nightreign/builds/gnoster-expedition-raider-build"
+  },
+  {
+    "Id": "m44",
+    "Role": "无赖",
+    "Title": "三头野兽前的重武器准备",
+    "Note": "比较可用的重武器与圣伤选择，注意转火时的撤退空间。",
+    "Site": "Mobalytics",
+    "Kind": "图文",
+    "Url": "https://mobalytics.gg/elden-ring-nightreign/builds/gladius-expedition-raider-build"
+  },
+  {
+    "Id": "m46",
+    "Role": "无赖",
+    "Title": "无赖的出手和异常",
+    "Note": "慢武器累积异常的节奏不同，别只看词条数量。",
+    "Site": "EIP Gaming",
+    "Kind": "图文",
+    "Url": "https://eip.gg/nightreign/guides/how-to-play-raider/"
+  },
+  {
+    "Id": "m410",
+    "Role": "无赖",
+    "Title": "反击后的进攻选择",
+    "Note": "受击增益有前提，优先保证能安全接住，不为增益主动吃招。",
+    "Site": "Mobalytics",
+    "Kind": "图文",
+    "Url": "https://mobalytics.gg/elden-ring-nightreign/builds/jt5609-0-rng-raider-builds",
+    "Author": "Jt5609"
+  },
+  {
+    "Id": "c40",
+    "Role": "无赖",
+    "Title": "拳套蓄力与双持",
+    "Note": "拳套蓄力时间短。先比较攻击距离，再判断是否换掉初始武器。",
+    "Site": "3DM",
+    "Kind": "图文",
+    "Url": "https://www.3dmgame.com/gl/3976440.html",
+    "Author": "四里sl",
+    "Published": "2026-01-13"
+  },
+  {
+    "Id": "c41",
+    "Role": "无赖",
+    "Title": "跑攻、跳劈和防反",
+    "Note": "观察重武器攻速和防反后剩余精力，别把所有资源打空。",
+    "Site": "游民星空",
+    "Kind": "图文",
+    "Url": "https://www.gamersky.com/handbook/202506/1938620.shtml",
+    "Author": "egnmrtjk",
+    "Published": "2025-06-05"
+  },
+  {
+    "Id": "c48",
+    "Role": "无赖",
+    "Title": "祈祷一击的续航",
+    "Note": "真正拿到这项战技后再考虑回复收益，施放期间注意空档。",
+    "Site": "游民星空",
+    "Kind": "图文",
+    "Url": "https://www.gamersky.com/handbook/202506/1938673.shtml",
+    "Author": "Z-Y-C_"
+  },
+  {
+    "Id": "r43",
+    "Role": "无赖",
+    "Title": "反击与前排生存讨论",
+    "Note": "对照不同玩家的反击取向，低血增益不作为默认建议。",
+    "Site": "Reddit",
+    "Kind": "讨论",
+    "Url": "https://www.reddit.com/r/Nightreign/comments/1rg47kp",
+    "Scope": "深夜"
+  },
+  {
+    "Id": "m50",
+    "Role": "复仇者",
+    "Title": "复仇者团队资源",
+    "Note": "兼顾生存、绝招和支援道具，优先保证能活着救援。",
+    "Site": "Mobalytics",
+    "Kind": "图文",
+    "Url": "https://mobalytics.gg/elden-ring-nightreign/builds/general-revenant-build",
+    "Scope": "构想"
+  },
+  {
+    "Id": "m51",
+    "Role": "复仇者",
+    "Title": "家人与绝招支援",
+    "Note": "把家人和队友的强化安排在同一轮输出，确认队友位置。",
+    "Site": "Mobalytics",
+    "Kind": "图文",
+    "Url": "https://mobalytics.gg/elden-ring-nightreign/builds/gladius-expedition-revenant-build"
+  },
+  {
+    "Id": "m53",
+    "Role": "复仇者",
+    "Title": "不换初始武器过渡",
+    "Note": "没找到合适祷告时，先保留初始武器，再找快速累积异常的副手。",
+    "Site": "EIP Gaming",
+    "Kind": "图文",
+    "Url": "https://eip.gg/nightreign/guides/minimal-drops-revenant-build/"
+  },
+  {
+    "Id": "m54",
+    "Role": "复仇者",
+    "Title": "异常副手与远程祷告",
+    "Note": "一侧用来补异常，另一侧提供可靠的远程输出。",
+    "Site": "EIP Gaming",
+    "Kind": "图文",
+    "Url": "https://eip.gg/nightreign/guides/how-to-play-revenant/"
+  },
+  {
+    "Id": "m59",
+    "Role": "复仇者",
+    "Title": "火系应对与续航",
+    "Note": "比较祷告输出和回蓝资源，选择实际能命中敌人的法术。",
+    "Site": "Mobalytics",
+    "Kind": "图文",
+    "Url": "https://mobalytics.gg/elden-ring-nightreign/builds/gnoster-expedition-revenant-build"
+  },
+  {
+    "Id": "c50",
+    "Role": "复仇者",
+    "Title": "家人和角色机制",
+    "Note": "确认召唤、救援和施法分工，避免过早耗尽专注值。",
+    "Site": "哔哩资料站",
+    "Kind": "图文",
+    "Url": "https://wiki.biligame.com/nightreign/%E5%A4%8D%E4%BB%87%E8%80%85"
+  },
+  {
+    "Id": "c51",
+    "Role": "复仇者",
+    "Title": "生存、铃与专注值",
+    "Note": "先补血量，再安排铃和祷告所需的蓝量。",
+    "Site": "游民星空",
+    "Kind": "图文",
+    "Url": "https://www.gamersky.com/handbook/202506/1942031.shtml",
+    "Author": "星空_荣耀",
+    "Published": "2025-06-11"
+  },
+  {
+    "Id": "c59",
+    "Role": "复仇者",
+    "Title": "开局祷告与强化",
+    "Note": "只有实际携带对应祷告时才考虑同属性强化。",
+    "Site": "游民星空",
+    "Kind": "图文",
+    "Url": "https://www.gamersky.com/handbook/202512/2054215.shtml",
+    "Scope": "进阶"
+  },
+  {
+    "Id": "r54",
+    "Role": "复仇者",
+    "Title": "召唤选择的实战讨论",
+    "Note": "比较家人牵制、打断和绝招强化的适用时间。",
+    "Site": "Reddit",
+    "Kind": "讨论",
+    "Url": "https://www.reddit.com/r/Nightreign/comments/1q9wdkn"
+  },
+  {
+    "Id": "m60",
+    "Role": "隐士",
+    "Title": "按夜王准备隐士遗物",
+    "Note": "需要补祷告时关注大教堂，已有对应法术再考虑专门强化。",
+    "Site": "Mobalytics",
+    "Kind": "图文",
+    "Url": "https://mobalytics.gg/elden-ring-nightreign/builds/ejicas-recluse-relics-by-nightlord",
+    "Author": "Ejica"
+  },
+  {
+    "Id": "m61",
+    "Role": "隐士",
+    "Title": "雷祷告与隐士遗物",
+    "Note": "雷系对策要落实到可用祷告，留意以出血为代价的词条。",
+    "Site": "Mobalytics",
+    "Kind": "图文",
+    "Url": "https://mobalytics.gg/elden-ring-nightreign/builds/fulghor-expedition-recluse-build"
+  },
+  {
+    "Id": "m63",
+    "Role": "隐士",
+    "Title": "混合魔法支援",
+    "Note": "根据已有属性痕安排火、圣、魔力组合，注意队友站位。",
+    "Site": "EIP Gaming",
+    "Kind": "图文",
+    "Url": "https://eip.gg/nightreign/guides/holy-fire-breath-recluse-build/"
+  },
+  {
+    "Id": "m66",
+    "Role": "隐士",
+    "Title": "隐士的施法循环",
+    "Note": "通过吸收属性痕维持续航，低耗法术帮助度过空档。",
+    "Site": "EIP Gaming",
+    "Kind": "图文",
+    "Url": "https://eip.gg/nightreign/guides/how-to-play-recluse/"
+  },
+  {
+    "Id": "m67",
+    "Role": "隐士",
+    "Title": "按附带法术选触媒",
+    "Note": "同类型法杖也要看具体携带的法术，优先可用手段。",
+    "Site": "EIP Gaming",
+    "Kind": "图文",
+    "Url": "https://eip.gg/nightreign/guides/recluse-best-weapons/",
+    "Author": "Val Hull"
+  },
+  {
+    "Id": "m610",
+    "Role": "隐士",
+    "Title": "混合魔法组合查询",
+    "Note": "对照实际已收集的属性痕，选择接下来要补的属性。",
+    "Site": "EIP Gaming",
+    "Kind": "图文",
+    "Url": "https://eip.gg/nightreign/guides/how-to-use-recluses-magic-cocktail-spells/",
+    "Author": "Val Hull"
+  },
+  {
+    "Id": "m612",
+    "Role": "隐士",
+    "Title": "法师的早期构筑",
+    "Note": "用初始杖支撑前期，缺蓝或缺法术时先解决主要瓶颈。",
+    "Site": "Mobalytics",
+    "Kind": "图文",
+    "Url": "https://mobalytics.gg/elden-ring-nightreign/builds/nizar-mage-build",
+    "Author": "NizarGG"
+  },
+  {
+    "Id": "c64",
+    "Role": "隐士",
+    "Title": "结晶人魔法",
+    "Note": "先确认拿到对应魔法，再取舍学派词条。重复词条不估算叠加。",
+    "Site": "游民星空",
+    "Kind": "图文",
+    "Url": "https://www.gamersky.com/handbook/202506/1941489.shtml"
+  },
+  {
+    "Id": "c65",
+    "Role": "隐士",
+    "Title": "召咒魂铃的开局取舍",
+    "Note": "有铃时看专注值和沿途补给，没带铃时回到常规法杖。",
+    "Site": "游民星空",
+    "Kind": "图文",
+    "Url": "https://www.gamersky.com/handbook/202506/1941304.shtml",
+    "Author": "沉默如歌"
+  },
+  {
+    "Id": "r67",
+    "Role": "隐士",
+    "Title": "不同属性痕的来源",
+    "Note": "讨论法杖和圣印记能补哪些属性，队友也会影响组合。",
+    "Site": "Reddit",
+    "Kind": "讨论",
+    "Url": "https://www.reddit.com/r/Nightreign/comments/1ucw56m"
+  },
+  {
+    "Id": "m71",
+    "Role": "执行者",
+    "Title": "对三头野兽的刀术",
+    "Note": "跳攻和圣伤属于不同选择，换武器后重新核对。",
+    "Site": "Mobalytics",
+    "Kind": "图文",
+    "Url": "https://mobalytics.gg/elden-ring-nightreign/builds/gladius-expedition-executor-build"
+  },
+  {
+    "Id": "m72",
+    "Role": "执行者",
+    "Title": "刀与雷伤",
+    "Note": "考虑有雷伤的武器作为对策，先核对能否使用。",
+    "Site": "Mobalytics",
+    "Kind": "图文",
+    "Url": "https://mobalytics.gg/elden-ring-nightreign/builds/fulghor-expedition-executor-build"
+  },
+  {
+    "Id": "m73",
+    "Role": "执行者",
+    "Title": "火伤备用武器",
+    "Note": "刀类不合适时，检查带火伤的直剑或曲剑。",
+    "Site": "Mobalytics",
+    "Kind": "图文",
+    "Url": "https://mobalytics.gg/elden-ring-nightreign/builds/gnoster-expedition-executor-build"
+  },
+  {
+    "Id": "m75",
+    "Role": "执行者",
+    "Title": "常规刀术",
+    "Note": "同类武器不多时，保留当前能用的刀，再按战技和异常效果取舍。",
+    "Site": "Mobalytics",
+    "Kind": "图文",
+    "Url": "https://mobalytics.gg/elden-ring-nightreign/builds/general-executor-build",
+    "Scope": "构想"
+  },
+  {
+    "Id": "m76",
+    "Role": "执行者",
+    "Title": "妖刀和近战选择",
+    "Note": "把角色技艺的刀和背包里的武器分开判断。",
+    "Site": "EIP Gaming",
+    "Kind": "图文",
+    "Url": "https://eip.gg/nightreign/guides/how-to-play-executor/"
+  },
+  {
+    "Id": "m78",
+    "Role": "执行者",
+    "Title": "猩红腐败的触发条件",
+    "Note": "腐败来源受地图和装备影响，未确认时不把它当开局保证。",
+    "Site": "Mobalytics",
+    "Kind": "图文",
+    "Url": "https://mobalytics.gg/elden-ring-nightreign/builds/curtisthecactus-scarlet-rot-build",
+    "Scope": "进阶",
+    "Author": "CurtisTheCactus"
+  },
+  {
+    "Id": "m79",
+    "Role": "执行者",
+    "Title": "投壶与异常的替代打法",
+    "Note": "投掷资源有限，先确认可用消耗品，再安排爆发。",
+    "Site": "Mobalytics",
+    "Kind": "图文",
+    "Url": "https://mobalytics.gg/elden-ring-nightreign/builds/amazing-chest-consumable-executor-build",
+    "Author": "SilentShield"
+  },
+  {
+    "Id": "c70",
+    "Role": "执行者",
+    "Title": "异常恢复与角色能力",
+    "Note": "核对从异常恢复时的能力触发条件，避免主动承受危险状态。",
+    "Site": "哔哩资料站",
+    "Kind": "图文",
+    "Url": "https://wiki.biligame.com/nightreign/%E6%89%A7%E8%A1%8C%E8%80%85"
+  },
+  {
+    "Id": "c71",
+    "Role": "执行者",
+    "Title": "连击与回复",
+    "Note": "先判断能否继续安全出手，再利用连续攻击防御或回复。",
+    "Site": "游民星空",
+    "Kind": "图文",
+    "Url": "https://www.gamersky.com/handbook/202506/1937431.shtml",
+    "Author": "球猪仔",
+    "Published": "2025-06-03"
+  },
+  {
+    "Id": "c74",
+    "Role": "执行者",
+    "Title": "双异常的发育顺序",
+    "Note": "对照初始刀和副武器的异常来源，避免重复寻找同一作用。",
+    "Site": "3DM",
+    "Kind": "图文",
+    "Url": "https://www.3dmgame.com/gl/3976411.html"
+  },
+  {
+    "Id": "r78",
+    "Role": "执行者",
+    "Title": "单人致命攻击思路",
+    "Note": "只参考破势后处决的窗口，深层六槽配置另算。",
+    "Site": "Reddit",
+    "Kind": "讨论",
+    "Url": "https://www.reddit.com/r/Nightreign/comments/1v0661w",
+    "Scope": "深夜"
+  },
+  {
+    "Id": "m80",
+    "Role": "学者",
+    "Title": "投壶与异常刺剑",
+    "Note": "按夜王弱点选择投掷壶，蚁刺细剑可保留近战手段。",
+    "Site": "Mobalytics",
+    "Kind": "图文",
+    "Url": "https://mobalytics.gg/elden-ring-nightreign/builds/scholar-general-build",
+    "Author": "DigDug"
+  },
+  {
+    "Id": "m82",
+    "Role": "学者",
+    "Title": "学者技能资料",
+    "Note": "区分道具强化、技艺分析和绝招连结的触发场景。",
+    "Site": "Mobalytics",
+    "Kind": "图文",
+    "Url": "https://mobalytics.gg/elden-ring-nightreign/guides/scholar-character-overview"
+  },
+  {
+    "Id": "c81",
+    "Role": "学者",
+    "Title": "固定遗物辅助学者",
+    "Note": "优先看道具共享和击杀回绝招，补给要和队友实际需要匹配。",
+    "Site": "游民星空",
+    "Kind": "图文",
+    "Url": "https://www.gamersky.com/handbook/202512/2055175.shtml",
+    "Author": "隐喻漂流木",
+    "Published": "2025-12-07"
+  },
+  {
+    "Id": "c82",
+    "Role": "学者",
+    "Title": "组队时如何分配道具",
+    "Note": "先看学者是否有共享词条，再决定留壶或补团队消耗品。",
+    "Site": "游民星空",
+    "Kind": "图文",
+    "Url": "https://www.gamersky.com/handbook/202512/2056513.shtml",
+    "Author": "（·∀·）灰兔版"
+  },
+  {
+    "Id": "c83",
+    "Role": "学者",
+    "Title": "携物知识与开局选择",
+    "Note": "用学者的道具能力补早期输出，同时留出必要的生存空间。",
+    "Site": "游民星空",
+    "Kind": "图文",
+    "Url": "https://www.gamersky.com/handbook/202512/2054095.shtml"
+  },
+  {
+    "Id": "c84",
+    "Role": "学者",
+    "Title": "投壶数量与购物预算",
+    "Note": "商店折扣和持有数量会影响打法，不能把深层词条计入普通槽。",
+    "Site": "游民星空",
+    "Kind": "图文",
+    "Url": "https://www.gamersky.com/handbook/202512/2055458.shtml",
+    "Scope": "深夜"
+  },
+  {
+    "Id": "c86",
+    "Role": "学者",
+    "Title": "持盾突刺与补给",
+    "Note": "近身先看盾防与精力，脱离压力后再用消耗品。",
+    "Site": "游民星空",
+    "Kind": "图文",
+    "Url": "https://www.gamersky.com/handbook/202512/2055592.shtml"
+  },
+  {
+    "Id": "c87",
+    "Role": "学者",
+    "Title": "冰血与团队共享",
+    "Note": "冰冻、血刃和道具共享各有前提，配不齐时先留通用生存。",
+    "Site": "游民星空",
+    "Kind": "图文",
+    "Url": "https://www.gamersky.com/handbook/202512/2055850.shtml",
+    "Author": "Moemoemaru"
+  },
+  {
+    "Id": "c810",
+    "Role": "学者",
+    "Title": "道具辅助的局外准备",
+    "Note": "确认道具效果能否分享，再给学者留团队补给。",
+    "Site": "游民星空",
+    "Kind": "图文",
+    "Url": "https://www.gamersky.com/handbook/202512/2055939.shtml",
+    "Author": "狂化克罗"
+  },
+  {
+    "Id": "r82",
+    "Role": "学者",
+    "Title": "支援兼输出的取舍",
+    "Note": "参考技艺强化队友和共享道具，深层转职部分另算。",
+    "Site": "Reddit",
+    "Kind": "讨论",
+    "Url": "https://www.reddit.com/r/Nightreign/comments/1rkqc6q/scholar_is_great_an_accessible_highdamage/",
+    "Scope": "深夜"
+  },
+  {
+    "Id": "r86",
+    "Role": "学者",
+    "Title": "不以投壶为主的学者",
+    "Note": "比较共享、连结持续伤害和让队友获得强化这几种作用。",
+    "Site": "Reddit",
+    "Kind": "讨论",
+    "Url": "https://www.reddit.com/r/Nightreign/comments/1u8u2yj"
+  },
+  {
+    "Id": "m90",
+    "Role": "送葬者",
+    "Title": "锤、斧与圣属性",
+    "Note": "从普通锤过渡到重武器，玛莉卡的石槌适合另备圣属性。",
+    "Site": "Mobalytics",
+    "Kind": "图文",
+    "Url": "https://mobalytics.gg/elden-ring-nightreign/builds/undertaker-general-build",
+    "Author": "AuraAmile"
+  },
+  {
+    "Id": "m91",
+    "Role": "送葬者",
+    "Title": "送葬者的力量与信仰",
+    "Note": "确认近战出手节奏，再补低耗祷告和功能性副手。",
+    "Site": "Mobalytics",
+    "Kind": "图文",
+    "Url": "https://mobalytics.gg/elden-ring-nightreign/guides/undertaker-character-overview"
+  },
+  {
+    "Id": "c90",
+    "Role": "送葬者",
+    "Title": "双矛的突刺选择",
+    "Note": "需要两把能配对的矛。命中距离或精力不足时保留锤。",
+    "Site": "3DM",
+    "Kind": "图文",
+    "Url": "https://www.3dmgame.com/gl/3976420.html",
+    "Published": "2026-01-13"
+  },
+  {
+    "Id": "c91",
+    "Role": "送葬者",
+    "Title": "出血锤与失衡",
+    "Note": "对照兽牙棒和梵雷的花束，实际积累效果以面板为准。",
+    "Site": "游民星空",
+    "Kind": "图文",
+    "Url": "https://www.gamersky.com/handbook/202512/2054174.shtml"
+  },
+  {
+    "Id": "c92",
+    "Role": "送葬者",
+    "Title": "精力与生存词条",
+    "Note": "近战角色需要持续回精，受击后也要先看能否安全还手。",
+    "Site": "游民星空",
+    "Kind": "图文",
+    "Url": "https://www.gamersky.com/handbook/202512/2054385.shtml",
+    "Author": "只有离发",
+    "Published": "2025-12-05"
+  },
+  {
+    "Id": "c93",
+    "Role": "送葬者",
+    "Title": "拳套和连击效果",
+    "Note": "先看拳套是否能稳定打满连击，深层武器词条另算。",
+    "Site": "游民星空",
+    "Kind": "图文",
+    "Url": "https://www.gamersky.com/handbook/202512/2055180.shtml",
+    "Scope": "深夜",
+    "Author": "只有离发",
+    "Published": "2025-12-07"
+  },
+  {
+    "Id": "c95",
+    "Role": "送葬者",
+    "Title": "特大剑连击思路",
+    "Note": "重武器也可以考虑连击效果，先确认每次攻击的安全空档。",
+    "Site": "游民星空",
+    "Kind": "图文",
+    "Url": "https://www.gamersky.com/handbook/202512/2056648.shtml",
+    "Scope": "深夜",
+    "Author": "embis"
+  },
+  {
+    "Id": "c97",
+    "Role": "送葬者",
+    "Title": "近战强化与回复",
+    "Note": "把增益和攻击恢复组合起来，注意施法和近身时机。",
+    "Site": "游民星空",
+    "Kind": "图文",
+    "Url": "https://www.gamersky.com/handbook/202512/2055967.shtml",
+    "Author": "狂化克罗"
+  },
+  {
+    "Id": "c910",
+    "Role": "送葬者",
+    "Title": "绝招与技艺的取舍",
+    "Note": "判断当前应强化技艺还是保留绝招，尤其要留意队友状态。",
+    "Site": "游民星空",
+    "Kind": "图文",
+    "Url": "https://www.gamersky.com/handbook/202512/2055047.shtml",
+    "Author": "约伊兹的bingo"
+  },
+  {
+    "Id": "r98",
+    "Role": "送葬者",
+    "Title": "不同武器手感比较",
+    "Note": "玩家讨论重击、蓄力与祷告强化的取舍，优先试能稳定命中的类型。",
+    "Site": "Reddit",
+    "Kind": "讨论",
+    "Url": "https://www.reddit.com/r/Nightreign/comments/1qb0gar"
+  },
+  {
+    "Id": "f00",
+    "Role": "铁眼",
+    "Title": "裂开的封蜡",
+    "Note": "弱点时间延长，适合标记后持续射击，致命一击收益要另看出手机会。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%81%97%E7%89%A9%3A%E8%A3%82%E5%BC%80%E7%9A%84%E5%B0%81%E8%9C%A1",
+    "Color": "黄",
+    "Obtain": "铁眼追忆 · 第四章",
+    "Focus": [
+      "duration",
+      "critRunes"
+    ]
+  },
+  {
+    "Id": "f01",
+    "Role": "铁眼",
+    "Title": "圣律刀",
+    "Note": "开局圣伤和弓伤适合铁眼，突刺反击有绝招前提。换弓后再看当前属性。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%81%97%E7%89%A9%3A%E5%9C%A3%E5%BE%8B%E5%88%80",
+    "Color": "黄",
+    "Obtain": "铁眼追忆 · 第六章",
+    "Focus": [
+      "pierce",
+      "startHoly",
+      "w_bow"
+    ]
+  },
+  {
+    "Id": "f10",
+    "Role": "追踪者",
+    "Title": "追踪者的耳环",
+    "Note": "留一次钩爪进退，绝招火焰和命中回精适合持续近战。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%81%97%E7%89%A9%3A%E8%BF%BD%E8%B8%AA%E8%80%85%E7%9A%84%E8%80%B3%E7%8E%AF",
+    "Color": "红",
+    "Obtain": "追踪者追忆 · 第九章",
+    "Focus": [
+      "burn",
+      "hook",
+      "hitSt"
+    ]
+  },
+  {
+    "Id": "f11",
+    "Role": "追踪者",
+    "Title": "深灰色砥石",
+    "Note": "大剑可用钩爪接追加攻击。换成大斧或其他武器要重新判断。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%81%97%E7%89%A9%3A%E6%B7%B1%E7%81%B0%E8%89%B2%E7%A0%A5%E7%9F%B3",
+    "Color": "红",
+    "Obtain": "追踪者追忆 · 第三章",
+    "Focus": [
+      "hookHit",
+      "phys"
+    ]
+  },
+  {
+    "Id": "f20",
+    "Role": "守护者",
+    "Title": "魔女胸针",
+    "Note": "防御能力和绝招支援兼顾。先看实际版本的防御触发说明。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%81%97%E7%89%A9%3A%E9%AD%94%E5%A5%B3%E8%83%B8%E9%92%88",
+    "Color": "蓝",
+    "Obtain": "守护者追忆 · 第九章选择原谅",
+    "Focus": [
+      "rescue",
+      "shock",
+      "hp"
+    ]
+  },
+  {
+    "Id": "f21",
+    "Role": "守护者",
+    "Title": "石桩",
+    "Note": "改变技艺持续和回转，适合用旋风牵制群敌。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%81%97%E7%89%A9%3A%E7%9F%B3%E6%A1%A9",
+    "Color": "红",
+    "Obtain": "守护者追忆 · 第四章",
+    "Focus": [
+      "wind",
+      "cool"
+    ]
+  },
+  {
+    "Id": "f22",
+    "Role": "守护者",
+    "Title": "套书的第三册",
+    "Note": "戟蓄力时有旋风，攻击回复也需要实际使用戟。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%81%97%E7%89%A9%3A%E5%A5%97%E4%B9%A6%E7%9A%84%E7%AC%AC%E4%B8%89%E5%86%8C",
+    "Color": "红",
+    "Obtain": "守护者追忆 · 第七章",
+    "Focus": [
+      "gust",
+      "halberdHp"
+    ]
+  },
+  {
+    "Id": "f30",
+    "Role": "女爵",
+    "Title": "祝福铁币",
+    "Note": "血量和持续恢复适合过渡，绝招期间击杀才有额外输出机会。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%81%97%E7%89%A9%3A%E7%A5%9D%E7%A6%8F%E9%93%81%E5%B8%81",
+    "Color": "绿",
+    "Obtain": "女爵追忆 · 第八章",
+    "Focus": [
+      "veilKill",
+      "heal",
+      "hp"
+    ]
+  },
+  {
+    "Id": "f31",
+    "Role": "女爵",
+    "Title": "金色露珠",
+    "Note": "优先考虑重演伤害，属性增益仍要看当前武器。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%81%97%E7%89%A9%3A%E9%87%91%E8%89%B2%E9%9C%B2%E7%8F%A0",
+    "Color": "黄",
+    "Obtain": "女爵追忆 · 第三章",
+    "Focus": [
+      "replay",
+      "added"
+    ]
+  },
+  {
+    "Id": "f32",
+    "Role": "女爵",
+    "Title": "头冠的徽章",
+    "Note": "用短剑打到连击末段才考虑额外重演，别为了触发硬打。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%81%97%E7%89%A9%3A%E5%A4%B4%E5%86%A0%E7%9A%84%E5%BE%BD%E7%AB%A0",
+    "Color": "绿",
+    "Obtain": "女爵相关支线",
+    "Focus": [
+      "daggerLast"
+    ]
+  },
+  {
+    "Id": "f40",
+    "Role": "无赖",
+    "Title": "黑爪项链",
+    "Note": "适合碑石附近有小怪的战斗，单打夜王不能指望连续击杀。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%81%97%E7%89%A9%3A%E9%BB%91%E7%88%AA%E9%A1%B9%E9%93%BE",
+    "Color": "黄",
+    "Obtain": "无赖追忆 · 第七章",
+    "Focus": [
+      "totem",
+      "killUlt",
+      "stability"
+    ]
+  },
+  {
+    "Id": "f41",
+    "Role": "无赖",
+    "Title": "断裂编绳",
+    "Note": "无赖在技艺中受击才得到强化，用来应对来不及避开的攻击。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%81%97%E7%89%A9%3A%E6%96%AD%E8%A3%82%E7%BC%96%E7%BB%B3",
+    "Color": "蓝",
+    "Obtain": "无赖追忆 · 第二章",
+    "Focus": [
+      "brace",
+      "str"
+    ]
+  },
+  {
+    "Id": "f50",
+    "Role": "复仇者",
+    "Title": "小型化妆工具",
+    "Note": "家人在场时发挥作用，沿途也能补充卢恩。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%81%97%E7%89%A9%3A%E5%B0%8F%E5%9E%8B%E5%8C%96%E5%A6%86%E5%B7%A5%E5%85%B7",
+    "Color": "蓝",
+    "Obtain": "复仇者追忆 · 早期支线",
+    "Focus": [
+      "family",
+      "runes"
+    ]
+  },
+  {
+    "Id": "f51",
+    "Role": "复仇者",
+    "Title": "老旧袖珍画",
+    "Note": "绝招全队回复会付出自身血量，须手动取舍。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%81%97%E7%89%A9%3A%E8%80%81%E6%97%A7%E8%A2%96%E7%8F%8D%E7%94%BB",
+    "Color": "蓝",
+    "Obtain": "复仇者追忆 · 第七章",
+    "Focus": [
+      "ghost",
+      "killUlt"
+    ],
+    "Caution": "消耗自身血量"
+  },
+  {
+    "Id": "f60",
+    "Role": "隐士",
+    "Title": "似骨石",
+    "Note": "绝招带来血量变化和自身出血代价，先核对风险。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%81%97%E7%89%A9%3A%E4%BC%BC%E9%AA%A8%E7%9F%B3",
+    "Color": "绿",
+    "Obtain": "隐士追忆 · 第六章",
+    "Focus": [
+      "mageHp",
+      "int"
+    ],
+    "Caution": "绝招会让自己出血"
+  },
+  {
+    "Id": "f61",
+    "Role": "隐士",
+    "Title": "黑夜痕迹",
+    "Note": "收集属性痕时考虑魔法之境，敌人逼近时先离开危险位置。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%81%97%E7%89%A9%3A%E9%BB%91%E5%A4%9C%E7%97%95%E8%BF%B9",
+    "Color": "绿",
+    "Obtain": "隐士追忆 · 第四章",
+    "Focus": [
+      "terra",
+      "arcane"
+    ]
+  },
+  {
+    "Id": "f70",
+    "Role": "执行者",
+    "Title": "黄金嫩芽",
+    "Note": "变身后用咆哮回复，配合成功防御时的恢复。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%81%97%E7%89%A9%3A%E9%BB%84%E9%87%91%E5%AB%A9%E8%8A%BD",
+    "Color": "红",
+    "Obtain": "执行者追忆 · 第六章",
+    "Focus": [
+      "roar",
+      "lowHp",
+      "guardHeal"
+    ]
+  },
+  {
+    "Id": "h70",
+    "Role": "执行者",
+    "Title": "受赐福的花",
+    "Note": "在技艺期间解放妖刀可回复血量，普通刀攻击不能替代条件。",
+    "Site": "Eldenpedia",
+    "Kind": "资料",
+    "Url": "https://eldenring.wiki.gg/wiki/Nightreign%3ABlessed_Flowers",
+    "Color": "绿",
+    "Obtain": "执行者第一次追忆任务",
+    "Focus": [
+      "release",
+      "dex"
+    ]
+  },
+  {
+    "Id": "f80",
+    "Role": "学者",
+    "Title": "清净泪滴",
+    "Note": "围绕绝招连结后的持续伤害和击杀回转安排清群。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%81%97%E7%89%A9%3A%E6%B8%85%E5%87%80%E6%B3%AA%E6%BB%B4",
+    "Color": "红",
+    "Obtain": "学者追忆 · 第五章",
+    "Focus": [
+      "chain",
+      "killUlt",
+      "elementDef"
+    ]
+  },
+  {
+    "Id": "f81",
+    "Role": "学者",
+    "Title": "记录“致继承人”",
+    "Note": "分析时长与冷却都值得核对。单人用不到给他人加攻击的效果。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%81%97%E7%89%A9%3A%E8%AE%B0%E5%BD%95%E2%80%9C%E8%87%B4%E7%BB%A7%E6%89%BF%E4%BA%BA%E2%80%9D",
+    "Color": "黄",
+    "Obtain": "学者追忆 · 第八章",
+    "Focus": [
+      "studyTime",
+      "study",
+      "cool"
+    ]
+  },
+  {
+    "Id": "f90",
+    "Role": "送葬者",
+    "Title": "单眼镜的皮革袋",
+    "Note": "先用辅助祷告强化自己，再用物理武器输出。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%81%97%E7%89%A9%3A%E5%8D%95%E7%9C%BC%E9%95%9C%E7%9A%84%E7%9A%AE%E9%9D%A9%E8%A2%8B",
+    "Color": "蓝",
+    "Obtain": "送葬者追忆 · 第三章",
+    "Focus": [
+      "bless",
+      "phys",
+      "buff"
+    ]
+  },
+  {
+    "Id": "f91",
+    "Role": "送葬者",
+    "Title": "玻璃项链",
+    "Note": "围绕绝招和连续攻击安排短爆发，注意留精力撤退。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%81%97%E7%89%A9%3A%E7%8E%BB%E7%92%83%E9%A1%B9%E9%93%BE",
+    "Color": "绿",
+    "Obtain": "送葬者追忆 · 第七章",
+    "Focus": [
+      "impact",
+      "ult",
+      "combo"
+    ]
+  },
+  {
+    "Id": "o01",
+    "Role": "",
+    "Title": "官方征战与装备说明",
+    "Note": "区分圆桌厅堂遗物和局内装备，休眠力量要在游戏中实际领取。",
+    "Site": "万代南梦宫",
+    "Kind": "官方",
+    "Url": "https://en.bandainamcoent.eu/elden-ring/news/elden-ring-nightreign-gameplay-guide"
+  },
+  {
+    "Id": "o04",
+    "Role": "",
+    "Title": "官方版本调整记录",
+    "Note": "核对老攻略中的攻击速度、减伤和角色调整，早期数值不直接沿用。",
+    "Site": "万代南梦宫",
+    "Kind": "官方",
+    "Url": "https://en.bandainamcoent.eu/elden-ring/news/elden-ring-nightreign-patch-notes-version-1032"
+  },
+  {
+    "Id": "o00",
+    "Role": "",
+    "Title": "官方问题修复记录",
+    "Note": "对照版本功能和修复范围。助手运行以本机实际数据为准。",
+    "Site": "万代南梦宫",
+    "Kind": "官方",
+    "Url": "https://en.bandainamcoent.eu/elden-ring/news/elden-ring-nightreign-hotfix-1035"
+  },
+  {
+    "Id": "n03",
+    "Role": "",
+    "Title": "遗物仪式与供具",
+    "Note": "供具颜色限制可用槽位。普通征战使用三个普通槽。",
+    "Site": "Eldenpedia",
+    "Kind": "资料",
+    "Url": "https://eldenring.wiki.gg/wiki/Nightreign%3ARelic_Rites"
+  },
+  {
+    "Id": "n00",
+    "Role": "",
+    "Title": "通用供具的取得途径",
+    "Note": "对照尚未解锁的供具，收藏快照不能证明供具可用。",
+    "Site": "游民星空",
+    "Kind": "资料",
+    "Url": "https://www.gamersky.com/handbook/202506/1937870.shtml"
+  },
+  {
+    "Id": "n011",
+    "Role": "铁眼",
+    "Title": "铁之眼供具对照",
+    "Note": "比较不同槽色的铁之眼容器，先检查当前角色已解锁的选项。",
+    "Site": "游民星空",
+    "Kind": "资料",
+    "Url": "https://www.gamersky.com/handbook/202506/1937870_4.shtml"
+  },
+  {
+    "Id": "g04",
+    "Role": "",
+    "Title": "遗物效果查询",
+    "Note": "核对完整词条与触发条件，注意同名词条对不同动作的要求。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%81%97%E7%89%A9%E6%95%88%E6%9E%9C"
+  },
+  {
+    "Id": "u00",
+    "Role": "",
+    "Title": "野兽的黑夜",
+    "Note": "初始武器附火，攻击命中回精。想保留冻伤增伤时暂缓使用。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%81%97%E7%89%A9%3A%E9%87%8E%E5%85%BD%E7%9A%84%E9%BB%91%E5%A4%9C",
+    "Color": "绿",
+    "Obtain": "打倒三头野兽",
+    "Focus": [
+      "hitSt",
+      "startFire"
+    ]
+  },
+  {
+    "Id": "u01",
+    "Role": "",
+    "Title": "野兽的暗夜",
+    "Note": "适合已有火伤并持续进攻的武器，命中回精。受击强化只作补充。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%81%97%E7%89%A9%3A%E9%87%8E%E5%85%BD%E7%9A%84%E6%9A%97%E5%A4%9C",
+    "Color": "黄",
+    "Obtain": "永夜王三头野兽 · 查收藏家看板",
+    "Focus": [
+      "hitSt",
+      "react",
+      "fire"
+    ]
+  },
+  {
+    "Id": "u02",
+    "Role": "",
+    "Title": "爵的黑夜",
+    "Note": "能稳定处决时再看致命一击和绝招收益。打不到处决就优先选生存。",
+    "Site": "游民星空",
+    "Kind": "资料",
+    "Url": "https://www.gamersky.com/handbook/202506/1937647_5.shtml",
+    "Color": "蓝",
+    "Obtain": "打倒碎身巨颚",
+    "Focus": [
+      "crit",
+      "critArt",
+      "critSt"
+    ]
+  },
+  {
+    "Id": "u03",
+    "Role": "",
+    "Title": "爵的暗夜",
+    "Note": "处决强化配合卢恩收入，不推算两个相似词条的叠加值。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%81%97%E7%89%A9%3A%E7%88%B5%E7%9A%84%E6%9A%97%E5%A4%9C",
+    "Color": "红",
+    "Obtain": "永夜王碎身巨颚 · 查收藏家看板",
+    "Focus": [
+      "crit",
+      "critRunes"
+    ]
+  },
+  {
+    "Id": "u04",
+    "Role": "",
+    "Title": "智的黑夜",
+    "Note": "初始武器能积累中毒，附近发生中毒或腐败后有额外收益。先确认目标抗性。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%81%97%E7%89%A9%3A%E6%99%BA%E7%9A%84%E9%BB%91%E5%A4%9C",
+    "Color": "黄",
+    "Obtain": "打倒慧心虫",
+    "Focus": [
+      "fp",
+      "poison",
+      "toxinZone"
+    ]
+  },
+  {
+    "Id": "u05",
+    "Role": "",
+    "Title": "智的暗夜",
+    "Note": "沿途能解塔时补专注值上限，战斗中靠连续攻击回复。路过塔不算解谜。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%81%97%E7%89%A9%3A%E6%99%BA%E7%9A%84%E6%9A%97%E5%A4%9C",
+    "Color": "绿",
+    "Obtain": "永夜王慧心虫 · 查收藏家看板",
+    "Focus": [
+      "fp",
+      "comboFp",
+      "tower"
+    ]
+  },
+  {
+    "Id": "u06",
+    "Role": "",
+    "Title": "深海的黑夜",
+    "Note": "组队时让周围队友从圣杯瓶和合适的道具获益。单人主要看血量。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%81%97%E7%89%A9%3A%E6%B7%B1%E6%B5%B7%E7%9A%84%E9%BB%91%E5%A4%9C",
+    "Color": "红",
+    "Obtain": "打倒征兆",
+    "Focus": [
+      "hp",
+      "flaskTeam",
+      "share"
+    ]
+  },
+  {
+    "Id": "u07",
+    "Role": "",
+    "Title": "深海的暗夜",
+    "Note": "以血量和持续恢复为主。低血回复留作应急，不为触发刻意压血。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%81%97%E7%89%A9%3A%E6%B7%B1%E6%B5%B7%E7%9A%84%E6%9A%97%E5%A4%9C",
+    "Color": "蓝",
+    "Obtain": "永夜王征兆 · 查收藏家看板",
+    "Focus": [
+      "hp",
+      "heal",
+      "lowHp"
+    ]
+  },
+  {
+    "Id": "u08",
+    "Role": "",
+    "Title": "魔的黑夜",
+    "Note": "商店折扣适合频繁购物。盘腿坐会累积发狂，不把触发发狂当成安全回蓝手段。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%81%97%E7%89%A9%3A%E9%AD%94%E7%9A%84%E9%BB%91%E5%A4%9C",
+    "Color": "红",
+    "Obtain": "打倒平衡律法的魔物",
+    "Focus": [
+      "shop"
+    ],
+    "Caution": "带发狂风险"
+  },
+  {
+    "Id": "u09",
+    "Role": "",
+    "Title": "魔的暗夜",
+    "Note": "把受击增益和发狂后的专注值恢复分开判断，不依赖危险动作换取增益。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%81%97%E7%89%A9%3A%E9%AD%94%E7%9A%84%E6%9A%97%E5%A4%9C",
+    "Color": "蓝",
+    "Obtain": "永夜王平衡律法的魔物 · 查收藏家看板",
+    "Focus": [
+      "react"
+    ],
+    "Caution": "带发狂风险"
+  },
+  {
+    "Id": "u10",
+    "Role": "",
+    "Title": "猎人的黑夜",
+    "Note": "精力和防反收益适合持盾角色。突刺反击回复要真正打出对应动作。",
+    "Site": "游民星空",
+    "Kind": "资料",
+    "Url": "https://www.gamersky.com/handbook/202506/1937647_9.shtml",
+    "Color": "绿",
+    "Obtain": "打倒暗中飞驰的猎人",
+    "Focus": [
+      "st",
+      "guardPower",
+      "thrustHeal"
+    ]
+  },
+  {
+    "Id": "u11",
+    "Role": "",
+    "Title": "猎人的暗夜",
+    "Note": "附加属性攻击、精力和击杀攒绝招能配合使用。先核对武器是否有附加属性。",
+    "Site": "Eldenpedia",
+    "Kind": "资料",
+    "Url": "https://eldenring.wiki.gg/wiki/Nightreign%3ADark_Night_of_the_Champion",
+    "Color": "黄",
+    "Obtain": "永夜王暗中飞驰的猎人 · 查收藏家看板",
+    "Focus": [
+      "st",
+      "added",
+      "killUlt"
+    ]
+  },
+  {
+    "Id": "u12",
+    "Role": "",
+    "Title": "雾霾的黑夜",
+    "Note": "寒气冻雾会替换适用武器的战技，打出冻伤后再利用增伤。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%81%97%E7%89%A9%3A%E9%9B%BE%E9%9C%BE%E7%9A%84%E9%BB%91%E5%A4%9C",
+    "Color": "黄",
+    "Obtain": "打倒雾中裂缝",
+    "Focus": [
+      "frostHide",
+      "mist",
+      "frostHit"
+    ],
+    "Caution": "需要主动替换战技"
+  },
+  {
+    "Id": "u13",
+    "Role": "",
+    "Title": "雾霾的暗夜",
+    "Note": "初始武器能积累冻伤，兼顾物理减伤。附近触发后留意隐匿效果。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%81%97%E7%89%A9%3A%E9%9B%BE%E9%9C%BE%E7%9A%84%E6%9A%97%E5%A4%9C",
+    "Color": "绿",
+    "Obtain": "永夜王雾中裂缝 · 查收藏家看板",
+    "Focus": [
+      "frostHide",
+      "frost",
+      "armor"
+    ]
+  },
+  {
+    "Id": "u14",
+    "Role": "",
+    "Title": "安定者的遗志",
+    "Note": "近战与战技并用时，专注值恢复给下一次战技留余量。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%81%97%E7%89%A9%3A%E5%AE%89%E5%AE%9A%E8%80%85%E7%9A%84%E9%81%97%E5%BF%97",
+    "Color": "蓝",
+    "Obtain": "安定者们 · 击败哈尔莫妮亚后核对奖励",
+    "Focus": [
+      "melee",
+      "skillAtk",
+      "fpRegen"
+    ]
+  },
+  {
+    "Id": "u15",
+    "Role": "",
+    "Title": "安定的遗志",
+    "Note": "近战和战技都有适用场景。减伤下降时触发的免伤有概率限制。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%81%97%E7%89%A9%3A%E5%AE%89%E5%AE%9A%E7%9A%84%E9%81%97%E5%BF%97",
+    "Color": "红",
+    "Obtain": "安定者们 · 击败哈尔莫妮亚后核对奖励",
+    "Focus": [
+      "melee",
+      "skillAtk",
+      "reduced"
+    ]
+  },
+  {
+    "Id": "u16",
+    "Role": "",
+    "Title": "废弃物之夜",
+    "Note": "围绕腐败状态、受击和异常量表，先核对触发对象。普通配装不主动追求受伤。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%81%97%E7%89%A9%3A%E5%BA%9F%E5%BC%83%E7%89%A9%E4%B9%8B%E5%A4%9C",
+    "Color": "红",
+    "Obtain": "打倒废弃物之王",
+    "Focus": [],
+    "Caution": "异常风险"
+  },
+  {
+    "Id": "u17",
+    "Role": "",
+    "Title": "王的黑夜",
+    "Note": "频繁切换武器时可以考虑。随机附加的属性不能提前算作夜王对策。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%81%97%E7%89%A9%3A%E7%8E%8B%E7%9A%84%E9%BB%91%E5%A4%9C",
+    "Color": "蓝",
+    "Obtain": "打倒黑夜化形者",
+    "Focus": [
+      "switchPower",
+      "added"
+    ],
+    "Caution": "附加属性随机"
+  },
+  {
+    "Id": "u18",
+    "Role": "",
+    "Title": "老旧怀表",
+    "Note": "连续命中补专注值，灵巧收益取决于实际武器。可用于女爵相关流程。",
+    "Site": "Eldenpedia",
+    "Kind": "资料",
+    "Url": "https://eldenring.wiki.gg/wiki/Nightreign%3AOld_Pocketwatch",
+    "Color": "绿",
+    "Obtain": "三头野兽出击 · 击败格拉狄乌斯",
+    "Focus": [
+      "comboFp",
+      "dex"
+    ]
+  },
+  {
+    "Id": "u19",
+    "Role": "",
+    "Title": "肮脏相框",
+    "Note": "信仰类武器可考虑。受击后增伤不值得主动换血。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%81%97%E7%89%A9%3A%E8%82%AE%E8%84%8F%E7%9B%B8%E6%A1%86",
+    "Color": "蓝",
+    "Obtain": "解锁女爵后在小壶商店查看",
+    "Focus": [
+      "react",
+      "faith"
+    ]
+  },
+  {
+    "Id": "u20",
+    "Role": "",
+    "Title": "恶兆妖鬼的诅咒物",
+    "Note": "缺血量时过渡，换武器和投掷小刀各有独立条件。",
+    "Site": "游民星空",
+    "Kind": "资料",
+    "Url": "https://www.gamersky.com/handbook/202506/1937647.shtml?gsAppOpenWithNewWindow=true",
+    "Color": "蓝",
+    "Obtain": "击败教学关的恶兆妖鬼",
+    "Focus": [
+      "switchPower",
+      "knife",
+      "hp"
+    ]
+  },
+  {
+    "Id": "u21",
+    "Role": "追踪者",
+    "Title": "银色泪滴",
+    "Note": "自然积累绝招，能力触发后再补充。不要为触发保命能力故意受击。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%81%97%E7%89%A9%3A%E9%93%B6%E8%89%B2%E6%B3%AA%E6%BB%B4",
+    "Color": "红",
+    "Obtain": "追踪者追忆 · 第七章",
+    "Focus": [
+      "escape",
+      "ult",
+      "arc"
+    ]
+  },
+  {
+    "Id": "u22",
+    "Role": "守护者",
+    "Title": "碎裂的魔女胸针",
+    "Note": "和完整胸针对照槽色与效果，按当前版本的防御说明判断，确认实际持有哪件。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%81%97%E7%89%A9%3A%E7%A2%8E%E8%A3%82%E7%9A%84%E9%AD%94%E5%A5%B3%E8%83%B8%E9%92%88",
+    "Color": "蓝",
+    "Obtain": "守护者追忆 · 第九章选择制裁",
+    "Focus": [
+      "rescue",
+      "shock",
+      "hp"
+    ]
+  },
+  {
+    "Id": "boss0",
+    "Role": "",
+    "Boss": "三头野兽",
+    "Title": "三头野兽的属性准备",
+    "Note": "分身时优先拉开距离，等三只都在视野内再打。圣伤强化需要实际圣伤来源。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E6%A0%BC%E6%8B%89%E7%8B%84%E4%B9%8C%E6%96%AF"
+  },
+  {
+    "Id": "boss1",
+    "Role": "",
+    "Boss": "碎身巨颚",
+    "Title": "碎身巨颚的属性准备",
+    "Note": "先保留一个中毒来源。触发后换主力武器，重复毒源可以让位给等级和补给。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E8%89%BE%E5%BE%B7%E9%9B%B7"
+  },
+  {
+    "Id": "boss2",
+    "Role": "",
+    "Boss": "慧心虫",
+    "Title": "慧心虫的属性准备",
+    "Note": "对付虫群优先找火伤。要保留冻伤时看好用火顺序，同时留一件远程武器。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E6%A0%BC%E8%AF%BA%E6%96%AF%E5%A1%94"
+  },
+  {
+    "Id": "boss3",
+    "Role": "",
+    "Boss": "征兆",
+    "Title": "征兆的属性准备",
+    "Note": "优先留能稳定打到目标的雷伤手段。触媒要看实际祷告，近战可留备用远程武器。",
+    "Site": "Eldenpedia",
+    "Kind": "资料",
+    "Url": "https://eldenring.wiki.gg/wiki/Nightreign%3AMaris%2C_Fathom_of_Night"
+  },
+  {
+    "Id": "boss4",
+    "Role": "",
+    "Boss": "平衡律法的魔物",
+    "Title": "平衡律法的魔物的属性准备",
+    "Note": "留意能让敌人发狂的手段。会让自己累积发狂的遗物不能直接补齐这个缺口。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E5%88%A9%E6%99%AE%E6%8B%89"
+  },
+  {
+    "Id": "boss5",
+    "Role": "",
+    "Boss": "暗中飞驰的猎人",
+    "Title": "暗中飞驰的猎人的属性准备",
+    "Note": "沿途看雷属性武器和可用的雷油脂。敌人移动快，先用动作短、能追得上的武器。",
+    "Site": "Eldenpedia",
+    "Kind": "资料",
+    "Url": "https://eldenring.wiki.gg/wiki/Nightreign%3ADarkdrift_Knight"
+  },
+  {
+    "Id": "boss6",
+    "Role": "",
+    "Boss": "雾中裂缝",
+    "Title": "雾中裂缝的属性准备",
+    "Note": "留火伤备用，避免整套围绕冻伤。把跑位精力和药瓶带到终战。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E5%8D%A1%E8%8E%89%E6%9E%9C"
+  },
+  {
+    "Id": "boss7",
+    "Role": "",
+    "Boss": "黑夜化形者",
+    "Title": "黑夜化形者的属性准备",
+    "Note": "先准备可持续使用的圣伤武器，圣水壶只作短期补充。留足多轮战斗的回复。",
+    "Site": "Eldenpedia",
+    "Kind": "资料",
+    "Url": "https://eldenring.wiki.gg/wiki/Nightreign%3ANight_Aspect"
+  },
+  {
+    "Id": "boss8",
+    "Role": "",
+    "Boss": "安定者们",
+    "Title": "安定者们的属性准备",
+    "Note": "沿途留催眠壶，先确认数量和当前目标。没有可靠催眠来源就按常规输出发育。",
+    "Site": "哔哩资料站",
+    "Kind": "资料",
+    "Url": "https://wiki.biligame.com/nightreign/%E5%93%88%E5%B0%94%E8%8E%AB%E5%A6%AE%E4%BA%9A"
+  },
+  {
+    "Id": "boss9",
+    "Role": "",
+    "Boss": "废弃物之王",
+    "Title": "废弃物之王的属性准备",
+    "Note": "没有单一指定弱点。已有火伤或圣伤可以保留，先补等级和生存，别为一件属性武器绕路。",
+    "Site": "Eldenpedia",
+    "Kind": "资料",
+    "Url": "https://eldenring.wiki.gg/wiki/Nightreign%3ATraitorous_Straghess"
+  },
+  {
+    "Id": "bv0",
+    "Role": "",
+    "Boss": "三头野兽",
+    "Title": "三头野兽招式拆解",
+    "Note": "先看锁链剑和分身时的处理，自己练习时把防守和输出分开。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1wPTezPEda/",
+    "Author": "蘑菇鸭的日常",
+    "Published": "2025-06-09",
+    "Duration": 266
+  },
+  {
+    "Id": "bv1",
+    "Role": "",
+    "Boss": "三头野兽",
+    "Title": "三头野兽分身与站位",
+    "Note": "01:25 看分身，02:21 看走位，03:28 对照铁眼的救援。",
+    "Site": "YouTube",
+    "Kind": "视频",
+    "Url": "https://www.youtube.com/watch?v=50iqUD2cUGY",
+    "Author": "Jay Dunna",
+    "Published": "2025-05-31",
+    "Start": 85,
+    "Segments": {
+      "分身": 85,
+      "走位": 141,
+      "铁眼救援": 208
+    }
+  },
+  {
+    "Id": "bv2",
+    "Role": "",
+    "Boss": "三头野兽",
+    "Title": "三头野兽强化阶段",
+    "Note": "新增阶段和强化机制单独看，普通夜王先参考基础招式。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1q2eMzXEw5/",
+    "Author": "蘑菇鸭的日常",
+    "Published": "2025-08-20",
+    "Scope": "永夜",
+    "Duration": 406,
+    "Segments": {
+      "原版分析": 0,
+      "正式版补充": 339
+    }
+  },
+  {
+    "Id": "bv3",
+    "Role": "",
+    "Boss": "碎身巨颚",
+    "Title": "碎身巨颚入门",
+    "Note": "先看单次出手机会和进退距离，再决定这局是否要用慢武器。",
+    "Site": "YouTube",
+    "Kind": "视频",
+    "Url": "https://www.youtube.com/watch?v=1BZAzKMQ1EQ",
+    "Author": "Neon Slice",
+    "Published": "2025-06-03"
+  },
+  {
+    "Id": "bv4",
+    "Role": "",
+    "Boss": "碎身巨颚",
+    "Title": "碎身巨颚的旋风处理",
+    "Note": "区分新阶段的旋风和落雷，单独观察进入旋风内圈的时机。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1uANtzXEV2/",
+    "Author": "蘑菇鸭的日常",
+    "Published": "2025-06-19",
+    "Scope": "永夜",
+    "Duration": 224
+  },
+  {
+    "Id": "bv5",
+    "Role": "",
+    "Boss": "慧心虫",
+    "Title": "慧心虫双目标应对",
+    "Note": "留意近身敌人和空中威胁同时出现的情况，核对能否持续输出。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV14RTdzBEpv/",
+    "Author": "蘑菇鸭的日常",
+    "Published": "2025-06-09",
+    "Duration": 495
+  },
+  {
+    "Id": "bv6",
+    "Role": "",
+    "Boss": "慧心虫",
+    "Title": "慧心虫的新增阶段",
+    "Note": "重点对照单人和组队时的目标压力，原版技能和新增阶段分开练。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1fS3szLE1h/",
+    "Scope": "永夜",
+    "Author": "蘑菇鸭的日常",
+    "Published": "2025-07-02",
+    "Duration": 361
+  },
+  {
+    "Id": "bv7",
+    "Role": "",
+    "Boss": "征兆",
+    "Title": "征兆的攻击距离",
+    "Note": "对照玛利斯的移动和范围攻击，事先准备有射程的备用手段。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV12CMgzGEVK/",
+    "Author": "蘑菇鸭的日常",
+    "Published": "2025-06-10",
+    "Duration": 178
+  },
+  {
+    "Id": "bv8",
+    "Role": "",
+    "Boss": "征兆",
+    "Title": "三射手对征兆",
+    "Note": "看三人分散站位的实战流程，判断这局自己有没有可靠的远程手段。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1Ym7WzJEgD/",
+    "Published": "2025-05-31",
+    "Scope": "旧版",
+    "Author": "康妮Konic6362",
+    "Duration": 3173
+  },
+  {
+    "Id": "bv9",
+    "Role": "",
+    "Boss": "平衡律法的魔物",
+    "Title": "平衡律法的魔物招式拆解",
+    "Note": "先熟悉动作和区域威胁，再找安全的道具或施法时间。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1jdT3zFEXu/",
+    "Author": "蘑菇鸭的日常",
+    "Published": "2025-06-07",
+    "Duration": 359
+  },
+  {
+    "Id": "bv10",
+    "Role": "",
+    "Boss": "平衡律法的魔物",
+    "Title": "复仇者对平衡律法的魔物",
+    "Note": "00:44 看配置，01:26 讲移动触发条件，铃与被动的效果单独核对。",
+    "Site": "YouTube",
+    "Kind": "视频",
+    "Url": "https://www.youtube.com/watch?v=jAfbT9bu_Uo",
+    "Author": "Dombucha Gaming",
+    "Published": "2025-06-15",
+    "Scope": "旧版",
+    "Start": 44,
+    "Segments": {
+      "配置": 44,
+      "移动": 86
+    }
+  },
+  {
+    "Id": "bv11",
+    "Role": "",
+    "Title": "首发八个夜王的完整征战",
+    "Note": "按夜王跳到对应分集，查看从开局到终战的路线。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1Q975zWENb/",
+    "Author": "11的游戏世界",
+    "Published": "2025-05-29",
+    "Episodes": {
+      "三头野兽": {
+        "Part": 2,
+        "Seconds": 3005
+      },
+      "碎身巨颚": {
+        "Part": 3,
+        "Seconds": 2870
+      },
+      "慧心虫": {
+        "Part": 4,
+        "Seconds": 2954
+      },
+      "征兆": {
+        "Part": 5,
+        "Seconds": 2740
+      },
+      "平衡律法的魔物": {
+        "Part": 6,
+        "Seconds": 2552
+      },
+      "暗中飞驰的猎人": {
+        "Part": 7,
+        "Seconds": 2695
+      },
+      "雾中裂缝": {
+        "Part": 8,
+        "Seconds": 2578
+      },
+      "黑夜化形者": {
+        "Part": 9,
+        "Seconds": 3345
+      }
+    }
+  },
+  {
+    "Id": "bv12",
+    "Role": "",
+    "Boss": "暗中飞驰的猎人",
+    "Title": "铁眼单人应对强化猎人",
+    "Note": "单人实战样例。把标记脱身、射击距离和队友分担压力的情况分开看。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1oNKZzdEkS/",
+    "Author": "Dandelionlix",
+    "Published": "2025-06-26",
+    "Scope": "永夜",
+    "Duration": 2450
+  },
+  {
+    "Id": "bv13",
+    "Role": "",
+    "Boss": "雾中裂缝",
+    "Title": "雾中裂缝基础招式",
+    "Note": "先分辨冰龙的范围攻击，再考虑哪里能放慢速战技。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1mWTzzREJa/",
+    "Author": "蘑菇鸭的日常",
+    "Published": "2025-06-10",
+    "Duration": 485
+  },
+  {
+    "Id": "bv14",
+    "Role": "",
+    "Boss": "雾中裂缝",
+    "Title": "雾中裂缝的角色对策",
+    "Note": "07:52 看找武器，10:38 看潜在能力，13:06 后按首发角色分章。",
+    "Site": "YouTube",
+    "Kind": "视频",
+    "Url": "https://www.youtube.com/watch?v=4JIiK0kqxsI",
+    "Author": "DIABETOR",
+    "Published": "2025-11-03",
+    "Scope": "永夜",
+    "Start": 472,
+    "Chapters": {
+      "追踪者": 788,
+      "守护者": 859,
+      "铁眼": 915,
+      "女爵": 988,
+      "无赖": 1078,
+      "复仇者": 1120,
+      "隐士": 1244,
+      "执行者": 1266
+    },
+    "Segments": {
+      "找武器": 472,
+      "潜在能力": 638,
+      "角色": 786
+    }
+  },
+  {
+    "Id": "bv15",
+    "Role": "",
+    "Boss": "黑夜化形者",
+    "Title": "黑夜化形者分招练习",
+    "Note": "先看每一段攻击如何收尾，再决定留多少精力给输出。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1xkTszjEia/",
+    "Author": "蘑菇鸭的日常",
+    "Published": "2025-06-05",
+    "Duration": 376
+  },
+  {
+    "Id": "bv16",
+    "Role": "",
+    "Boss": "安定者们",
+    "Title": "安定者们初战攻略",
+    "Note": "观察多目标压力下的进退顺序，留意什么时候还能抽空用壶。",
+    "Site": "YouTube",
+    "Kind": "视频",
+    "Url": "https://www.youtube.com/watch?v=SqJhMX7yuXk",
+    "Author": "Neon Slice",
+    "Published": "2025-12-04"
+  },
+  {
+    "Id": "bv17",
+    "Role": "",
+    "Boss": "安定者们",
+    "Title": "安定者们强化战",
+    "Note": "把永夜阶段新增攻击单独看，别把它们当作普通战的必出招式。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV119qRBsERw/",
+    "Published": "2025-12-19",
+    "Scope": "永夜",
+    "Author": "蘑菇鸭的日常",
+    "Duration": 619
+  },
+  {
+    "Id": "bv18",
+    "Role": "",
+    "Boss": "废弃物之王",
+    "Title": "废弃物之王招式拆解",
+    "Note": "按阶段对照闪避方向，重点看连续攻击结束的提示。视频不用于估算精确帧。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1J82qBnE46/",
+    "Author": "蘑菇鸭的日常",
+    "Published": "2025-12-05",
+    "Duration": 761
+  },
+  {
+    "Id": "bv19",
+    "Role": "",
+    "Boss": "废弃物之王",
+    "Title": "送葬者单人应对废弃物之王",
+    "Note": "用单人实战比较近战和撤退时机，优先练能稳定执行的应对。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1aQmwBGEFJ/",
+    "Author": "口吃亨利",
+    "Published": "2025-12-08",
+    "Duration": 839
+  },
+  {
+    "Id": "p0",
+    "Role": "隐士",
+    "Title": "高血量隐士的取舍",
+    "Note": "看生存词条占用几个槽，普通征战还要留施法和回蓝位置。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1wd7f6QEqW/",
+    "Author": "Cinderella小辛",
+    "Published": "2026-06-04",
+    "Duration": 1841,
+    "Scope": "深夜",
+    "Segments": {
+      "打法简介": 0,
+      "第一日": 56,
+      "第二日": 818,
+      "终战": 1697
+    }
+  },
+  {
+    "Id": "p1",
+    "Role": "隐士",
+    "Title": "辉剑隐士单人局",
+    "Note": "留意延时发射的辉剑能否命中移动目标，闪避后再补下一轮。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1ffRDBjEtB/",
+    "Author": "Cinderella小辛",
+    "Published": "2026-05-09",
+    "Duration": 1205,
+    "Scope": "深夜",
+    "Segments": {
+      "打法简介": 0,
+      "第一日": 105,
+      "第二日": 547,
+      "终战": 1156
+    }
+  },
+  {
+    "Id": "p2",
+    "Role": "隐士",
+    "Title": "混合魔法实战",
+    "Note": "观察不同属性痕的消耗次序，按实际拿到的触媒调整循环。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1PkdnB6Exu/",
+    "Author": "Cinderella小辛",
+    "Published": "2026-04-18",
+    "Duration": 1792,
+    "Scope": "深夜",
+    "Segments": {
+      "打法简介": 0,
+      "第一日": 119,
+      "第二日": 902,
+      "终战": 1532
+    }
+  },
+  {
+    "Id": "p4",
+    "Role": "送葬者",
+    "Title": "狩猎神祇大剑",
+    "Note": "先核对等级和出手机会。长动作结束前不要预排下一次攻击。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1v7XFBxEJ7/",
+    "Author": "Cinderella小辛",
+    "Published": "2026-03-23",
+    "Duration": 1331,
+    "Scope": "深夜",
+    "Segments": {
+      "打法简介": 0,
+      "第一日": 100,
+      "第二日": 597,
+      "终战": 1216
+    }
+  },
+  {
+    "Id": "p5",
+    "Role": "送葬者",
+    "Title": "双直剑轻击",
+    "Note": "看两件武器到位前如何过渡，判断连段中途何时撤离。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1xrckzEEso/",
+    "Author": "Cinderella小辛",
+    "Published": "2026-03-12",
+    "Duration": 1367,
+    "Scope": "深夜",
+    "Segments": {
+      "打法简介": 0,
+      "第一日": 128,
+      "锻造村路线": 288,
+      "第二日": 625,
+      "终战": 1219
+    },
+    "Topic": "跑图发育"
+  },
+  {
+    "Id": "p6",
+    "Role": "无赖",
+    "Title": "双武器打冻伤",
+    "Note": "分开记录武器本身的冻伤和开局遗物效果。实际触发后再看增伤。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1PyPKzHEtf/",
+    "Author": "Cinderella小辛",
+    "Published": "2026-03-04",
+    "Duration": 1596,
+    "Scope": "深夜",
+    "Segments": {
+      "打法简介": 0,
+      "第一日": 227,
+      "第二日": 770,
+      "终战": 1425
+    }
+  },
+  {
+    "Id": "p7",
+    "Role": "送葬者",
+    "Title": "弩与近身切换",
+    "Note": "对照远距离补伤与近战回精的时机。先核对弩的装填动作。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1pcfNBPEY7/",
+    "Author": "Cinderella小辛",
+    "Published": "2026-02-23",
+    "Duration": 1780,
+    "Scope": "深夜",
+    "Segments": {
+      "打法简介": 0,
+      "第一日": 193,
+      "第二日": 795,
+      "补充": 1288,
+      "终战": 1485
+    }
+  },
+  {
+    "Id": "p8",
+    "Role": "送葬者",
+    "Title": "近战配野兽祷告",
+    "Note": "比较短距离近战和远处投石的选择，检查圣印记是否真带所需祷告。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1MgZnBJESn/",
+    "Author": "Cinderella小辛",
+    "Published": "2026-02-15",
+    "Duration": 1380,
+    "Scope": "深夜",
+    "Segments": {
+      "打法简介": 0,
+      "第一日": 109,
+      "第二日": 611,
+      "终战": 1218
+    }
+  },
+  {
+    "Id": "p9",
+    "Role": "追踪者",
+    "Title": "拳套破势后处决",
+    "Note": "看蓄力命中后的硬直窗口，不能稳定贴身时先留一把大剑。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1EMFpzjE96/",
+    "Author": "Cinderella小辛",
+    "Published": "2026-02-07",
+    "Duration": 1461,
+    "Scope": "深夜",
+    "Segments": {
+      "打法简介": 0,
+      "第一日": 73,
+      "第二日": 690,
+      "终战": 1261
+    },
+    "Topic": "跑图发育"
+  },
+  {
+    "Id": "p10",
+    "Role": "女爵",
+    "Title": "短剑叠加增益",
+    "Note": "留意重复效果依赖的条件，普通三槽先保留重演和武器本体的收益。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1gc6rBNEXt/",
+    "Author": "Cinderella小辛",
+    "Published": "2026-01-31",
+    "Duration": 1500,
+    "Scope": "深夜",
+    "Segments": {
+      "打法简介": 0,
+      "第一日": 122,
+      "第二日": 705,
+      "终战": 1157
+    }
+  },
+  {
+    "Id": "p11",
+    "Role": "无赖",
+    "Title": "轻击与受击反攻",
+    "Note": "对照连段长度、技艺和闪避消耗。挨打后的收益不能保证下一次能扛住。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1YBz2BnEbD/",
+    "Author": "Cinderella小辛",
+    "Published": "2026-01-25",
+    "Duration": 1546,
+    "Scope": "深夜",
+    "Segments": {
+      "打法简介": 0,
+      "第一日": 142,
+      "第二日": 682,
+      "终战": 1344
+    }
+  },
+  {
+    "Id": "p12",
+    "Role": "学者",
+    "Title": "飞刀与投掷小刀",
+    "Note": "单独记录小刀种类和持有量。飞刀强化与投壶强化分开挑选。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1uZieBuE9t/",
+    "Author": "Cinderella小辛",
+    "Published": "2026-01-03",
+    "Duration": 1486,
+    "Segments": {
+      "打法简介": 0,
+      "第一日": 176,
+      "第二日": 805,
+      "终战": 1345
+    },
+    "Topic": "跑图发育"
+  },
+  {
+    "Id": "p13",
+    "Role": "学者",
+    "Title": "大盾和蚁刺细剑",
+    "Note": "看盾和刺剑成套前的取舍，守住精力再尝试盾后出手。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1pEBQB1EUV/",
+    "Author": "Cinderella小辛",
+    "Published": "2025-12-25",
+    "Duration": 1607,
+    "Scope": "深夜",
+    "Segments": {
+      "打法简介": 0,
+      "第一日": 163,
+      "第二日": 701,
+      "终战": 1320
+    }
+  },
+  {
+    "Id": "p14",
+    "Role": "送葬者",
+    "Title": "双大槌过大空洞",
+    "Note": "用实战对照两把大槌的获取顺序，留意跳击后的回避余量。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV182qeBzEMY/",
+    "Author": "Cinderella小辛",
+    "Published": "2025-12-17",
+    "Duration": 1504,
+    "Scope": "大空洞",
+    "Segments": {
+      "打法简介": 0,
+      "第一日": 80,
+      "第二日": 778,
+      "废弃物之王": 1323
+    },
+    "Topic": "跑图发育"
+  },
+  {
+    "Id": "p17",
+    "Role": "女爵",
+    "Title": "辉剑女爵与隐士",
+    "Note": "看延时魔法如何接重演，角色专属遗物分开考虑。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV12x1tBMEB7/",
+    "Author": "Cinderella小辛",
+    "Published": "2025-11-06",
+    "Duration": 1598,
+    "Scope": "深夜",
+    "Segments": {
+      "打法简介": 0,
+      "第一日": 200,
+      "第二日": 749,
+      "终战": 1415
+    },
+    "Topic": "跑图发育"
+  },
+  {
+    "Id": "p18",
+    "Role": "女爵",
+    "Title": "辉剑没掉落时怎么打",
+    "Note": "把没找到目标魔法的过程当作过渡示例，留稳定输出的短剑或法术。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1Dd15BgEn9/",
+    "Author": "Cinderella小辛",
+    "Published": "2025-11-01",
+    "Duration": 1748,
+    "Segments": {
+      "第一日": 0,
+      "第二日": 660,
+      "黑夜化形者": 1291
+    }
+  },
+  {
+    "Id": "p20",
+    "Role": "追踪者",
+    "Title": "轻击衔接与位移",
+    "Note": "先观察出手和撤离，不要求复现实战中的高深度词条。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1eBn6z3EY1/",
+    "Author": "Cinderella小辛",
+    "Published": "2025-09-30",
+    "Duration": 2126,
+    "Scope": "深夜",
+    "Segments": {
+      "打法简介": 0,
+      "第一日": 130,
+      "第二日": 887,
+      "隐藏首领": 1739
+    }
+  },
+  {
+    "Id": "p22",
+    "Role": "复仇者",
+    "Title": "癫火祷告打冰龙",
+    "Note": "观察引导动作和距离，先核对法术与自身发狂积累。冰龙样例不代表每个敌人都能发狂。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1zMbLzPEYs/",
+    "Author": "Cinderella小辛",
+    "Published": "2025-08-11",
+    "Duration": 1126,
+    "Scope": "永夜",
+    "Segments": {
+      "打法简介": 0,
+      "第一日": 71,
+      "第二日": 419,
+      "冰龙": 958
+    }
+  },
+  {
+    "Id": "p25",
+    "Role": "执行者",
+    "Title": "反复使用战技",
+    "Note": "对照专注值、武器战技和收招，不能只按武器名称选。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1wuuEzaEaQ/",
+    "Author": "Cinderella小辛",
+    "Published": "2025-07-15",
+    "Duration": 1618,
+    "Scope": "永夜",
+    "Segments": {
+      "打法简介": 0,
+      "第一日": 88,
+      "第二日": 704,
+      "强化碎身巨颚": 1378
+    }
+  },
+  {
+    "Id": "p27",
+    "Role": "复仇者",
+    "Title": "低等级进隐城的风险",
+    "Note": "对照拾取顺序、撤离路径和升级时点。路线不熟时优先扫近点。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1f53hzYEUt/",
+    "Author": "Cinderella小辛",
+    "Published": "2025-07-03",
+    "Duration": 1918,
+    "Scope": "隐城",
+    "Topic": "跑图发育"
+  },
+  {
+    "Id": "p28",
+    "Role": "铁眼",
+    "Title": "单人打强化碎身巨颚",
+    "Note": "观察拉开距离后切入标记的时机。普通版先看基础动作。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV138NZz2ELP/",
+    "Author": "Cinderella小辛",
+    "Published": "2025-06-20",
+    "Duration": 1443,
+    "Scope": "永夜",
+    "Topic": "跑图发育"
+  },
+  {
+    "Id": "p36",
+    "Role": "无赖",
+    "Title": "无赖发育与遗物",
+    "Note": "把近战能力、角色技艺和首日清点顺序放在一起比较。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1h8KTzqE9D/",
+    "Author": "靡靡之音1",
+    "Published": "2025-06-21",
+    "Duration": 605,
+    "Topic": "跑图发育"
+  },
+  {
+    "Id": "p37",
+    "Role": "女爵",
+    "Title": "女爵发育与遗物",
+    "Note": "对照短剑与法术过渡的需求，看看什么时候值得绕路找法杖。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV12PKCzcEpv/",
+    "Author": "靡靡之音1",
+    "Published": "2025-06-28",
+    "Duration": 669,
+    "Topic": "跑图发育"
+  },
+  {
+    "Id": "p38",
+    "Role": "守护者",
+    "Title": "守护者发育与遗物",
+    "Note": "先看盾和武器的需求，接着看发育路线与角色词条怎样配合。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1bZ3Ez1E1C/",
+    "Author": "靡靡之音1",
+    "Published": "2025-07-05",
+    "Duration": 719,
+    "Topic": "跑图发育"
+  },
+  {
+    "Id": "p41",
+    "Role": "无赖",
+    "Title": "无赖对慧心虫",
+    "Note": "对照第一日和第二日的升级投入，成片里的终局等级仅供参考。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1pMT4z7EaS/",
+    "Author": "路可一下",
+    "Published": "2025-06-05",
+    "Duration": 729,
+    "Topic": "跑图发育"
+  },
+  {
+    "Id": "p43",
+    "Role": "守护者",
+    "Title": "持盾突刺对平衡律法的魔物",
+    "Note": "留意精力不足时何时停攻，盾后出手也要给位移留余量。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1Y7M7zVECT/",
+    "Author": "路可一下",
+    "Published": "2025-06-11",
+    "Duration": 625
+  },
+  {
+    "Id": "p47",
+    "Role": "铁眼",
+    "Title": "铁眼对黑夜化形者",
+    "Note": "对照终战的输出距离与撤退时机，先核对这局的圣伤来源。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1ZzNizFEHS/",
+    "Author": "路可一下",
+    "Published": "2025-06-17",
+    "Duration": 742
+  },
+  {
+    "Id": "p53",
+    "Role": "追踪者",
+    "Title": "首日主城到安定者们",
+    "Note": "对照主城收益和离圈风险，落点和敌人强度合适时再跟进。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1upmhBRE2F/",
+    "Author": "路可一下",
+    "Published": "2025-12-11",
+    "Duration": 1055,
+    "Topic": "跑图发育"
+  },
+  {
+    "Id": "p54",
+    "Role": "学者",
+    "Title": "投掷壶单人挑战",
+    "Note": "观察消耗品数量与购买时点。没有队友时不占用共享类词条。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1QYqEBAEoJ/",
+    "Author": "路可一下",
+    "Published": "2025-12-18",
+    "Duration": 761,
+    "Scope": "深夜",
+    "Topic": "跑图发育"
+  },
+  {
+    "Id": "p60",
+    "Role": "执行者",
+    "Title": "双安定遗物与刀",
+    "Note": "检查两个固定来源的颜色和实际收益，重复用途不预设能叠加。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1hUzjBwEur/",
+    "Author": "路可一下",
+    "Published": "2026-01-21",
+    "Duration": 1000,
+    "Scope": "深夜"
+  },
+  {
+    "Id": "p63",
+    "Role": "复仇者",
+    "Title": "从兽爪切换到大弓",
+    "Note": "把转换武器的时点和代价当作临场调整示例。有成型祷告时无须强转。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1GgFqz3EcL/",
+    "Author": "路可一下",
+    "Published": "2026-02-06",
+    "Duration": 848,
+    "Scope": "深夜"
+  },
+  {
+    "Id": "p65",
+    "Role": "执行者",
+    "Title": "变身与绝招循环",
+    "Note": "看绝招使用时机和恢复条件，不套用未经确认的叠加收益。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1xvZJBVE85/",
+    "Author": "路可一下",
+    "Published": "2026-02-14",
+    "Duration": 1225,
+    "Scope": "深夜"
+  },
+  {
+    "Id": "p66",
+    "Role": "守护者",
+    "Title": "炎击战技的近战尝试",
+    "Note": "检查战技、火伤和盾牌之间的切换。先确认右手能用炎击。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1hWfqBBEYo/",
+    "Author": "路可一下",
+    "Published": "2026-02-23",
+    "Duration": 1102,
+    "Scope": "深夜"
+  },
+  {
+    "Id": "p70",
+    "Role": "无赖",
+    "Title": "破势接致命一击",
+    "Note": "比较蓄力、破势与处决的时机，若队友先处决则不能计算自身触发。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1N75y66Emg/",
+    "Author": "路可一下",
+    "Published": "2026-05-13",
+    "Duration": 888,
+    "Scope": "深夜"
+  },
+  {
+    "Id": "p71",
+    "Role": "铁眼",
+    "Title": "钩爪近战铁眼",
+    "Note": "远程角色的近战尝试。优先看贴身后的撤退空间和标记时机。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV1yvLB6oEf6/",
+    "Author": "路可一下",
+    "Published": "2026-05-19",
+    "Duration": 920,
+    "Scope": "深夜"
+  },
+  {
+    "Id": "p72",
+    "Role": "追踪者",
+    "Title": "双头剑共持或各持",
+    "Note": "比较单武器共持和两把各持的取舍，第二把没到手时按单件处理。",
+    "Site": "哔哩哔哩",
+    "Kind": "视频",
+    "Url": "https://www.bilibili.com/video/BV13uJw6CE8V/",
+    "Author": "路可一下",
+    "Published": "2026-06-14",
+    "Duration": 955,
+    "Scope": "深夜"
+  },
+  {
+    "Id": "hero36",
+    "Role": "铁眼",
+    "Title": "铁眼的标记与救援",
+    "Note": "先了解标记的移动和暴露弱点效果，再比较延长时间与多一次使用。",
+    "Site": "哔哩资料站",
+    "Kind": "图文",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%93%81%E4%B9%8B%E7%9C%BC"
+  },
+  {
+    "Id": "hero37",
+    "Role": "追踪者",
+    "Title": "追踪者技艺和武器",
+    "Note": "核对各类钩爪追击的武器条件，拳套与大剑分别看。",
+    "Site": "哔哩资料站",
+    "Kind": "图文",
+    "Url": "https://wiki.biligame.com/nightreign/%E8%BF%BD%E8%B8%AA%E8%80%85"
+  },
+  {
+    "Id": "hero38",
+    "Role": "女爵",
+    "Title": "女爵的重演和闪避",
+    "Note": "先核对重演的作用范围，再看延时法术的命中时机。",
+    "Site": "哔哩资料站",
+    "Kind": "图文",
+    "Url": "https://wiki.biligame.com/nightreign/%E5%A5%B3%E7%88%B5"
+  },
+  {
+    "Id": "hero39",
+    "Role": "无赖",
+    "Title": "无赖的受击与反击",
+    "Note": "把技艺期间的承伤、反击和普通攻击分开看。",
+    "Site": "哔哩资料站",
+    "Kind": "图文",
+    "Url": "https://wiki.biligame.com/nightreign/%E6%97%A0%E8%B5%96"
+  },
+  {
+    "Id": "hero40",
+    "Role": "隐士",
+    "Title": "隐士的混合魔法",
+    "Note": "先弄清收集属性痕与施放混合魔法的先后，再比较不同触媒。",
+    "Site": "哔哩资料站",
+    "Kind": "图文",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%9A%90%E5%A3%AB"
+  },
+  {
+    "Id": "hero41",
+    "Role": "学者",
+    "Title": "学者的携物知识",
+    "Note": "同类道具使用经验和背包里的剩余件数要分别考虑。",
+    "Site": "哔哩资料站",
+    "Kind": "图文",
+    "Url": "https://wiki.biligame.com/nightreign/%E5%AD%A6%E8%80%85"
+  },
+  {
+    "Id": "hero42",
+    "Role": "送葬者",
+    "Title": "送葬者的技艺与绝招",
+    "Note": "查看绝招和近身连击的条件，再判断是否保留长动作武器。",
+    "Site": "哔哩资料站",
+    "Kind": "图文",
+    "Url": "https://wiki.biligame.com/nightreign/%E9%80%81%E8%91%AC%E8%80%85"
+  },
+  {
+    "Id": "knives",
+    "Role": "学者",
+    "Title": "飞刀、壶和油脂的道具分类",
+    "Note": "核对投掷匕首、结晶飞刀和廓尔喀弯刀的分类，再选针对性词条。",
+    "Site": "哔哩资料站",
+    "Kind": "图文",
+    "Url": "https://wiki.biligame.com/nightreign/%E6%B6%88%E8%80%97%E5%93%81%E6%80%BB%E8%A7%88"
+  },
+  {
+    "Id": "ref9",
+    "Role": "无赖",
+    "Title": "无赖单人发育风险",
+    "Note": "先比较近战的站位和生存需求。深夜场景中的收益不按普通三槽计算。",
+    "Site": "3DM",
+    "Kind": "图文",
+    "Url": "https://www.3dmgame.com/gl/3976396.html",
+    "Scope": "深夜",
+    "Author": "不吃蘑菇",
+    "Published": "2026-01-13"
+  },
+  {
+    "Id": "ref13",
+    "Role": "隐士",
+    "Title": "辉剑和法术强化",
+    "Note": "确认实际带有辉剑魔法后，再用专门强化替代一部分通用法术词条。",
+    "Site": "3DM",
+    "Kind": "图文",
+    "Url": "https://www.3dmgame.com/gl/3976408.html",
+    "Author": "不吃蘑菇",
+    "Published": "2026-01-13"
+  },
+  {
+    "Id": "ref17",
+    "Role": "送葬者",
+    "Title": "狩猎神祇大剑的武器资料",
+    "Note": "在武器面板核对攻击类型和需要等级。能否连续出手还要看实际敌人。",
+    "Site": "哔哩资料站",
+    "Kind": "图文",
+    "Url": "https://wiki.biligame.com/nightreign/%E7%8B%A9%E7%8C%8E%E7%A5%9E%E7%A5%97%E5%A4%A7%E5%89%91"
+  },
+  {
+    "Id": "ref19",
+    "Role": "",
+    "Title": "按落点安排发育路线",
+    "Note": "先在落点附近准备升级条件，选一条途中能补药瓶、搜武器的线路。",
+    "Site": "游民星空",
+    "Kind": "图文",
+    "Url": "https://www.gamersky.com/handbook/202506/1936638.shtml",
+    "Topic": "跑图发育"
+  },
+  {
+    "Id": "ref20",
+    "Role": "",
+    "Title": "看收益和赶路时间",
+    "Note": "结合队伍强度、路程和收圈方向决定是否多清一处，预留集合时间。",
+    "Site": "游民星空",
+    "Kind": "图文",
+    "Url": "https://www.gamersky.com/handbook/202506/1937863.shtml",
+    "Topic": "跑图发育"
+  },
+  {
+    "Id": "ref21",
+    "Role": "",
+    "Title": "大空洞开局示例",
+    "Note": "按出生区域对照前期顺序。地形特殊，先核对本局图标和通道。",
+    "Site": "游民星空",
+    "Kind": "图文",
+    "Url": "https://www.gamersky.com/handbook/202512/2054138.shtml",
+    "Scope": "大空洞",
+    "Author": "条老油sur",
+    "Published": "2025-12-04",
+    "Topic": "跑图发育"
+  },
+  {
+    "Id": "ref25",
+    "Role": "",
+    "Title": "大空洞的清点顺序",
+    "Note": "把上下层与水晶位置放在同一条路里考虑，平面距离无法代表高度差。",
+    "Site": "游民星空",
+    "Kind": "图文",
+    "Url": "https://www.gamersky.com/handbook/202512/2054956.shtml",
+    "Scope": "大空洞",
+    "Topic": "跑图发育"
+  },
+  {
+    "Id": "ref27",
+    "Role": "",
+    "Title": "发育和首领的先后",
+    "Note": "根据敌人强度决定先打还是先升级。缩圈后不照搬示例顺序。",
+    "Site": "游民星空",
+    "Kind": "图文",
+    "Url": "https://www.gamersky.com/handbook/202506/1936597.shtml",
+    "Topic": "跑图发育"
+  },
+  {
+    "Id": "ref30",
+    "Role": "",
+    "Title": "升级与沿途战斗",
+    "Note": "优先清能及时转化为等级的近点，再看是否有余量挑战高风险敌人。",
+    "Site": "游民星空",
+    "Kind": "图文",
+    "Url": "https://www.gamersky.com/handbook/202505/1935837.shtml",
+    "Topic": "跑图发育"
+  },
+  {
+    "Id": "ref31",
+    "Role": "",
+    "Title": "首日近点怎么选",
+    "Note": "对照落地区域的营地、教堂和武器点，避免为单个目标横穿整张图。",
+    "Site": "3DM",
+    "Kind": "图文",
+    "Url": "https://www.3dmgame.com/gl/3970834_4.html",
+    "Author": "YchaoCc",
+    "Published": "2025-07-02",
+    "Topic": "跑图发育"
+  },
+  {
+    "Id": "ref34",
+    "Role": "",
+    "Title": "隐城的时间与进出路线",
+    "Note": "地图变化时重新核对主城位置，给返程和上下层绕行留时间。",
+    "Site": "3DM",
+    "Kind": "图文",
+    "Url": "https://www.3dmgame.com/gl/3969098_4.html",
+    "Scope": "隐城",
+    "Author": "亦無今",
+    "Published": "2025-06-03",
+    "Topic": "跑图发育"
+  },
+  {
+    "Id": "ref36",
+    "Role": "",
+    "Title": "隐城资源点对照",
+    "Note": "在地图上确认实际入口和目标区域，切换地形后不要沿用上一局的路线。",
+    "Site": "3DM",
+    "Kind": "图文",
+    "Url": "https://www.3dmgame.com/gl/3975887.html",
+    "Scope": "隐城",
+    "Author": "Daclos",
+    "Published": "2025-12-31",
+    "Topic": "跑图发育"
+  },
+  {
+    "Id": "ref37",
+    "Role": "",
+    "Title": "地图标记和地点情报",
+    "Note": "先确认队友、当前位置和标记目标，再决定能不能把附近据点串在一起。",
+    "Site": "3DM",
+    "Kind": "图文",
+    "Url": "https://www.3dmgame.com/gl/3968990_15.html",
+    "Topic": "跑图发育"
+  }
+]

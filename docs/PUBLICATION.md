@@ -23,7 +23,7 @@ Do not use git add . or force-add an ignored game asset as a shortcut.
 
 ## Recovery
 
-A clone restores public tracked files. It currently opens the design documents only. Local research packages and session settings need a separately configured recovery procedure; none is established by this bootstrap. Future local import instructions must declare required package schemas, hashes, and compatible game versions without embedding the private data.
+A clone restores the files on the selected published branch. The integrated work branch contains build instructions, application source and synthetic fixtures. Local research packages and session settings need a separately configured recovery procedure; none is established. Future extracted-package import instructions must declare required package schemas, hashes, and compatible game versions without embedding private data.
 
 ## Feedback
 

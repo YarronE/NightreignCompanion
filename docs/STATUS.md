@@ -1,27 +1,15 @@
 # Status
 
-Updated 2026-10-25.
+## Conditional route guidance, 2026-12-27
 
-## Available in this revision
+[Start the assistant](../Start-Companion.cmd) to inspect relics or connect one supported game window. The field card now distinguishes a site task from the next travel leg. A failed chest search removes that stop. A later key can promote a reachable Evergaol if the circle and preparation allow it. A short-lived heading follows the camera relative to the last registered map fix. [Map rehearsal](../Plan-Route.cmd) can compare the same pickup with a failed search and a higher level. All markers belong to the companion.
 
-- Repository identity, MIT license, and publication exclusions.
-- Proposal, behavior specification, technical design, and staged acceptance tasks.
-- Explicit boundaries for local research data and normal online play.
+The operator observed a foreground comparison and the player ran solo as Ironeye through a results screen. The later guidance changes were checked on private replays. Taking a different bow and fighting a prisoner were not observed in that live run. [Usage](FIELD-TEST.md) · [decision rules](BUILD-GUIDE.md) · [evidence](VALIDATION.md).
 
-## Not implemented
+## Building this work branch
 
-There is no executable, state provider, screen recognizer, process reader, equipment recommender, route engine, or live dodge scheduler in this revision. No runtime, performance, controller, or normal-online test has been run for this project. No attack is enabled or certified.
+A clean checkout includes the original recommendation rules, source links, manual mode, WPF host, calibration tools and synthetic tests. Private item catalogs, symbol profiles, screen captures, extracted tables and optional OCR weights stay outside Git. Where coverage is missing the assistant can ask for confirmation or calibration. A source build alone does not recreate an owner's live recognition setup.
 
-## Next gate
+The interface and curated reading list cover ten characters. The build desk supports ordinary relic sets, unlocked preferences and explicit locks. The map lab can rehearse a hypothetical pickup without changing the active run. Capture uses one explicitly selected or uniquely matched window. The optional practice reference describes ordinary Tricephalos. There is no verified per-attack cue, continuous world position or automatic in-game input.
 
-The owner reviews the complete v0.1 design and its local visual sketch. Record approval of that version and scope before starting the capability probe. A request to create the repository does not mark the later pilot milestones complete.
-
-The first capability probe must establish which inputs are available under normal launch and online conditions. Unavailable inputs remain explicit gaps; the route and build pilot can advance independently of unverified dodge timing.
-
-## Bootstrap verification
-
-The initial main commit e5fb4469cddf0ccd518299a3b0ed941144e293f3 was pushed to the public repository and matched its remote main SHA on 2026-10-25. The index contained 12 original text files (36,360 bytes), with valid local document links, no unexpected paths, and no credential-pattern matches. Ten representative private-data paths were confirmed ignored.
-
-The owner-local Chinese product design and synthetic HTML sketch were created and registered in the vault. Browser checks covered scene switching, destination arrival feedback, manual-confirmation dialog, Escape dismissal, controller command labels, and missing-information states. These checks do not validate actual controller input or game integration.
-
-The complete design remains pending review.
+[Build](../README.md#build-and-run) · [Guide](GAME-OVERLAY.md) · [Local data](OFFLINE-DATA.md) · [Publication boundaries](PUBLICATION.md)

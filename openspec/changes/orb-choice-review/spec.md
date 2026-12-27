@@ -1,0 +1,1 @@
+A player may inspect multiple candidates from one orb, compare only stable, selected details or explicitly entered facts, then confirm one obtained reward or cancel. Viewing or dismissing game UI never implies acquisition.

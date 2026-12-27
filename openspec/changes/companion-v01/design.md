@@ -1,6 +1,6 @@
 # Companion v0.1 technical design
 
-Status: pending review. Version 0.1, 2026-10-25.
+Status: broader live design with remaining review/validation gates. Version 0.1, 2026-10-25. The authorized manual route/loot slice and updated novice behavior are specified in ../novice-route-loot; its design supersedes this document only within that bounded scope.
 
 ## Goal and scope
 

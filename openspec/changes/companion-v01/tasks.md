@@ -1,6 +1,6 @@
 # Companion v0.1 tasks
 
-The owner authorized the repository-first plan on 2026-10-25. The complete design and visual sketch remain pending review. Checkboxes track evidence, not intent.
+The owner authorized the repository-first plan on 2026-10-25, then requested continued development and clarified novice route/loot behavior. The bounded manual implementation is tracked in ../novice-route-loot/tasks.md. Remaining broader live design and acceptance gates stay open. Checkboxes track evidence, not intent.
 
 ## 1. Bootstrap
 

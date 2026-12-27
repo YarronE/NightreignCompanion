@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>黑夜君临 · 流派与遗物</title>
+<style>
+:root{color-scheme:dark;--ink:#05070b;--paper:#e7ebed;--moon:#bcd5ed;--gold:#edcf97;--fog:#a1afbc;--edge:#2b3744;font-family:"Microsoft YaHei UI","PingFang SC",sans-serif;font-size:15px;color:var(--paper);background:var(--ink)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse 46% 33rem at 61% 21rem,#16253399,transparent 97%);line-height:1.75}
+main,header{max-width:1350px;margin:auto;padding-inline:clamp(18px,4vw,58px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:90px}h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:"STZhongsong","Songti SC","SimSun",serif;line-height:1.35}h1{font-size:23px;white-space:nowrap;display:flex;align-items:center;gap:.7em}
+h2{font-size:clamp(30px,3.5vw,53px);color:var(--gold);margin-bottom:10px}h3{font-size:20px}
+button,input,select{font:inherit;line-height:1.55;color:var(--paper);background:transparent;border:none;border-radius:3px}
+button,select,a,label{cursor:pointer}button{padding:.46rem .92rem}select,input{padding:9px 12px;border:1px solid #384557;background:#0b121b;max-width:100%}input{min-width:0}
+button:hover,button:focus-visible,a:hover{color:var(--gold);background-color:#1d3042}a{color:var(--moon);text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}::selection{background:#674820;color:white}
+[hidden]{display:none!important}small,.small{font-size:13px;color:var(--fog);line-height:1.65}
+nav{display:flex;gap:5px}nav button[aria-pressed=true]{box-shadow:inset 0 -2px var(--gold);color:var(--gold)}
+#roles{display:grid;grid-template-columns:repeat(10,1fr);border-block:1px solid var(--edge);padding-block:7px;gap:4px}
+#roles button{padding:10px 0;color:var(--fog)}
+#roles [aria-pressed=true]{background:#1a2b3b;color:var(--paper);font-weight:600}
+.grid{display:grid;grid-template-columns:196px minmax(0,1.12fr) minmax(0,.96fr);gap:clamp(24px,3.5vw,54px);padding-block:32px 26px;align-items:start}
+#builds{display:flex;flex-direction:column;gap:4px}
+#builds button{text-align:left;padding:12px 14px;white-space:nowrap;border-left:2px solid transparent}
+#builds button[aria-pressed=true]{color:var(--gold);background:linear-gradient(to right,#382e1e99,transparent);border-color:var(--gold)}
+#builds small{display:block;margin-top:2px}#builds span{font-size:16px}
+#detail{min-width:0}#tactic{font-size:17px;line-height:1.85}
+#facts{margin:20px 0 0}dt{font-weight:600;font-size:13px;color:var(--moon);margin-top:16px}dd{margin:4px 0 0}
+#keep{color:var(--gold)}#against{border-top:1px solid var(--edge);margin-top:21px;padding-top:17px}
+#preview{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:17px}
+#preview label{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--moon)}
+#preview select{font-size:14px;padding:6px 9px;max-width:195px}
+#auto,#lock{color:var(--gold);border:1px solid #79684a;padding:5px 11px;font-size:14px}
+#lock[aria-pressed=true]{background:#44371f}#auto[aria-pressed=true]{color:var(--fog);border-color:transparent;cursor:default}
+#previewNote{font-size:13px;color:var(--fog)}#against strong{color:var(--moon);font-size:14px}
+#answer{margin-top:10px;color:var(--moon);font-size:14px}
+#ritual{min-width:0;margin-top:6px}
+#fixed{position:relative;display:grid;grid-template-columns:96px 1fr;align-items:center;gap:18px;margin:18px 0 22px;padding-block:18px;border-block:1px solid var(--edge)}
+#stone{height:106px;display:grid;place-items:center;background:radial-gradient(closest-side,color-mix(in srgb,var(--jewel) 18%,transparent),transparent)}
+#stone svg{max-height:108px;width:85px;color:var(--jewel);filter:drop-shadow(0 0 7px color-mix(in srgb,var(--jewel) 20%,transparent))}
+#fixedlink{display:inline-block;font:600 20px/1.45 "STZhongsong","Songti SC","SimSun",serif;color:var(--jewel)}
+#how{color:var(--fog);margin:4px 0 8px;font-size:13px}#effect{font-size:14px}
+#remaining{color:var(--gold)}#traits{margin-top:8px}
+#traits label{display:grid;grid-template-columns:22px 1fr;gap:6px;align-items:start;padding:7px 0}
+#traits input{accent-color:var(--gold);width:16px;height:16px;margin:5px 0}
+#traits label:has(:checked) strong{color:#a4d9c9}#traits strong,#traits small{display:block}#traits strong{line-height:1.65;font-size:14px;font-weight:500}
+#related{border-top:1px solid var(--edge);padding-top:24px}
+.sectiontop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px;flex-wrap:wrap}
+#all{color:var(--gold);background:#201c16;font-size:14px}
+#library{padding-top:18px}.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-block:20px}
+.filters input{flex:1 1 230px}
+.filters select{font-size:14px}
+.list a.mainLink{display:grid;grid-template-columns:105px minmax(160px,1fr) minmax(240px,2.3fr) max-content;gap:18px;align-items:center;padding:15px 10px 15px 4px;border-bottom:1px solid #222c36}
+.parts{padding:6px 6px 10px;line-height:1.8}summary{cursor:pointer;font-size:13px;color:var(--moon)}
+.parts a{display:inline-block;vertical-align:top;white-space:nowrap;border-radius:5px;color:var(--gold);background-color:#162331;font-size:13px;margin:5px 6px 0 0;padding:4px 10px}
+.parts a:hover{background-color:#293e52}
+.list strong{font-size:15px;line-height:1.6;font-weight:500;color:var(--paper);display:block}.list small{display:block;margin-top:2px}
+.note{font-size:14px;color:#bdc9d5}.source{font-size:13px;color:var(--moon)}.jump{color:var(--gold);text-align:right;font-size:13px;font-variant-numeric:tabular-nums}
+#more{width:100%;background:#111e2a;margin:18px 0}footer{padding:32px 0 50px;display:flex;justify-content:space-between;gap:28px;align-items:center}footer button{flex-shrink:0}#zero{color:var(--gold);padding:35px 0}
+@media(max-width:1010px){
+.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-top:18px}
+#builds{display:flex;flex-direction:row;flex-wrap:wrap;grid-column:1/-1;padding-bottom:7px}#builds button{padding:6px 12px}
+.list a.mainLink{grid-template-columns:80px minmax(0,1fr) auto;gap:8px 18px}.note{grid-row:2;grid-column:2/-1}
+}
+@media(max-width:705px){
+header{align-items:flex-start;flex-direction:column;padding-block:18px 10px;gap:8px}nav{width:100%;justify-content:space-around}nav button{padding:.5rem;font-size:14px}h1{font-size:20px}
+#roles{grid-template-columns:repeat(5,1fr)}#roles button{font-size:14px;padding:7px 0}
+#preview{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin-top:10px}
+#preview label{display:block;font-size:12px}#preview select{display:block;width:100%;max-width:none;padding:5px;margin-top:3px}
+#auto,#lock{padding:4px;font-size:12px}#previewNote{font-size:12px;grid-column:1/-1}
+.grid{display:block}#builds{margin-bottom:12px;gap:3px}#builds button{padding:7px 9px}#builds small{display:none}#builds span{font-size:14px}
+#ritual{margin-top:26px}#fixed{grid-template-columns:72px 1fr;gap:14px;margin:12px 0 18px}#stone svg{max-width:70px}
+#tactic{font-size:16px}h3{font-size:18px}.list a.mainLink{grid-template-columns:minmax(0,1fr) auto;gap:5px 10px}.list .jump{grid-column:2;grid-row:1}.note,.list a>div{grid-column:1/-1}.note{grid-row:3}
+.filters select{flex:1 1 40%}.filters input{flex:1 1 65%;width:70%}footer{gap:4px}footer small{font-size:12px}
+}
+</style>
+</head>
+<body>
+<header>
+<h1><svg width="31" height="38" viewBox="0 0 40 48" aria-hidden="true" fill="none" stroke="#edcf97" stroke-width="1.6"><path d="M20 2 35 24 20 46 5 24Z M20 10 28 24 20 38 12 24Z"/><path d="M20 1V46M2 24H38M12 7 6 16M28 7 34 16M12 41 6 32M28 41 34 32"/></svg>黑夜君临 · 流派与遗物</h1>
+<nav aria-label="主视图"><button id="guideTab" aria-pressed="true">流派手册</button><button id="relicTab">固定遗物</button><button id="sourceTab">全部攻略</button></nav>
+</header>
+<main>
+<section id="guide">
+<div id="roles" aria-label="角色"></div>
+<div id="preview">
+<label for="party">出击<select id="party"><option value="team">组队</option><option value="solo">单人</option></select></label>
+<label for="boss">夜王<select id="boss"></select></label>
+<label for="drop">假设拿到<select id="drop"></select></label>
+<button id="auto" aria-pressed="true">自动推荐</button>
+<button id="lock" aria-pressed="false">锁定这套</button>
+<span id="previewNote" aria-live="polite"></span>
+</div>
+<div class="grid">
+<div id="builds" aria-label="开局打法" title="选择开局打法后重新假设掉落"></div>
+<article id="detail">
+<h2 id="name"></h2><p id="tactic"></p>
+<dl id="facts"><dt>武器与关键道具</dt><dd id="keep"></dd><dt>沿途先做什么</dt><dd id="early"></dd><dt>局内搭配</dt><dd id="support"></dd><dt>没凑齐怎么办</dt><dd id="fallback"></dd></dl>
+<div id="against"><strong id="counterLabel">夜王对策</strong><p id="answer"></p></div>
+</article>
+<aside id="ritual">
+<h3>开局遗物</h3>
+<div id="fixed">
+<div id="stone" aria-hidden="true">
+<svg viewBox="0 0 90 112" fill="none"><g stroke="currentColor" stroke-width=".7" opacity=".5"><path d="m45 2 40 54-40 54L5 56Z M45 10 79 56 45 102 11 56Z"/><circle cx="45" cy="56" r="40" stroke-dasharray="1.6 4.5"/></g>
+<g stroke="currentColor" fill="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M44 19 65 41 68 65 46 92 22 65 27 39Z" fill-opacity=".12"/><path d="M44 19 46 57 27 39Z" fill-opacity=".37"/><path d="M46 57 65 41 44 19Z" fill-opacity=".18"/><path d="M22 65 46 57 27 39Z" fill-opacity=".26"/><path d="M46 92 68 65 46 57Z" fill-opacity=".25"/><path d="M46 57 65 41 68 65Z" fill-opacity=".42"/><path d="m46 39 3 14 10 4-10 2-3 14-3-14-11-2 11-4Z" stroke="none"/></g></svg>
+</div>
+<div><a id="fixedlink" target="_blank" rel="noreferrer noopener"></a><p id="how"></p><p id="effect"></p></div></div>
+<div class="sectiontop"><h3>优先词条</h3><span class="small" id="remaining" aria-live="polite"></span></div>
+<div class="small">勾选已备的效果。这里只做对照，实物和槽色在助手里核对。</div><div id="traits"></div>
+</aside></div>
+<section id="related"><div class="sectiontop"><h3>这套打法的攻略</h3><button id="all">同角色的全部资料</button></div><div id="links" class="list"></div></section>
+</section>
+<section id="library" hidden>
+<div class="filters"><select aria-label="按角色筛选" id="filterRole"></select><select aria-label="按分类筛选" id="filterKind"></select><select aria-label="按夜王筛选" id="filterBoss"></select><input id="search" type="search" placeholder="搜遗物、词条、打法、作者" aria-label="搜索攻略"><button id="reset">重置</button></div>
+<div class="sectiontop"><h3 id="count" aria-live="polite"></h3><small>点击查看原文或视频。视频按公开简介和章节整理。</small></div>
+<div id="results" class="list"></div><p id="zero" hidden>没找到匹配项，请减少筛选条件或换个关键词。</p><button id="more">显示更多</button></section>
+<footer><small>本地手册 · 普通征战三槽。深夜、永夜和早期攻略请结合当前版本核对。视频时间码仅用于定位内容。</small><button id="up">回到顶部 ↑</button></footer>
+</main>
+<script id="data" type="application/json">__COMMUNITY_JSON__</script>
+<script>
+"use strict";
+const element = id => document.getElementById(id);
+const {Builds,Traits,Reading,Expedition} = JSON.parse(element('data').textContent);
+const traits = new Map(Traits.map(x=>[x.Id,x]));
+const lookup = new Map(Reading.map(x=>[x.Id,x]));
+const heroes = [...new Set(Builds.map(x=>x.Role))];
+const bosses = Reading.filter(x=>x.Kind==='资料' && x.Boss);
+const tint = {红:'#f1a791',黄:'#ebcc89',蓝:'#9dc7ef',绿:'#92d6be'};
+const group = {greatsword:'大剑',colossal_sword:'特大剑',colossal_weapon:'特大武器',bow:'弓',dagger:'短剑',great_hammer:'大槌',greataxe:'大斧',thrusting_sword:'刺剑',heavy_thrusting_sword:'重刺剑',hammer:'锤',spear:'矛',great_spear:'大矛',straight_sword:'直剑',curved_sword:'曲剑',katana:'刀',halberd:'戟',fist:'拳头',staff:'法杖',shield:'盾',seal:'圣印记',greatbow:'大弓'};
+let role=heroes[0], active, opening=null, selection=[], limit=32, pinned=false;
+function pair(b){return b.Pair?'两把'+group[b.Family]:''}
+function checkedItem(b,x){return b.Technique?x+'（'+b.Technique+'）':x}
+function key(b,drop){return !!drop&&(b.Keys.some(x=>checkedItem(b,x)===drop)||drop===pair(b))}
+function previewDrops(){
+  const kit=Expedition.Starters[role];
+  const items=new Set(Builds.filter(b=>b.Role===role).flatMap(b=>[
+    ...b.Keys.filter(x=>x!==kit.Name&&x!==kit.Offhand).flatMap(x=>[x,checkedItem(b,x)]),
+    ...(b.KeyItems||[]),pair(b)]).filter(Boolean));
+  menu('drop',[['','尚未拿到'],...[...items].map(x=>[x,x])]);
+}
+function solo(){return element('party').value==='solo'}
+function planFor(b){return solo()&&b.Solo?{...b,...b.Solo}:b}
+function autoPick(){
+  const tag=Expedition.Lords[element('boss').value]||'',drop=element('drop').value;
+  const options=Builds.filter(b=>b.Role===role);
+  // No private inventory in the guide. The single selection may represent a named
+  // key, one supply, or an explicitly simulated two-weapon pair.
+  const teamCost=b=>solo()&&['团队共享','分析增援','旋风护队'].includes(b.Name)?72:0;
+  function evidence(b){
+    const starter=Expedition.Starters[role];
+    const ready=key(b,drop)||key(b,starter.Name)||key(b,starter.Offhand);
+    return (ready?64:drop&&b.KeyItems?.includes(drop)?44:0)-teamCost(b);
+  }
+  if(opening){
+    if(pinned||!drop||key(opening,drop)||opening.KeyItems?.includes(drop))return opening;
+    return options.filter(b=>(key(b,drop)||b.KeyItems?.includes(drop))&&evidence(b)>=evidence(opening)+12)
+      .sort((a,b)=>evidence(b)-evidence(a))[0]||opening;
+  }
+  function weight(b,index){
+    let n=(index===0?12:0)+evidence(b);
+    if(tag&&b.Affinity===tag)n+=28;
+    if(drop&&b.KeyItems?.includes(drop)&&tag&&Expedition.Supplies[drop]===tag)n+=24;
+    return n;
+  }
+  return options.map((b,i)=>({b,score:weight(b,i)})).sort((a,b)=>b.score-a.score)[0].b;
+}
+const checklist = new Set();
+function setText(id,value){element(id).textContent=value}
+function block(tag,content,klass){
+  const node=document.createElement(tag);
+  if(content)node.textContent=content;
+  if(klass)node.className=klass;
+  return node;
+}
+function menu(id,items){
+  element(id).replaceChildren(...items.map(([k,v])=>new Option(v,k)));
+}
+function choose(label, selected, use, detail){
+  const button=block('button');
+  button.append(block('span',label));
+  if(detail)button.append(block('small',detail));
+  button.setAttribute('aria-pressed',String(selected));
+  button.onclick=use;
+  return button;
+}
+const partFor=(x,boss)=>x.Episodes?.[boss];
+const aboutBoss=(x,boss)=>x.Boss===boss || !!partFor(x,boss);
+const asClock=t=>[Math.floor(t/60),t%60].map(n=>String(n).padStart(2,'0')).join(':');
+function link(ref,hero,boss){
+  const part=partFor(ref,boss);
+  const x=part?{...ref,Boss:boss,Title:boss+' · 征战全程',Duration:part.Seconds,Url:ref.Url+'?p='+part.Part,
+    Note:'第 '+part.Part+' 集，从两天的发育路线看到终战。',Episodes:null}:ref;
+  const at=x.Chapters?.[hero]??x.Start??0;
+  const stamp=asClock(at);
+  const a=block('a',null,'mainLink');
+  const u=new URL(x.Url);
+  if(at)u.searchParams.set('t',String(at)+(u.hostname==='www.youtube.com'?'s':''));
+  a.href=u.href; a.rel='noopener noreferrer'; a.target='_blank';
+  const mark=block('span',x.Color ? x.Color+'色遗物' : x.Kind+(x.Scope?' / '+x.Scope:''),'source');
+  if(x.Color)mark.style.color=tint[x.Color];
+  const title=block('div');
+  title.append(block('strong',x.Title),block('small',[x.Role||x.Boss||'通用',x.Site,x.Author,x.Published,x.Topic,x.Duration?'时长 '+asClock(x.Duration):''].filter(Boolean).join('  /  ')));
+  const note=block('div',x.Note,'note');
+  if(x.Obtain)note.append(block('small',[x.Obtain,x.Caution].filter(Boolean).join('  /  ')));
+  a.append(mark,title,note,block('span',at?'从 '+stamp+' 看 ↗':(x.Kind==='视频'?'看视频 ↗':'看原文 ↗'),'jump'));
+  const markers={...x.Segments,...x.Chapters,...x.Episodes};
+  if(!Object.keys(markers).length)return a;
+  const row=block('div'),parts=block('details',null,'parts');
+  parts.append(block('summary',x.Episodes?'选择分集':'跳到章节'));
+  for(const [text,value] of Object.entries(markers)){
+    const chapter=new URL(x.Url),episode=!!x.Episodes;
+    if(episode)chapter.searchParams.set('p',value.Part);
+    else if(value)chapter.searchParams.set('t',String(value)+(chapter.hostname==='www.youtube.com'?'s':''));
+    const jump=block('a',text+'  '+(episode?'':asClock(value))+' ↗');
+    jump.href=chapter.href;jump.target='_blank';jump.rel='noopener noreferrer';
+    parts.append(jump);
+  }
+  row.append(a,parts);
+  return row;
+}
+function renderCounter(){
+  const tip=bosses.find(x=>x.Boss===element('boss').value);
+  const counter=Expedition.Lords[element('boss').value];
+  setText('counterLabel',counter?'夜王对策  ·  '+counter:'夜王对策');
+  setText('answer',tip?.Note||'先按主力武器、等级和药瓶发育。确认夜王后再集中补属性。');
+  const links=[...active.Sources.map(id=>lookup.get(id)),lookup.get('t00'),...Reading.filter(x=>tip&&aboutBoss(x,tip.Boss))];
+  element('links').replaceChildren(...links.map(x=>link(x,role,tip?.Boss)));
+}
+function count(){
+  const left=planFor(active).Goals.filter(k=>!checklist.has(role+k)).length;
+  setText('remaining',left?'还要核对 '+left+' 项':'已逐项核对');
+}
+function view(focus){
+  active=autoPick();
+  const drop=element('drop').value;
+  setText('auto',opening?'恢复自动':'自动推荐');
+  element('auto').setAttribute('aria-pressed',String(!opening));
+  element('auto').disabled=!opening;
+  setText('lock',pinned?'解除锁定':'锁定'+(opening||active).Name);
+  element('lock').setAttribute('aria-pressed',String(pinned));
+  const pending=Builds.find(b=>b.Role===role&&b.Technique&&b.Keys.includes(drop));
+  setText('previewNote',pinned?'只看'+opening.Name+'，掉落不改变打法':
+    pending?'先核对是否带'+pending.Technique+'。可试选附带战技或法术的版本。':
+    opening&&active!==opening?'假设拿到'+drop+'，从'+opening.Name+'转用'+active.Name:
+    opening?'开局选'+opening.Name+'，可试换关键装备':drop?'仅供推演，不计入背包':'点选开局打法，再试换装备');
+  const start=element('builds').scrollLeft;
+  element('roles').replaceChildren(...heroes.map(hero=>choose(hero,role===hero,()=>{
+    role=hero;opening=null;pinned=false;previewDrops();view('roles');
+  })));
+  element('builds').replaceChildren(...Builds.filter(x=>x.Role===role).map(b=>
+    choose(b.Name,b===active,()=>{opening=b;pinned=false;element('drop').value='';view('builds')},b.KeyItems?.[0]??b.Keys[0]??(b.Pair?'两把'+group[b.Family]:traits.get(planFor(b).Goals[0]).Title))));
+  element('builds').scrollLeft=focus==='roles'?0:start;
+  if(focus)element(focus).querySelector('[aria-pressed=true]').focus({preventScroll:true});
+  const plan=planFor(active);
+  setText('name',active.Name);setText('tactic',plan.Tactic);
+  const gear=(active.Pair?'两把':'')+group[active.Family]+(active.Partner?' + '+group[active.Partner]:'');
+  const known=[...active.Keys,...(active.Examples||[]),...(active.KeyItems||[])];
+  setText('keep',gear+(known.length?'　'+known.join('、'):'')+(active.Technique?'。先核对'+active.Technique+'。':''));
+  setText('early',plan.Early);setText('support',plan.Support.join('、'));setText('fallback',plan.Fallback);
+  const fixed=active.Sources.map(k=>lookup.get(k)).find(x=>x.Color);
+  element('fixed').style.setProperty('--jewel',tint[fixed.Color]);
+  setText('fixedlink',fixed.Title+'　'+fixed.Color+' ↗');element('fixedlink').href=fixed.Url;
+  setText('how',fixed.Obtain);setText('effect',fixed.Note);
+  element('traits').replaceChildren(...plan.Goals.map(id=>{
+    const t=traits.get(id), ch=block('input'), label=block('label'), info=block('span');
+    ch.type='checkbox';ch.checked=checklist.has(role+id);
+    ch.onchange=()=>{if(ch.checked)checklist.add(role+id);else checklist.delete(role+id);count()};
+    info.append(block('strong',t.Labels[0]),block('small',solo()&&t.SoloNote?t.SoloNote:t.Note));label.append(ch,info);
+    return label;
+  }));
+  count();renderCounter();
+}
+function search(){
+  const hero=element('filterRole').value, kind=element('filterKind').value, boss=element('filterBoss').value;
+  const q=element('search').value.normalize('NFKC').toLowerCase().trim().split(/\s+/);
+  selection=Reading.filter(x=>(!hero||!x.Role||x.Role===hero)&&(!boss||aboutBoss(x,boss))&&
+    (!kind||kind===x.Kind||kind==='固定遗物'&&x.Color||kind===x.Topic||kind===x.Scope||kind==='有章节'&&(x.Chapters||x.Segments||x.Start||x.Episodes)||kind==='B 站视频'&&x.Site==='哔哩哔哩'||kind==='B 站短片'&&x.Site==='哔哩哔哩'&&x.Duration<=600||kind==='YouTube'&&x.Site==='YouTube')&&q.every(k=>x.search.includes(k)));
+  setText('count',selection.length+' 条资料　'+selection.filter(x=>x.Kind==='视频').length+' 个视频');
+  element('zero').hidden=selection.length>0;
+  limit=0; element('results').replaceChildren(); append();
+  element('relicTab').setAttribute('aria-pressed',String(kind==='固定遗物'));
+  element('sourceTab').setAttribute('aria-pressed',String(kind!=='固定遗物'));
+}
+function append(){
+  const hero=element('filterRole').value||role;
+  element('results').append(...selection.slice(limit,limit+32).map(x=>link(x,hero,element('filterBoss').value)));
+  limit+=32;element('more').hidden=limit>=selection.length;
+}
+function library(kind='',hero=''){
+  element('guide').hidden=true;element('library').hidden=false;
+  element('guideTab').setAttribute('aria-pressed','false');
+  element('filterRole').value=hero;element('filterKind').value=kind;element('filterBoss').value='';
+  element('search').value='';search();window.scrollTo(0,0);
+}
+for(const ref of Reading){
+  const related=ref.Color?[]:Builds.filter(b=>b.Sources.includes(ref.Id)).flatMap(b=>[b.Role,b.Name,...b.Keys,...(b.Examples||[]),
+    ...(b.KeyItems||[]),...b.Goals.flatMap(k=>[traits.get(k).Title,...traits.get(k).Labels])]);
+  ref.search=[ref.Title,ref.Author,ref.Role,ref.Boss,ref.Note,ref.Color,ref.Site,ref.Obtain,ref.Kind,ref.Caution,ref.Scope,ref.Topic,...Object.keys({...ref.Segments,...ref.Chapters,...ref.Episodes}),
+    ...(ref.Focus||[]).flatMap(k=>[traits.get(k).Title,...traits.get(k).Labels]),...related].filter(Boolean).join(' ').normalize('NFKC').toLowerCase();
+}
+menu('boss',[['','夜王待定'],...bosses.map(x=>[x.Boss,x.Boss])]);element('boss').selectedIndex=1;
+menu('filterRole',[['','全部角色'],...heroes.map(x=>[x,x])]);
+menu('filterKind',[['','全部分类'],...['视频','跑图发育','有章节','B 站视频','B 站短片','YouTube','固定遗物','图文','讨论','深夜','永夜','资料','官方'].map(x=>[x,x])]);
+menu('filterBoss',[['','全部夜王'],...bosses.map(x=>[x.Boss,x.Boss])]);
+for(const x of ['filterRole','filterKind','filterBoss','search'])element(x).oninput=search;
+previewDrops();
+element('party').onchange=element('boss').onchange=element('drop').onchange=()=>view();
+element('auto').onclick=()=>{opening=null;pinned=false;view()};
+element('lock').onclick=()=>{opening??=active;pinned=!pinned;view()};
+element('guideTab').onclick=()=>{
+  element('guide').hidden=false;element('library').hidden=true;
+  for(const id of ['guideTab','relicTab','sourceTab'])element(id).setAttribute('aria-pressed',String(id==='guideTab'));
+};
+element('sourceTab').onclick=element('reset').onclick=()=>library();
+element('relicTab').onclick=()=>library('固定遗物');
+element('all').onclick=()=>library('',role);
+element('more').onclick=append;
+element('up').onclick=()=>window.scrollTo(0,0);
+view();
+</script>
+</body>
+</html>
