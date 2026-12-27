@@ -11,23 +11,25 @@ internal sealed partial class LivePilotWindow
     private async Task CheckOpeningCoachAsync(Func<Func<bool>, string, Task> until, Action<bool, string> check, Action<string> log)
     {
         var board = _board!;
-        Press(board, "开启铁眼带练");
+        Press(board, "只看下一站");
         await until(() => GameCard(true).Coach is { Input.Needs: { Level: 1, Runes: 0, Solo: true },
             Priority: CoachPriority.Lesson, Help: CoachHelp.Direct }, "the first full map needs no recorded inventory or relic");
         var d = GameCard(true).Coach!;
+        check(d.Leg == d.Input.Fix?.Journey.Steps[0] && d.Detail.Contains("黄金树弓"),
+            "compact and expanded routes explain the same first stop and missing bow");
         check(_owned.Count == 0 && d.Input.Needs.RuneGap == 3698 && !d.Input.Needs.HasWeapon &&
             d.Leg?.Name != "赐福" && !d.Action.Contains("监牢"),
             "a zero wallet supports an earning opportunity without granting a weapon or a prison");
         Press(board, "为什么");
         check(GameCard(true).Coach!.Explanation.Contains($"{3698:N0}"), "the first comparison uses the level-one cost");
         log("Opening. " + GameCard(true).Body + " / " + GameCard(true).Coach!.Explanation);
-        Press(board, "关闭带练");
+        Press(board, "展开整条路线");
     }
 
     private async Task CheckOpeningMeetingAsync(string folder, Func<Func<bool>, string, Task> until, Action<bool, string> check)
     {
         var board = _board!;
-        Press(board, "开启铁眼带练");
+        Press(board, "只看下一站");
         Press(board, "朋友带路");
         await until(() => GameCard(true).Coach is { Input: { Located: true, Map: true }, Priority: CoachPriority.Meeting } &&
             (DateTimeOffset.UtcNow - _frame!.CapturedAt).TotalSeconds < 1.2, "the solo overview accepts a simulated friend handoff");
@@ -60,7 +62,7 @@ internal sealed partial class LivePilotWindow
         Action<bool, string> check, Action<string> log)
     {
         var board = _board!;
-        Press(board, "开启铁眼带练");
+        Press(board, "只看下一站");
         await until(() => GameCard(true).Coach is { Input.Needs.Runes: 11302, Leg.Name: "赐福" },
             "on the registered Great Church frame coaching keeps one affordable grace");
         void Click(string text) => Press(board, text);
@@ -70,29 +72,31 @@ internal sealed partial class LivePilotWindow
         check(overlay.Projection.Segments.Length == 1 && overlay.Marks.Length == 2 &&
             guide.Action.Contains("钥匙") && guide.Action.Contains("北"), "the captured map has one northern leg and no alternative");
         Click("为什么");
-        check(GameCard(true).Coach!.Explanation.Contains($"{3380:N0}"), "the panel and overlay share the current price");
+        var why = GameCard(true).Coach!;
+        check(why.Detail.Contains($"{3380:N0}") && why.Explanation.Contains($"{7922:N0}") &&
+            !why.Explanation.Contains($"{3380:N0}") && !why.Explanation.Contains($"{11302:N0}"),
+            "the expanded reason adds the cost without repeating the balance or remainder");
         log("Ironeye replay. " + GameCard(true).Body + " / " + GameCard(true).Coach!.Explanation);
         var proof = PrepareRouteProof(folder, "coach", false);
         SavePlayPreview(Path.Combine(folder, "board.png"));
         proof();
         await until(() => _frame!.Revision > before && GameCard(true).Coach is { Leg.Name: "赐福" } &&
             (DateTimeOffset.UtcNow - _frame.CapturedAt).TotalSeconds < 1.4, "the same decision survives a fresh window reading");
-        Click("只给线索");
-        var cue = GameCard(true);
-        check(!cue.Silent && cue.Coach is { CanPlan: false, Leg: null } && cue.Route is not { Length: > 0 } &&
-            cue.Coach.Filter(cue.Coach.Input.Fix!).Geometry(before).Marks.Length == 1,
-            "a clue strips route geometry on the real map registration");
-        Click("自己试");
-        check(GameCard(true).Silent, "independent mode dismisses the live answer");
-        Click("这次直接告诉我");
-        check(GameCard(true).Coach?.Leg?.Name == "赐福", "one request restores the current answer");
+        check(GameCard(true).Body == guide.Action && GameCard(true).Detail.Contains($"{3380:N0}"),
+            "the compact rationale stays visible without a teaching timer");
         Click("你看错了");
         check(GameCard(true).Coach is { Leg: null, Facts: "", Explanation: "" }, "a disputed price retires the drawn line immediately");
         before = _frame!.Revision;
         await until(() => _frame!.Revision > before && _mapDirection != null && _coach.Corrected &&
             GameCard(true).Coach is { Leg: null, Facts: "" }, "unchanged captured readings do not reinstate the price");
+        Click("展开整条路线");
+        check(_coach.Corrected && !GameCard(true).Detail.Contains($"{3380:N0}") &&
+            _mapDirection?.Journey.DecisionNeeds?.Runes == null,
+            "the expanded route respects the disputed estimate on the same visible map");
+        Click("只看下一站");
+        check(_coach.Corrected && GameCard(true).Coach is { Leg: null },
+            "the hidden price stays withdrawn after collapsing later legs");
         Click("恢复估算");
-        Click("直接带路");
         Click("朋友带路");
         check(GameCard(true).Coach is { Leg: null, Flag: null, Priority: CoachPriority.Meeting },
             "simulated friend leadership cancels the route without changing observed solo size");
@@ -118,21 +122,13 @@ internal sealed partial class LivePilotWindow
         Click("队伍走了");
         check(GameCard(true).Coach is { Flag: null, Leg: null, Explanation: "" },
             "releasing a meeting clears its reason on the same window frame");
-        Click("我来提议下一站");
-        check(GameCard(true).Coach is { Help: CoachHelp.Independent, Leg: null, CanCompare: true }, "a borrowed decision starts without an answer");
-        Click("给我线索");
-        check(GameCard(true) is { Silent: false, Coach: { Help: CoachHelp.Clue, Leg: null } }, "an intentional clue does not restore the answer");
-        Click("先攒卢恩");
-        check(GameCard(true).Coach is { Leg: null } suggestion && suggestion.Explanation.Contains("我想"),
-            "a proposal is personal and does not automatically show the route");
-        Click("对照我的选择");
-        check(GameCard(true).Coach is { Leg.Name: "赐福", Comparison.Length: > 0 } compared &&
-            compared.Explanation.Contains($"{3380:N0}"), "the current wallet supports a conditional comparison on request");
-        Click("交还朋友");
-        Click("关闭带练");
+        Click("助手带路");
+        check(GameCard(true).Coach is { Leg.Name: "赐福", CanCompare: false },
+            "returning from a meeting immediately restores guidance without a test");
+        Click("展开整条路线");
         check(_frame!.Target == m.Source && _party.Observed == 1 && !_coach.Enabled &&
             GameCard(true).Coach == null && _mapDirection!.Journey.DecisionNeeds!.HasStoneswordKey,
-            "leaving the lesson restores the normal plan and keeps the captured key and party");
+            "expanding the route restores the normal plan and keeps the captured key and party");
     }
 
     private async Task CheckConfirmedBowAsync(Func<Func<bool>, string, Task> until, Action<bool, string> check)
@@ -142,6 +138,11 @@ internal sealed partial class LivePilotWindow
         manual.IsExpanded = true;
         board.UpdateLayout();
         var selector = Controls(manual).OfType<ComboBox>().Single(b => b.Items.Contains("选择关键武器"));
+        var count = _owned.Count;
+        selector.SelectedItem = "黄金树弓";
+        check(_owned.Count == count && !BuildGuide.Rank(RunSettings(), _owned).CounterReady &&
+            Controls(manual).OfType<TextBlock>().Any(t => t.Text.Contains("仅比较") && t.Text.Contains("圣伤")),
+            "the board can explain an unclaimed holy bow without granting it or changing route");
         selector.SelectedItem = BuildGuide.Label(_owned.Single(i => i.SlotId == "list-0").Weapon);
         Press(board, "我能用这把主手武器");
         check(_mapDirection?.Journey.DecisionNeeds?.HasWeapon == true, "confirming the observed bow on the board makes it the attack option");
@@ -149,7 +150,7 @@ internal sealed partial class LivePilotWindow
         check(_mapDirection?.Journey.DecisionNeeds?.HasWeapon == false, "removing confirmation retires readiness immediately");
         Press(board, "我能用这把主手武器");
         manual.IsExpanded = false;
-        Press(board, "开启铁眼带练");
+        Press(board, "只看下一站");
         Press(board, "我没拿到钥匙");
         var before = _frame!.Revision;
         check(GameCard(true).Coach is { Input.Needs.HasStoneswordKey: false, Priority: CoachPriority.Site } missed &&
@@ -161,6 +162,6 @@ internal sealed partial class LivePilotWindow
         check(GameCard(true).Coach is { Input.Needs.HasStoneswordKey: true, Leg.Name: "赐福" },
             "undo explicitly restores the key and re-evaluates the leg");
         Press(board, "我没拿到钥匙");
-        Press(board, "关闭带练");
+        Press(board, "展开整条路线");
     }
 }

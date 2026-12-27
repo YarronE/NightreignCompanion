@@ -113,12 +113,20 @@ internal sealed partial class LivePilotWindow
     private bool ConfirmKey(string name, CaptureIdentity source)
     {
         if (!CanRecord || source != _boundTarget || _owned.Count >= 6) return false;
-        var build = RunSettings().Character;
-        if (!BuildGuide.AvailableWeapons(build).ContainsKey(name)) return false;
+        if (ReviewKey(name, source) is not { } item || _owned.Any(i => i.Weapon.CatalogId == item.CatalogId))
+            return false;
+        _owned.Add(new(item, "手动确认持有", "manual:" + item.CatalogId));
+        DropManualInventory(); RenderInventory(); RenderAdvice();
+        return true;
+    }
+
+    private ObservedWeapon? ReviewKey(string name, CaptureIdentity source)
+    {
+        var role = RunSettings().Character;
+        if (!BuildGuide.AvailableWeapons(role).ContainsKey(name)) return null;
         var match = _catalog.ResolveWeapon(name);
-        if (match.Entry is not { } e || match.Kind != CatalogMatchKind.Verified ||
-            _owned.Any(i => i.Weapon.CatalogId == e.Id)) return false;
-        var item = new ObservedWeapon
+        if (match.Entry is not { } e || match.Kind != CatalogMatchKind.Verified) return null;
+        return new ObservedWeapon
         {
             CatalogId = e.Id,
             DisplayName = name,
@@ -132,9 +140,6 @@ internal sealed partial class LivePilotWindow
             Fingerprint = "manual:" + e.Id,
             PossibleCatalogIds = [e.Id]
         };
-        _owned.Add(new(item, "手动确认持有", "manual:" + e.Id));
-        DropManualInventory(); RenderInventory(); RenderAdvice();
-        return true;
     }
 
     private void SetTechnique(LiveOwned shown, string technique, bool present)
@@ -193,8 +198,10 @@ internal sealed partial class LivePilotWindow
         private readonly LivePilotWindow _host;
         private readonly TextBlock _connection = Label("", 13, Palette.Blue), _build = Label("", 22, Palette.Gold),
             _matchup = Label("", 14, Palette.Text), _tactic = Label("", 13), _bag = Label("", 13, Palette.Text),
-            _next = Label("", 19, Palette.Gold), _why = Label("", 13), _mapText = Label("", 13),
+            _next = Label("", 19, Palette.Gold), _why = Label("", 14, Palette.Text), _mapText = Label("", 13),
             _budget = Label("", 13, Palette.Blue), _message = Label("", 14), _lead = Label("", 24, Palette.Text), _candidate = Label("", 17, Palette.Gold);
+        private readonly StackPanel _current = new(), _routeSummary = new();
+        private readonly TextBlock _weaponPreview = Label("", 14, Palette.Text);
         private readonly CheckBox _lockBuild = new()
         {
             Content = "锁定开局倾向，不随掉落转型", Foreground = Palette.Muted,
@@ -320,6 +327,7 @@ internal sealed partial class LivePilotWindow
                 }
             };
             SetDock(card, Dock.Right); Children.Add(card);
+            right.Children.Add(_current);
             InstallCoaching(right);
             right.Children.Add(Pair(Field("角色", _role), Pair(Field("夜王", _boss), Field("人数", _partySize), 150), 110));
             _levelField = Field("等级", _level);
@@ -340,7 +348,11 @@ internal sealed partial class LivePilotWindow
             };
             right.Children.Add(_notes);
             _duringRun.Children.Add(Rule());
-            _duringRun.Children.Add(_next); _duringRun.Children.Add(_budget); _duringRun.Children.Add(_why); _duringRun.Children.Add(_stops);
+            _routeSummary.Children.Add(_next);
+            _routeSummary.Children.Add(_why);
+            _routeSummary.Children.Add(_budget);
+            _duringRun.Children.Add(_routeSummary);
+            _duringRun.Children.Add(_stops);
             _finish = Button("完成本站", () =>
             {
                 if (_chest is { } chest) { host.ReportEmptyChest(chest); return; }
@@ -388,6 +400,9 @@ internal sealed partial class LivePilotWindow
             var gearActions = new WrapPanel();
             gearActions.Children.Add(_hold); gearActions.Children.Add(_remove);
             manual.Children.Add(Pair(_keys, gearActions, 184));
+            _keys.ToolTip = "选名称只比较。实际拿到后再点「确认持有」。";
+            _weaponPreview.Visibility = Visibility.Collapsed;
+            manual.Children.Add(_weaponPreview);
             _mainHand = Button("我能用这把主手武器", ToggleMainHand);
             _mainHand.ToolTip = "在游戏中核对当前主手和可用等级。只记录手位，不会切换武器。";
             manual.Children.Add(_mainHand);
@@ -408,6 +423,7 @@ internal sealed partial class LivePilotWindow
             _estimate.Click += (_, _) =>
             {
                 host._autoRunes = _estimate.IsChecked == true;
+                if (host._autoRunes && host._coach.Corrected) host._coach.RestoreEstimate();
                 host.SetRun(host._settings);
             };
             manual.Children.Add(_estimate);
@@ -522,7 +538,22 @@ internal sealed partial class LivePilotWindow
         private void ShowKeyActions()
         {
             var selected = _keys.SelectedIndex > 0 ? _keys.SelectedItem as string : null;
-            var existing = _host._owned.FirstOrDefault(x => BuildGuide.Label(x.Weapon) == selected);
+            var existing = _host._owned.FirstOrDefault(x => x.Weapon.Target == _host._boundTarget && BuildGuide.Label(x.Weapon) == selected);
+            _weaponPreview.Visibility = Visibility.Collapsed;
+            _weaponPreview.Text = "";
+            if (_host.CanRecord && _host._boundTarget is { } source && selected != null &&
+                _host.RunSettings() is { Character: "铁眼" } opt)
+            {
+                var item = existing?.Weapon ?? _host.ReviewKey(selected, source);
+                if (item != null)
+                {
+                    var choice = ExpeditionBuild.Decide(item, opt, _host._owned, existing != null);
+                    var prefix = existing != null ? "背包里已记录" : "仅比较，没放进背包";
+                    _weaponPreview.Text = prefix + "\n" + choice.Action + "。" + choice.Reason;
+                }
+                else _weaponPreview.Text = "名称没有核实，先留现装。展开武器详情再看。";
+                _weaponPreview.Visibility = Visibility.Visible;
+            }
             _hold.IsEnabled = selected is not null && existing is null && _host.CanRecord;
             _remove.IsEnabled = existing is not null;
             var hand = HandSelection();
@@ -726,17 +757,19 @@ internal sealed partial class LivePilotWindow
                 InstalledClient.Current.Summary + "\n" + InstalledClient.Current.Detail;
             _budget.Text = _host.BudgetLine(opt, replay != null && _host._frame != null ? _host._frame.CapturedAt : DateTimeOffset.UtcNow);
             _budget.Visibility = _budget.Text.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
+            _estimate.IsChecked = _host._autoRunes && !(opt.Character == "铁眼" && _host._coach.Corrected);
             _budget.ToolTip = _estimate.ToolTip;
             _return.Content = _host._connected ? "回到游戏" : "连接游戏";
             _return.IsEnabled = !_host._linking;
             _build.Text = advice.Label + "  ·  " + advice.Active.Spec.Name;
-            var why = advice.Switched
+            var iron = IroneyeAdvice.Applies(advice);
+            var why = iron ? IroneyeAdvice.MapGoal(advice) : advice.Switched
                 ? advice.PivotNote + (advice.CounterReady && advice.CounterWeapon == advice.Active.Enabler ? "" : "\n" + advice.Matchup)
                 : advice.Matchup + "    /    " + advice.Active.Evidence;
             _matchup.Text = why +
                 (opt.Opening?.Role == opt.Character ? "\n已确认开局 · " + opt.Opening.Vessel + "  " + opt.Opening.Items.Length + " 件" : "");
             if (advice.CostNote.Length > 0) _matchup.Text += "\n" + advice.CostNote;
-            if (advice.MenuVerified && !advice.Switched)
+            if (advice.MenuVerified && !advice.Switched && !iron)
                 _matchup.Text += advice.BaseGap.Length > 0 ? "\n" + advice.BaseGap + "，附加效果另看面板。" : "";
             _matchup.ToolTip = advice.MenuVerified ? "夜王的有利属性已用本机出击表和攻略交叉核对。" : "按当前攻略与已选流派推荐。";
             var (index, tag) = _host.InitialCandidate(opt);
@@ -749,7 +782,7 @@ internal sealed partial class LivePilotWindow
             }
             var gear = ExpeditionBuild.Loadout(advice, held, opt.CurrentLevel);
             _tactic.Text = gear.Length > 0 && (held.Length > 1 || advice.Active.HasKey || advice.Temporary)
-                ? gear : advice.Active.Spec.Tactic;
+                ? gear : iron ? "先用普通弓拉开距离，留够闪避的精力。" : advice.Active.Spec.Tactic;
             var coaching = _host.Coaching(opt);
             var decision = coaching ? replay?.Coach ?? _host.CoachingView(opt) : null;
             if (coaching && decision?.Input.Map != true) direction = null;
@@ -781,11 +814,11 @@ internal sealed partial class LivePilotWindow
                 _host._update.MapIsOpen ? "缩小地图，找到蓝色箭头" : "打开地图，规划第一段路线");
             _why.Text = direction?.Guidance ?? journey?.Reason ?? (_host._marks.Count > 0 ? "正在使用手标路线，在识别与校准里可清空标记。" :
                 "先清外围小怪，拿到武器再去赐福升级。");
-            if (direction is { PlayerVisible: true } && (direction.Task != null || direction.NeedsBoundary))
+            if (direction is { PlayerVisible: true } && (direction.Task != null || direction.NeedsBoundary || iron))
             {
                 var localized = replay ?? _host.GameCard(true);
                 _next.Text = localized.Body;
-                _why.Text = localized.Readiness + "\n" + localized.Detail;
+                _why.Text = string.Join("\n", new[] { localized.Detail, localized.Readiness }.Where(v => v.Length > 0));
             }
             if (_chest is { } chest)
             {
@@ -798,7 +831,25 @@ internal sealed partial class LivePilotWindow
                 _why.Text = chest.Missed ? "已跳过这个宝箱。后来找到钥匙仍可补记。" :
                     "拾取提示会自动更新。没找到或漏读时可在这里记录。";
             }
+            var choosingGear = _host._update.StableScene is VisionScene.Inventory or VisionScene.Loot;
+            // Place the live answer before selectors, with no duplicate text or focus change.
+            var focus = !coaching && direction != null && iron && !choosingGear;
+            var parent = focus ? _current : _duringRun;
+            if (!ReferenceEquals(_routeSummary.Parent, parent))
+            {
+                ((Panel)_routeSummary.Parent).Children.Remove(_routeSummary);
+                parent.Children.Insert(focus ? 0 : 1, _routeSummary);
+            }
             if (RenderCoach(opt, decision, coaching, key)) return;
+            if (choosingGear && iron)
+            {
+                _next.Visibility = _why.Visibility = _stops.Visibility = Visibility.Collapsed;
+                _next.Text = _why.Text = "";
+                _stops.Children.Clear();
+                _stopsKey = "";
+                _actions.Visibility = Visibility.Collapsed;
+                return;
+            }
             var routeKey = journey is null ? "" : journey.Objective + "/" + journey.Readiness + "/" + string.Join("|", journey.Steps.Select(s => (direction?.StopLabel(s) ?? s.Name) + s.Action + s.Guidance));
             if (routeKey == _stopsKey) return;
             _stopsKey = routeKey;

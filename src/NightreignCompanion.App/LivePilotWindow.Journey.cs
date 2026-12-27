@@ -78,6 +78,8 @@ internal sealed partial class LivePilotWindow
     private RunReadings _readings = new();
     private ExpeditionParty _party = new();
     private bool _autoRunes = true;
+    private bool CanEstimate(LiveSettings opt) => _autoRunes && opt.LevelOverride == null &&
+        !(opt.Character == "铁眼" && _coach.Corrected);
     private string _inferredRole = "";
     private DateTimeOffset? _returnBy;
     private bool ReserveReached(DateTimeOffset now) => _returnBy is { } due && now.AddSeconds(30) >= due;
@@ -97,9 +99,7 @@ internal sealed partial class LivePilotWindow
             manual.Intent.Objective != NightreignCompanion.Core.PlanningObjective.PreferredWeapon ? manual.Intent.TargetTag : "",
         Character = !_settings.AutoRole ? _settings.Character : _inferredRole.Length > 0 ? _inferredRole :
             _settings.PreferredBuild.Length == 0 && _settings.Opening == null && _settings.Checklist == null &&
-            _verifiedRiteRole.Length > 0 ? _verifiedRiteRole :
-            _coach.Enabled && _settings.PreferredBuild.Length == 0 && _settings.Opening == null && _settings.Checklist == null
-                ? "铁眼" : _settings.Character,
+            _verifiedRiteRole.Length > 0 ? _verifiedRiteRole : _settings.Character,
         PassiveNames = _passives.Where(p => p.Target == _boundTarget).SelectMany(p => p.Effects).Select(ItemCatalog.Normalize)
             .ToImmutableHashSet(StringComparer.Ordinal)
     });
@@ -122,12 +122,12 @@ internal sealed partial class LivePilotWindow
                 i is { Confirmed: true, IsPoolOnly: false, Position: NightreignCompanion.Core.EquipmentPosition.MainHand } &&
                 ExpeditionBuild.AttackFamily(i.WeaponFamily)) == true;
         var needs = JourneyNeeds.FromBuild(opt, advice, hasWeapon, hasPreferred, level, flasks,
-            HudHasHealthDeficit(frame) || Coaching(opt) && (now - _lastInjury).TotalSeconds is >= 0 and <= 4,
+            HudHasHealthDeficit(frame) || opt.Character == "铁眼" && (now - _lastInjury).TotalSeconds is >= 0 and <= 4,
             session?.Player.Upgrade > 0, ReserveReached(at ?? ObservationTime));
-        var runes = opt.LevelOverride == null && !needs.CanLevel && _autoRunes && read.BelongsTo(frame.Target) &&
-            !(_coach.Corrected && Coaching(opt)) ? read.RecentRunes(now, level) : null;
+        var runes = CanEstimate(opt) && !needs.CanLevel && read.BelongsTo(frame.Target)
+            ? read.RecentRunes(now, level) : null;
         bool estimated = RuneBudget.EstimateGap(level, runes) == 0;
-        return needs with { CoachSpending = Coaching(opt), Runes = runes, EstimatedLevel = estimated, CanLevel = needs.CanLevel || estimated };
+        return needs with { Runes = runes, EstimatedLevel = estimated, CanLevel = needs.CanLevel || estimated };
     }
 
     // Only accept an empty dark stretch inside a bordered HP bar, above a visible FP bar.

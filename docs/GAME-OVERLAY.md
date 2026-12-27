@@ -11,22 +11,16 @@ The title and an empty transition should be quiet. A recognized Roundtable view 
 
 ## Ironeye coaching
 
-Open [the three-part walkthrough](../Practice-Ironeye.cmd) before launching the game, or choose **试走三段** from the panel. It uses original schematic locations. After meeting a friend, try **自己再走两张图**. The order can be reversed. Choose the first action twice before comparing the two sets of reasons, or request help at any time. Closing practice discards the examples.
+Select Ironeye in the game and inspect the starter bow, or use **Ctrl+Alt+E** to choose **铁眼** under **角色**. Check the selected opponent. Return with **Ctrl+Enter**. Guidance appears during ordinary play without a collection or an extra switch.
 
-For an ordinary expedition, select Ironeye in the game. Open the panel and choose **开启铁眼带练**. If another role or opening is already selected, choose Ironeye deliberately. With an empty, automatic setup the button starts an Ironeye plan without saving a different character. No relic checklist is required. **关闭带练** restores normal planning. A hand-calibrated route takes precedence.
-
-| In the panel | What changes |
+| Moment | What to expect |
 | --- | --- |
-| **直接带路** | Opening the registered map starts one spending suggestion. **为什么**, **没找到** and **到了怎么做** unpack the current reason, landmark or action. **查看整条计划** expands the planner when available. After **没找到**, exclude an unsafe leg with **这条路走不了，换一站**. |
-| **只给线索** or **自己试** | A question or neutral facts replace the suggested stop. The map, stop list and field pointer withhold the answer. Pick first, then use **对照我的选择**, or request **这次直接告诉我** for this decision. |
-| **你看错了** | Retire the disputed estimate and direction. **恢复估算** explicitly retries it. For a key, choose **我没拿到钥匙** and use **撤销更正，我有钥匙** to undo. |
-| **朋友带路** | Look at the friend's in-game marker. **约在普通教堂** needs one unambiguous eligible church. Alternatively right-click a visible in-circle location in the panel. A labeled blue flag replaces the route. Clicking empty space makes an unnamed meeting. **队伍走了** clears it. **我跟丢了** offers a phrase to ask for another marker. |
-| **我来提议下一站** | Propose one leg from your own balance. Ask for a clue or a comparison if needed. Use **交还朋友** to cancel. Arrival or a new meeting hands control back. The companion never sends a message or reads a team marker. |
-| **先不讲** | Pause ordinary coaching. Recovery and return still take precedence. Use the normal overlay toggle to hide everything. |
+| Open the map | The first action and reason use the visible player, circle, local task and current needs. A rune shortfall can favor easy targets. Enough for a level can move a nearby grace ahead. Missing figures are omitted. A site symbol never guarantees a drop. |
+| Read a weapon | Inspect the item details. The overlay identifies a reason to take, keep, defer or pass. For example, the Erdtree Bow covers holy damage against Gladius. Keep a usable bow while checking the new one's requirement. A greatbow needs a longer opening. |
+| Compare offers | Move between choices in one open orb to compare known candidates. A shop needs a matching price and a balance. When the name is unclear, **补录装备与道具** in the panel lets you preview a listed weapon without adding it. |
+| Keep or replace a weapon | Inspect the real inventory cell until confirmed, or use **确认持有** for a missed acquisition. Check your hand and equipment requirements separately. Reopen the map to see the changed objective. Losing the last matching weapon restores the gap. |
 
-At a camp or ruins with a shortfall, check for an isolated enemy before committing. A later affordable balance can replace that local task with a grace. The field can keep a short-lived bearing or site task. New teaching waits for the map. Following a friend does not set party size. A return deadline or immediate danger interrupts help. Recheck position after a level loss. After accepted results or a verified hub return, at most one observed level change appears in the panel. Dismiss it with **收起回顾**. It does not establish how the player leveled or whether they learned.
-
-**记住铁眼的升级提醒** stores only the chosen level of help for this topic in `local/settings/coach.json`. Uncheck it to remove the saved value while keeping the current choice for this outing. **恢复默认** clears it and restores direct guidance. Practice and replay cannot write the live preference.
+Use **只看下一站** to collapse later legs or **展开整条路线** to restore them. In the short view **为什么**, **没找到** and **到了怎么做** give more detail. **朋友带路** suppresses independent detours during an agreed meeting. These choices have no effect on a player's assumed experience. No counter, progress profile or required exercise carries over between runs.
 
 ## Plan a run
 

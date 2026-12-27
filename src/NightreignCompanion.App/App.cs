@@ -51,7 +51,7 @@ public sealed class App : Application
         }
         if (args.FirstOrDefault() is "--window-replay" or "--rite-walkthrough")
         {
-            var play=new LivePilotWindow(playMode:true, coachPreferences: new(null)) {ShowActivated=false,ShowInTaskbar=false,
+            var play=new LivePilotWindow(playMode:true) {ShowActivated=false,ShowInTaskbar=false,
                 WindowStartupLocation=WindowStartupLocation.Manual,Left=-16000,Top=-16000};
             play.Loaded+=async (_,_)=>{
                 var root=Path.Combine(RepositoryPaths.FindRoot(),"local","validation");

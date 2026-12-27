@@ -94,21 +94,26 @@ internal sealed partial class LiveOverlay
             dc.Pop();
             CardText(dc, card.Title, 18, 12, 15, 409, 1, Trail);
             CardText(dc, card.Body, 17, 37, 23, 410, 1, Lead);
-            CardText(dc, card.Readiness, 18, 75, 14, 410, 1, Palette.Text);
-            dc.DrawLine(new(Quiet, .5), new(18, 102), new(426, 102));
+            var dividerY = card.ExplainFirst ? 102 + detailHeight : 102;
+            if (card.ExplainFirst) CardText(dc, card.Detail, 18, 72, 15, 410, 4, Palette.Text);
+            CardText(dc, card.Readiness, 18, dividerY - 26, 14, 410, 1, card.ExplainFirst ? Trail : Palette.Text);
+            dc.DrawLine(new(Quiet, .5), new(18, dividerY), new(426, dividerY));
             for (int i = 0; i < route.Length; i++)
             {
                 var step = route[i];
                 var color = i == 0 ? Lead : Trail;
-                double y = 110 + i * 28;
+                double y = dividerY + 8 + i * 28;
                 dc.DrawEllipse(color, null, new(29, y + 11), 9.5, 9.5);
                 CardText(dc, (i + 1).ToString(CultureInfo.InvariantCulture), 25.4, y + 1.5, 13, 15, 1, Ink);
                 CardText(dc, step.Name, 50, y, 15, 121, 1, i == 0 ? Lead : Palette.Text);
                 CardText(dc, step.Action, 179, y, 15, 244, 1, i == 0 ? Lead : Quiet);
             }
-            var divider = h + trim - 102;
-            dc.DrawLine(new(Quiet, .5), new(18, divider), new(426, divider));
-            CardText(dc, card.Detail, 18, divider + 9, 15, 410, 4, Palette.Text);
+            if (!card.ExplainFirst)
+            {
+                var divider = h + trim - 102;
+                dc.DrawLine(new(Quiet, .5), new(18, divider), new(426, divider));
+                CardText(dc, card.Detail, 18, divider + 9, 15, 410, 4, Palette.Text);
+            }
             dc.Pop(); dc.Pop();
         }
 
@@ -120,7 +125,7 @@ internal sealed partial class LiveOverlay
             if (_geometry is { IsValid: true } && !_marks.IsDefaultOrEmpty) DrawPath(dc, scale);
             var color = decision.Priority == CoachPriority.Meeting ? Trail : Lead;
             var headline = TextHeight(card.Body, 21, 406, 2);
-            var detail = TextHeight(card.Detail, 16, 406, 2);
+            var detail = TextHeight(card.Detail, 16, 406, 3);
             var height = 50 + headline + (detail > 0 ? 7 + detail : 0);
             dc.PushTransform(new TranslateTransform(area.Left, area.Bottom - height * scale));
             dc.PushTransform(new ScaleTransform(scale, scale));
@@ -130,7 +135,7 @@ internal sealed partial class LiveOverlay
             dc.Pop();
             CardText(dc, card.Title, 17, 10, 14, 406, 1, Quiet);
             CardText(dc, card.Body, 17, 33, 21, 406, 2, color);
-            if (detail > 0) CardText(dc, card.Detail, 17, 40 + headline, 16, 406, 2, Palette.Text);
+            if (detail > 0) CardText(dc, card.Detail, 17, 40 + headline, 16, 406, 3, Palette.Text);
             dc.Pop(); dc.Pop();
         }
 

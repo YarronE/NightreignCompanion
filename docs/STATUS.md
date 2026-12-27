@@ -3,9 +3,9 @@
 <!-- ironeye-coaching -->
 ## Ironeye coaching, 2026-12-27
 
-[Rehearse three decisions](../Practice-Ironeye.cmd) with the built-in map or enable **开启铁眼带练** in the [play panel](GAME-OVERLAY.md#ironeye-coaching). One spending decision supplies the panel, map and short-lived field hint. Follow an agreed meeting, borrow one leg or ask for less help next time. This is opt-in. Readiness, primary-weapon checks and invalidation after a level loss apply even with coaching off.
+Play as Ironeye from [the normal launcher](../Start-Companion.cmd). The [map](GAME-OVERLAY.md#ironeye-coaching) explains where to go using the player's current resources and the visible area. The weapon panel explains what to take, keep or defer. A confirmed change in the bag updates the next search. A preview leaves it alone.
 
-The [acceptance record](VALIDATION.md#ironeye-coaching) separates constructed cases and recorded solo frames from a future paired trial. A new map and wallet provide a chance to practice. Whether a beginner can make the decision independently in a later expedition still requires observation.
+The full map and **只看下一站** use one route. The live surface has no exercise, recap, stored teaching preference or assumed level of experience. The earlier isolated example is outside ordinary play. The [acceptance record](VALIDATION.md#ironeye-coaching) distinguishes controlled cases, recorded windows and observations still needed in live play.
 <!-- /ironeye-coaching -->
 
 ## Conditional route guidance, 2026-12-27

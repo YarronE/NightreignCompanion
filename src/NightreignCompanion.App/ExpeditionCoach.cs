@@ -81,7 +81,6 @@ internal sealed record CoachDecision(CoachMoment Input, CoachPriority Priority, 
 internal sealed partial class ExpeditionCoach
 {
     internal bool Enabled { get; private set; }
-    internal CoachHelp? Saved { get; private set; }
     internal CoachHelp Preference { get; private set; }
     internal GuideOwner Owner { get; private set; }
     internal MeetingPoint? Meeting { get; private set; }
@@ -93,7 +92,6 @@ internal sealed partial class ExpeditionCoach
     internal string? Recap { get; private set; }
     internal int Introductions => _introduced.Count;
     private readonly HashSet<string> _introduced = [];
-    private readonly CoachPreferences _preferences;
     private (int Level, bool Enough, DateTimeOffset At)? _conflict;
     private (CaptureIdentity Source, long Outing, int Level, DateTimeOffset At)? _before;
     private (int From, int To)? _increase;
@@ -107,17 +105,12 @@ internal sealed partial class ExpeditionCoach
     private int? _loanVisit;
     private bool _comparing;
 
-    internal ExpeditionCoach(CoachPreferences? preferences = null)
-    {
-        _preferences = preferences ?? new(null);
-        Saved = _preferences.Read();
-        Preference = Saved ?? CoachHelp.Direct;
-    }
-
-    internal void Enable(bool value)
+    internal void Enable(bool value, bool keepCorrection = false)
     {
         if (Enabled == value) return;
+        var conflict = keepCorrection ? _conflict : null;
         Reset();
+        _conflict = conflict;
         Enabled = value;
     }
 
@@ -130,7 +123,7 @@ internal sealed partial class ExpeditionCoach
         _conflict = null;
         _visited = null;
         _visit = _handoff = 0;
-        Preference = Saved ?? CoachHelp.Direct;
+        Preference = CoachHelp.Direct;
         Follow(GuideOwner.Companion);
     }
 
@@ -144,14 +137,6 @@ internal sealed partial class ExpeditionCoach
         _promptRequested = true;
         _travelKey = "";
     }
-    internal bool Remember(CoachHelp? mode)
-    {
-        if (!_preferences.Save(mode)) return false;
-        Saved = mode;
-        Choose(mode ?? CoachHelp.Direct);
-        return true;
-    }
-
     internal void Follow(GuideOwner owner, MeetingPoint? meeting = null, bool separated = false)
     {
         Owner = owner;
@@ -245,11 +230,13 @@ internal sealed partial class ExpeditionCoach
 
     // A second OCR revision, or a fluctuation on the same side of the price,
     // is not a reason to contradict the player.
-    internal void Accept(CaptureIdentity source, long outing, RunReadings read, DateTimeOffset now, bool estimates)
+    internal void CheckCorrection(CaptureIdentity source, RunReadings read, DateTimeOffset now, bool estimates)
     {
-        if (!Enabled || !read.BelongsTo(source) || read.Level is not int level || read.LevelAt != now) return;
+        if (_conflict is not { } old || !read.BelongsTo(source) || read.Level is not int level ||
+            read.LevelAt != now || now <= old.At) return;
         var funds = estimates && read.RunesAt == now ? read.RecentRunes(now, level) : null;
-        AcceptConfirmed(source, outing, level, funds, now, read.LevelUpAt == now);
+        var gap = RuneBudget.EstimateGap(level, funds);
+        if (level != old.Level || gap.HasValue && (gap == 0) != old.Enough) RestoreEstimate();
     }
 
     // The isolated walkthrough supplies explicitly simulated observations here.

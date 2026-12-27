@@ -39,7 +39,7 @@ internal sealed partial class LivePilotWindow
     }
 
     private bool CanBankRunes(LiveSettings opt) => opt.Kit.Contains(BuildGuide.Materials[2]) ||
-        _autoRunes && !(_coach.Corrected && Coaching(opt)) && opt.LevelOverride == null && _readings.Level is { } level &&
+        CanEstimate(opt) && _readings.Level is { } level &&
         RuneBudget.EstimateGap(level, _readings.RecentRunes(ObservationTime, level)) == 0;
 
     private GameOverlayCard? CompassCard(PixelFrame frame, bool injured, bool empty)

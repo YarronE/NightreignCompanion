@@ -37,11 +37,13 @@ The Windows companion uses a selected 16∶9 window, optional local static data 
 
 The local digit reader copies its own output tensor through the documented [Windows ML ITensorNative buffer](https://learn.microsoft.com/en-us/windows/ai/windows-ml/native-apis/itensornative) after checking capacity. The managed path remains available. Neither path opens a game process.
 
-### First spending lesson
+### Ironeye during play
 
-[Ironeye coaching](GAME-OVERLAY.md#ironeye-coaching) uses the same route search. Only the first eligible stop is highlighted. For a shortfall, an eligible nearby outer camp or ruins can lead when supplies, circle and endpoint allow it. With no supported stop, suggest checking the surroundings. Do not place an invented marker. A confirmed site task or urgent return can take precedence.
+[Ironeye guidance](GAME-OVERLAY.md#ironeye-coaching) explains the accepted first leg. A shortfall can favor an outer camp or ruins with isolated enemies. An affordable level can favor a reachable grace. Read the balance for the same level and source. Rejecting an estimate removes the arithmetic until it is restored or the relevant evidence changes. An urgent return, recovery, manual endpoint or immediate task can supersede a search for weapons.
 
-Read the balance for the same level and capture source. Editing the level, switching off estimates or confirming sufficient runes manually removes the numeric comparison. Rejecting a price suppresses it until the player restores it or a newly confirmed level or affordability band changes. A small balance change can update arithmetic without prompting another explanation.
+The [weapon comparison](../src/NightreignCompanion.App/IroneyeAdvice.cs) asks what an item adds to the current loadout. Examples include holy damage for Gladius, poison buildup from the Serpent Bow and a long opening for a greatbow. Check a skill on the actual item before attributing it. A second copy or a visible upgrade suffix alone does not justify replacing the main hand. An estimated level is a cue to verify usability.
+
+Selecting a weapon previews the effect. A confirmed cell or manual acquisition can satisfy the missing counter and allow a style change. A locked style stays selected. Losing the last verified counter restores the original search. The [map guidance](../src/NightreignCompanion.App/IroneyeRoute.cs) uses that same need in both route views.
 
 ## Data and sources
 

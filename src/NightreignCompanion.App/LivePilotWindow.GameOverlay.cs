@@ -49,7 +49,7 @@ internal sealed partial class LivePilotWindow
             if (selectGameOnly)
             {
                 var games = WindowCatalog.Enumerate().Where(IsAutoGameWindow).ToArray();
-                if (games.Length != 1) { ShowOverlaySettings(); _status.Text = games.Length == 0 ? (_board is null ? "请先启动游戏，再点击进入游戏叠加。" : "还没连接游戏。可以先试走三段，或在游戏启动后点「连接游戏」。") : "检测到多个游戏窗口，请先明确选择后再进入叠加。"; return false; }
+                if (games.Length != 1) { ShowOverlaySettings(); _status.Text = games.Length == 0 ? (_board is null ? "请先启动游戏，再点击进入游戏叠加。" : "启动游戏后点「连接游戏」。可先选角色和夜王。") : "检测到多个游戏窗口，请先明确选择后再进入叠加。"; return false; }
                 _windows.ItemsSource = games; _windows.SelectedItem = games[0];
             }
             await ConnectAsync();
@@ -143,8 +143,7 @@ internal sealed partial class LivePilotWindow
 
     private string BudgetLine(LiveSettings opt, DateTimeOffset at)
     {
-        if (!_autoRunes || opt.LevelOverride != null || opt.Kit.Contains(BuildGuide.Materials[2]) ||
-            _coach.Corrected && Coaching(opt) || _readings.Level is not { } level ||
+        if (!CanEstimate(opt) || opt.Kit.Contains(BuildGuide.Materials[2]) || _readings.Level is not { } level ||
             _readings.RecentRunes(at, level) is not { } amount) return "";
         var summary = $"Lv.{level}   ·   {amount:N0} 卢恩";
         if (_readings.Flasks is { } flask && (at - _readings.FlasksAt).TotalSeconds is >= 0 and <= 4)
@@ -159,7 +158,7 @@ internal sealed partial class LivePilotWindow
     private GameOverlayCard? FieldStatus(LiveSettings opt)
     {
         if (!ActiveHud || _frame is not { } frame) return null;
-        var budget = BudgetLine(opt, frame.CapturedAt);
+        var budget = BudgetLine(opt, ObservationTime);
         var header = budget.Length == 0 ? "本局 · " + opt.Character : budget;
         if (ReserveReached(DateTimeOffset.UtcNow))
             return new(header, "停止绕路，先看圈线", "返程预留时间已到。打开地图核对当前位置。", _overlayHelp);
@@ -197,8 +196,8 @@ internal sealed partial class LivePilotWindow
         if (opt.Kit.Contains(BuildGuide.Materials[2]))
             return new(header, "卢恩够升级，开图找赐福", "先升级再购物，别带着整级卢恩挑战强敌。", _overlayHelp);
         if (budget.Length == 0 || _readings.Level is not { } level ||
-            RuneBudget.EstimateGap(level, _readings.RecentRunes(frame.CapturedAt, level)) is not { } gap) return null;
-        if (gap == 0 && RuneBudget.Affordable(level, _readings.RecentRunes(frame.CapturedAt, level)) is { } ready)
+            RuneBudget.EstimateGap(level, _readings.RecentRunes(now, level)) is not { } gap) return null;
+        if (gap == 0 && RuneBudget.Affordable(level, _readings.RecentRunes(now, level)) is { } ready)
             return new(header, $"预计能升到 {ready.Level} 级，找赐福",
                 $"按常规费用，升完约剩{ready.Remaining:N0}卢恩。先升级，再考虑购物。", _overlayHelp);
         var action = _lastMapDirection == null ? "开图安排第一段路线" : "重新开图，确认位置和圈线";
@@ -233,15 +232,16 @@ internal sealed partial class LivePilotWindow
                     (build.Nightlord.Length > 0 ? build.Nightlord : "夜王待定") + "  /  " + build.Active.Spec.Name,
                     _party.Disagrees ? $"游戏显示 {_party.Observed} 人，当前沿用手选人数。可在本局计划切回自动。" :
                         mismatch ? $"正在查看{preview}。出击前核对目标，当前计划仍按{build.Nightlord}。" :
+                        IroneyeAdvice.Applies(build) ? IroneyeAdvice.Opening(build) + "落地后开图。" :
                         build.Counter.Length > 0 ? $"先找{build.Counter}属性对策，落地开图看沿途补给。" :
                         "落地后打开地图，先看沿途的武器、药瓶和升级点。", _overlayHelp);
             }
             if (_preparation is Preparation.Roundtable or Preparation.Facilities)
             {
-                if (Coaching(settings) && settings.Opening == null && settings.Checklist == null)
-                    return new("铁眼 · " + _party.PartyLabel, "拿上初始弓就能出发",
-                        "落地后开图，看手里的卢恩够不够升一级。", _overlayHelp);
                 var build = BuildGuide.Rank(settings, []);
+                if (IroneyeAdvice.Applies(build) && settings.Opening == null && settings.Checklist == null)
+                    return new("铁眼 · " + _party.PartyLabel, "拿上初始弓就能出发",
+                        "落地开图看下一站。" + IroneyeAdvice.Opening(build), _overlayHelp);
                 var boss = build.Nightlord.Length > 0 ? build.Nightlord : "夜王待定";
                 var party = _party.PartyLabel;
                 var detail = settings.Opening?.Role == role
@@ -258,6 +258,9 @@ internal sealed partial class LivePilotWindow
             if (SuppressPreparationOverlay)
                 return new("等待场景", "等待地图或装备画面", "", _overlayHelp);
         }
+        if (role == "铁眼" && _update.StableScene is VisionScene.Inventory or VisionScene.Loot &&
+            ReserveReached(ObservationTime))
+            return new("先看圈线", "停止选装备，先回圈", "已经到了预留返程时间。", _overlayHelp);
         if(_update.StableScene==VisionScene.Inventory &&
            _carried.Selected(_boundTarget,_update.FrameRevision,ObservationTime) is {} supply)
         {
@@ -276,31 +279,36 @@ internal sealed partial class LivePilotWindow
             if (_update.LootOccurrenceId is null || !HasOrbDetail || _update.SelectedWeapon is not { IsResolved:true } pick)
                 return new("光球 · "+role,"选中一项，等待候选详情","独立被动或识别不清时，在设置的光球栏录入实际名称和词条。",_overlayHelp);
             if (_orb is { Closed: true }) return new("光球 · " + role, "本组已结束", "关闭光球面板后继续。", _overlayHelp);
-            var recommendation = ExpeditionBuild.Decide(pick, settings, _owned, false, _orb?.Choices);
-            return new("光球 · " + ItemCatalog.Normalize(pick.DisplayName), recommendation.Action, recommendation.Reason, _overlayHelp);
+            var recommendation = WeaponAdvice(pick, settings, false);
+            return new("光球 · " + ItemCatalog.Normalize(pick.DisplayName), recommendation.Action, recommendation.Reason, _overlayHelp)
+                { ExplainFirst = role == "铁眼" };
         }
         if (_update.StableScene == VisionScene.Loot && _update.SelectedWeapon is not { IsResolved: true } && _document is { } loot)
         {
             var (_, affix) = _settings.Profile(_profileRevision).DetailRegions(VisionScene.Loot, loot.Lines);
             if (affix is { } region && loot.Lines.Any(line => region.Contains(line.Bounds.Center) && ItemCatalog.Normalize(line.Text) == "强化翻滚攻击"))
-                return new("掉落 · 强化翻滚攻击", "常用翻滚后接攻击时，可以留作备选", "武器名称待确认，先保留当前主手。", _overlayHelp);
+                return role == "铁眼"
+                    ? new("掉落 · 强化翻滚攻击", "名称待确认，先保留主手", "只看到翻滚攻击的词条，不能判断要不要换弓。可在本局面板按名称比较。", _overlayHelp)
+                    : new("掉落 · 强化翻滚攻击", "常用翻滚后接攻击时，可以留作备选", "武器名称待确认，先保留当前主手。", _overlayHelp);
         }
         if (_update.StableScene is VisionScene.Loot or VisionScene.Inventory && _update.SelectedWeapon is { } weapon)
         {
             if (ItemCatalog.Normalize(weapon.DisplayName).Trim('|','丨',':','：') == "徒手")
                 return new("背包 · 徒手", "当前选中空手，请移到一把武器上", "停在武器上即可比较类别和画面里能读到的词条。", _overlayHelp);
             var inventory = _update.StableScene == VisionScene.Inventory;
-            var choice = ExpeditionBuild.Decide(weapon, settings, _owned, inventory);
+            var choice = WeaponAdvice(weapon, settings, inventory);
             var name = weapon.IsResolved ? ItemCatalog.Normalize(weapon.DisplayName) : "名称待确认";
             var caption = inventory ? "背包" : _settings.CandidateContext == "shop" ? "商店" : "候选";
             if (!inventory && _settings.CandidateContext == "shop")
-                return new($"商店 · {name}", Affordable(weapon) ? choice.Action : "暂缓购买", ShopAdvice(weapon), _overlayHelp);
+                return new($"商店 · {name}", choice.Action, choice.Reason, _overlayHelp) { ExplainFirst = role == "铁眼" };
             var here=_owned.Where(i=>i.Weapon.Target==weapon.Target).ToArray();
             var ranked=BuildGuide.Rank(settings,here);
-            var gear=inventory && here.Length>1 && weapon.IsResolved ? ExpeditionBuild.Loadout(ranked,here,settings.CurrentLevel,choice.DeferredWeapon) : "";
+            var gear=inventory && here.Length>1 && weapon.IsResolved && !IroneyeAdvice.Applies(ranked) ? ExpeditionBuild.Loadout(ranked,here,settings.CurrentLevel,choice.DeferredWeapon) : "";
             var detail=gear.Length>0 && !choice.Reason.Contains("代价") && !choice.Action.Contains("核对代价")
                 ? gear+choice.Reason : choice.Reason;
-            return new($"{caption} · {name}  /  {role} · {ranked.Active.Spec.Name}", choice.Action, (inventory ? ranked.PivotNote : "") + detail, _overlayHelp);
+            return new($"{caption} · {name}  /  {role} · {ranked.Active.Spec.Name}", choice.Action,
+                (inventory && weapon.IsResolved && !ranked.HeldForReview.Contains(weapon) ? ranked.PivotNote : "") + detail,
+                _overlayHelp) { ExplainFirst = role == "铁眼" };
         }
         if (_update.StableScene is VisionScene.Inventory or VisionScene.Loot)
             return new(_update.StableScene == VisionScene.Inventory ? "背包 · " + role : "掉落 · " + role, "选中一把武器，停留到名称出现在详情栏", "当前还没有读到稳定的武器名称。", _overlayHelp);
@@ -347,8 +355,24 @@ internal sealed partial class LivePilotWindow
                 caption = "石剑钥匙已拿  ·  " + (kit.CanTryGaol && !plan.Steps.Any(s => s.Index >= 0 &&
                     plan.Points[s.Index].Kind == PoiKind.Evergaol) ? "监牢不顺路，先留着" : WaypointCoach.KeyCondition(kit));
             }
+            if (plan.DecisionNeeds is { } current && IroneyeRoute.Read(route, current,
+                RunReadings.RecentChange(_readings.LevelUpAt, ObservationTime),
+                RunReadings.RecentChange(_readings.FlaskGainAt, ObservationTime)) is { } tip)
+            {
+                nextLabel = tip.Action;
+                reason = tip.Why;
+                if (tip.Leg != null && current.HasStoneswordKey && task?.Heading is "大教堂" or "要塞")
+                {
+                    caption = current.Budget.Length > 0 ? current.Budget : tip.Here;
+                    if (!current.CanTryGaol) reason += WaypointCoach.KeyCondition(current) + "。";
+                }
+                else caption = tip.Here;
+            }
             return new(heading, nextLabel, reason, _overlayHelp, OverlayPlacement.Map)
-                { Route=plan.Steps.Select(s => s with { Name = route.StopLabel(s) }).ToArray(), Readiness=caption, Boundary=route.ProjectedBoundary };
+                {
+                    Route = plan.Steps.Select(s => s with { Name = route.StopLabel(s) }).ToArray(),
+                    Readiness = caption, Boundary = route.ProjectedBoundary, ExplainFirst = role == "铁眼"
+                };
         }
         if (ReserveReached(DateTimeOffset.UtcNow) && _update.StableScene!=VisionScene.Results)
             return new("预留返程 · " + role,"停止绕路，先看圈线","最后 30 秒，不再安排额外据点。",_overlayHelp);

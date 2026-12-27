@@ -81,7 +81,7 @@ internal sealed partial class ExpeditionCoach
             Follow(GuideOwner.Friend);
         var title = priority switch
         {
-            CoachPriority.Recovery => "先稳住", CoachPriority.Return => "先看安全圈", _ => "铁眼带练"
+            CoachPriority.Recovery => "先稳住", CoachPriority.Return => "先看安全圈", _ => "铁眼"
         };
         return new(m, priority, title, action)
         {
@@ -89,7 +89,10 @@ internal sealed partial class ExpeditionCoach
         };
     }
 
-    internal CoachDecision Decide(CoachMoment m)
+    internal CoachDecision Decide(CoachMoment m) => Decide(m, playing: false);
+    internal CoachDecision InGame(CoachMoment m) => Decide(m, playing: true);
+
+    private CoachDecision Decide(CoachMoment m, bool playing)
     {
         if (!Enabled || !m.Fresh) return Block(m, CoachPriority.Quiet, "等待当前画面");
         var n = m.Needs;
@@ -126,6 +129,7 @@ internal sealed partial class ExpeditionCoach
         }
         if (m.Map) Visit(fix);
         if (Owner == GuideOwner.Friend) return Following(m, fix);
+        if (playing) return CurrentStop(m, fix);
 
         var at = plan.Nearby(fix.ReferencePlayer);
         var site = at >= 0 && plan.Circle!.Contains(plan.Points[at].Position) ? plan.Points[at] : null;
@@ -169,6 +173,45 @@ internal sealed partial class ExpeditionCoach
         var here = n.CanLevel ? site?.Kind == PoiKind.Grace : site?.Kind is PoiKind.Camp or PoiKind.Ruins;
         var supported = n.CanLevel ? kind == PoiKind.Grace : kind is PoiKind.Camp or PoiKind.Ruins or PoiKind.Fort or PoiKind.GreatChurch;
         return Spending(m, condition, !here && supported ? next : null, here ? site : null);
+    }
+
+    // Compact play and the expanded itinerary explain the exact same stop.
+    // Asking for detail never changes the optimizer or starts a lesson.
+    private CoachDecision CurrentStop(CoachMoment m, MapIconGuide.Direction fix)
+    {
+        var needs = m.Needs;
+        if (Corrected && !needs.CanLevel)
+            return Block(m, CoachPriority.Orient, "按你看到的费用来", "升级估算已暂停。核对后可恢复。");
+        if (IroneyeRoute.Read(fix, needs, m.JustLeveled, m.JustRefilled) is not { } stop)
+            return Block(m, CoachPriority.Orient, fix.Lead, fix.Guidance);
+        var here = stop.AtSite;
+        var leg = stop.Leg;
+        var id = leg?.Index ?? fix.Journey.Nearby(fix.ReferencePlayer);
+        var poi = id >= 0 ? fix.Journey.Points[id] : null;
+        var key = $"live/{_visit}/{id}/{needs.Level}/{needs.CanLevel}/{needs.HasStoneswordKey}/{needs.IroneyeGoal}/{stop.Action}";
+        Start(m, key, poi);
+        // The main line already shows either the shortfall or the balance left.
+        var math = needs.Level is int level && needs.Runes is int amount && RuneBudget.ToNext(level) is { } cost
+            ? (needs.CanLevel && stop.Why.Contains("卢恩") ? "" : $"现有{amount:N0}卢恩，") +
+                $"从{level}升到{level + 1}级约需{cost:N0}卢恩。"
+            : "";
+        var extra = leg?.Skip.Length > 0 ? leg.Skip : stop.Here;
+        if (needs.HasStoneswordKey && !needs.CanTryGaol && needs.CanLevel)
+            extra = WaypointCoach.KeyCondition(needs) + "。";
+        if (math.Length == 0) extra = leg?.Guidance ?? stop.Here;
+        return new(m, here ? CoachPriority.Site : CoachPriority.Lesson, here ? poi?.Name ?? "到了附近" : "铁眼 · 下一站", stop.Action)
+        {
+            Key = key, Detail = stop.Why, Leg = leg, CanAsk = true, CanLocate = poi != null,
+            CanCorrect = math.Length > 0, CanPlan = fix.Journey.HasNext, CanMarkSite = here || fix.Task?.Searched >= 0,
+            Explanation = Question switch
+            {
+                CoachQuestion.Why => math + extra,
+                CoachQuestion.Arrival => stop.Here,
+                CoachQuestion.Landmark when poi != null => Landmark(fix, poi),
+                _ => ""
+            },
+            Silent = !m.Map && key != _travelKey
+        };
     }
 
     private static string Bearing(MapIconGuide.Direction d, NormalizedPoint p) =>

@@ -11,19 +11,11 @@ internal sealed partial class LivePilotWindow
     private bool Coaching(LiveSettings opt) => _coach.Enabled && opt.Character == "铁眼" &&
         _calibration is null && _marks.Count == 0;
 
-    private bool CanStartIroneye(LiveSettings opt) => opt.Character == "铁眼" ||
-        _settings.AutoRole && _inferredRole.Length == 0 && _verifiedRiteRole.Length == 0 &&
-        _settings.PreferredBuild.Length == 0 && _settings.Opening == null && _settings.Checklist == null;
-
     private void ChangeCoach(bool enabled)
     {
-        if (enabled && !CanStartIroneye(RunSettings()))
-        {
-            _status.Text = "请先在角色栏选铁眼，原有角色和配装不会自动更改。";
-            return;
-        }
-        _coach.Enable(enabled);
-        _status.Text = enabled ? "铁眼带练已开启。可用本局面板随时调整帮助。" : "已恢复本局计划。";
+        if (enabled && RunSettings().Character != "铁眼") return;
+        _coach.Enable(enabled, keepCorrection: true);
+        _status.Text = enabled ? "地图只标下一站。可随时展开整条路线。" : "已展开整条路线。";
         CoachChanged(replan: true);
     }
 
@@ -80,8 +72,8 @@ internal sealed partial class LivePilotWindow
         if (_frame is not { } f || !next.BelongsTo(f.Target) || f.Target != _boundTarget ||
             !_update.Accepted || _update.FrameRevision != f.Revision) return;
         if (next.InField(f)) _lastInjury = HudHasHealthDeficit(f) ? f.CapturedAt : default;
-        if (!Coaching(RunSettings(next))) return;
-        _coach.Accept(f.Target, _expeditionRevision, next, f.CapturedAt,
+        if (!_coach.Corrected || RunSettings(next).Character != "铁眼") return;
+        _coach.CheckCorrection(f.Target, next, f.CapturedAt,
             _autoRunes && _settings.LevelOverride == null && !_settings.Kit.Contains(BuildGuide.Materials[2]));
     }
 
@@ -107,7 +99,7 @@ internal sealed partial class LivePilotWindow
             cached.Input.Map == map && cached.Expires > now &&
             (now - cached.Input.Now).TotalMilliseconds is >= 0 and < 100)
             return cached;
-        return _coachView = _coach.Decide(Moment(opt, f, doc, now, map));
+        return _coachView = _coach.InGame(Moment(opt, f, doc, now, map));
     }
 
     private CoachMoment Moment(LiveSettings opt, PixelFrame f, OcrDocument doc, DateTimeOffset now, bool map)
@@ -162,11 +154,32 @@ internal sealed partial class LivePilotWindow
         };
     }
 
+    // A still-visible map can outlast an older reading used to plan it. Refresh
+    // the shared direction without counting another observation or arrival.
+    private bool RefreshIroneyeMap(DateTimeOffset now)
+    {
+        if (_mapDirection is not { PlayerVisible: true, NeedsBoundary: false,
+                Journey.DecisionNeeds.IroneyeGoal.Length: > 0 } shown ||
+            _update is not { Accepted: true, MapIsOpen: true, RawScene: VisionScene.Map, StableScene: VisionScene.Map } ||
+            _frame is not { } f || f.Target != _boundTarget || _document is not { } doc ||
+            f.Revision != _update.FrameRevision || (now - f.CapturedAt).TotalSeconds is < 0 or > 2.5 ||
+            _marks.Count > 0 || _calibration != null || _sceneChanging) return false;
+        var needs = JourneyState(f, doc, at: now);
+        if (!shown.CanGuideAt(now)) shown = shown with { NeedsBoundary = true };
+        else if (shown.Journey.PlannedFor(needs)) return false;
+        _mapDirection = _lastMapDirection = shown.Plan(needs, now, observe: false);
+        _fieldJourney = _mapDirection.NeedsBoundary ? null : _mapDirection.Journey;
+        _journeyRevision++;
+        _coachView = null;
+        return true;
+    }
+
     private void RefreshCoachClock()
     {
-        if (!_coach.Enabled || _board == null || !IsVisible || Content != _board || _frame == null) return;
         var now = ObservationTime;
-        if ((now - _lastPanelPaint).TotalMilliseconds < 140) return;
+        var changed = RefreshIroneyeMap(now);
+        if ((!_coach.Enabled && !changed) || _board == null || !IsVisible || Content != _board || _frame == null) return;
+        if (!changed && (now - _lastPanelPaint).TotalMilliseconds < 140) return;
         _lastPanelPaint = now;
         var opt = RunSettings();
         RenderPlaySurface(opt, BuildGuide.Rank(opt, _owned.Where(i => i.Weapon.Target == _boundTarget)));

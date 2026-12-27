@@ -1,4 +1,3 @@
-using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using NightreignCompanion.Vision;
@@ -262,11 +261,11 @@ internal sealed partial class LivePilotWindow
         ObserveRunBoundary();
         var epoch = _expeditionRevision;
         ObserveRunBoundary();
-        check(_coach.Recap == "2 级 → 3 级" && epoch == _expeditionRevision &&
+        check(_runEndObserved && _coach.Recap == null && epoch == _expeditionRevision &&
             _coach.Owner == GuideOwner.Companion && _coach.Meeting == null && !_coach.Corrected && _coach.Introductions == 0 &&
-            _coach.Preference == (_coach.Saved ?? CoachHelp.Direct) && _owned.Count == 0 &&
+            _coach.Preference == CoachHelp.Direct && _owned.Count == 0 &&
             _lastMapDirection == null && RunSettings().Kit.Count == 0,
-            "accepted results extract at most one supported fact and reset the outing once");
+            "accepted results clear live state once without a recap or progression");
         sim.Feed(2, 4, null);
         ObserveRunBoundary();
         check(_coach.Recap == null && !_runEndObserved, "a verified new outing dismisses the old recap");
@@ -290,9 +289,10 @@ internal sealed partial class LivePilotWindow
         Home();
         check(!_runEndObserved && _coach.Recap == null, "a passing hub glimpse cannot publish a recap");
         Home(); Home();
-        check(_runEndObserved && _coach.Recap == "2 级 → 3 级", "a qualified hub return can recover a single observation without results");
-        _coach.DismissRecap(); Home();
-        check(_coach.Recap == null, "dismissed recaps cannot reappear with repeated hub frames");
+        check(_runEndObserved && _coach.Recap == null, "a qualified hub return clears the outing without inferring learning");
+        var homeEpoch = _expeditionRevision;
+        Home();
+        check(homeEpoch == _expeditionRevision && _coach.Recap == null, "repeated hub frames cannot restart the reset");
         sim = ReadyLesson();
         var other = sim.Target with { Generation = 2 };
         _coach.AcceptConfirmed(other, _expeditionRevision, 3, null, sim.Now.AddSeconds(1), true);
@@ -311,40 +311,4 @@ internal sealed partial class LivePilotWindow
         check(_coach.Recap == null && _coach.Meeting == null, "disconnect clears the ephemeral fact and guide state");
     }
 
-    private static void CheckSavedAssistance(Action<bool, string> check)
-    {
-        var folder = Directory.CreateTempSubdirectory("NightreignCompanion-Coach-");
-        var path = Path.Combine(folder.FullName, "coach.json");
-        var preferences = new CoachPreferences(path);
-        try
-        {
-            var session = new ExpeditionCoach(preferences);
-            session.Enable(true);
-            session.Choose(CoachHelp.Independent);
-            session.Finish();
-            check(!File.Exists(path) && session.Preference == CoachHelp.Direct,
-                "no preference or learning history is written by default");
-            check(session.Remember(CoachHelp.Clue), "a player can explicitly remember one topic");
-            session.Follow(GuideOwner.Player);
-            session.Reveal();
-            session.Finish();
-            var fresh = new ExpeditionCoach(preferences);
-            check(fresh is { Saved: CoachHelp.Clue, Preference: CoachHelp.Clue, Recap: null, Owner: GuideOwner.Companion } &&
-                !fresh.Revealed && !fresh.Enabled && File.ReadAllText(path).Length < 64,
-                "a restart recovers only the chosen help level, not a role, result, loan or answer");
-            check(fresh.Remember(null) && !File.Exists(path) && fresh.Preference == CoachHelp.Direct,
-                "restore defaults clears the saved topic");
-            foreach (var content in new[] { "{", "[]", "{\"version\":9,\"ironeye.spend\":\"Clue\"}",
-                "{\"version\":1,\"ironeye.spend\":\"99\"}", new string('x', 513) })
-            {
-                File.WriteAllText(path, content);
-                check(new ExpeditionCoach(preferences).Preference == CoachHelp.Direct, "unsupported local preference falls back safely");
-            }
-        }
-        finally
-        {
-            if (File.Exists(path)) File.Delete(path);
-            folder.Delete();
-        }
-    }
 }

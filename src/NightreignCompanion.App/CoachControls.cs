@@ -16,20 +16,11 @@ internal sealed class CoachControls : StackPanel
     private readonly bool _practice;
     private readonly TextBlock _topic = Line(13, Palette.Blue), _action = Line(20, Palette.Gold),
         _detail = Line(14, Palette.Text), _facts = Line(13, Palette.Muted), _explanation = Line(14, Palette.Text),
-        _preference = Line(13, Palette.Muted), _error = Line(13, Palette.Gold), _owner = Line(13, Palette.Blue);
+        _preference = Line(13, Palette.Muted), _owner = Line(13, Palette.Blue);
     private readonly StackPanel _level = new();
-    private readonly CheckBox _remember = new()
-    {
-        Content = "记住铁眼的升级提醒", Foreground = Palette.Muted, FontSize = 13, VerticalAlignment = VerticalAlignment.Center,
-        Margin = new(0, 0, 14, 5), ToolTip = "只在本机保存这个主题的提示程度。取消勾选会清除已保存的选择。"
-    };
     private readonly Button[] _modes;
     private readonly Button _compare, _why, _landmark, _arrival, _reject, _restore, _pause, _answer, _clue,
-        _friend, _companion, _lend, _return, _lost, _church, _release, _spend, _earn, _dismiss, _forget;
-    private readonly WrapPanel _preferences = new();
-    private readonly Expander _plan = new() { Header = "查看整条计划", Foreground = Palette.Blue, Margin = new(0, 4, 0, 6) };
-    private readonly TextBlock _stops = Line(13, Palette.Muted);
-    private string _planKey = "";
+        _friend, _companion, _lend, _return, _lost, _church, _release, _spend, _earn, _dismiss;
     private CoachDecision? _shown;
     internal CoachDecision? Shown => _shown;
     internal event Action<CoachDecision?>? RequestChurch;
@@ -104,8 +95,6 @@ internal sealed class CoachControls : StackPanel
         _pause = Add(help, "先不讲", () => { session.Pause(!session.Paused); refresh(false); });
         _dismiss = Add(help, "收起回顾", () => { session.DismissRecap(); refresh(false); });
         Children.Add(help);
-        _plan.Content = _stops;
-        Children.Add(_plan);
         Children.Add(_owner);
         var party = new WrapPanel();
         _friend = Add(party, "朋友带路", () => Lead(GuideOwner.Friend));
@@ -123,25 +112,7 @@ internal sealed class CoachControls : StackPanel
         _modes = Enum.GetValues<CoachHelp>().Select(mode =>
             Add(grid, ExpeditionCoach.ModeName(mode), () => Choose(mode))).ToArray();
         _level.Children.Add(grid);
-        _remember.Click += (_, _) =>
-        {
-            var current = session.Preference;
-            if (!session.Remember(_remember.IsChecked == true ? current : null)) Failed();
-            else { session.Choose(current); Set(_error, ""); }
-            refresh(false);
-        };
-        _preferences.Children.Add(_remember);
-        _forget = Add(_preferences, "恢复默认", () =>
-        {
-            if (session.Saved is null) session.Choose(CoachHelp.Direct);
-            else if (!session.Remember(null)) Failed();
-            else Set(_error, "");
-            refresh(false);
-        });
-        _level.Children.Add(_preferences);
-        Children.Add(_level);
-        Children.Add(_error);
-        Set(_error, "");
+        if (_practice) Children.Add(_level);
     }
     private void Apply(Action<CoachDecision> action, bool replan = false)
     {
@@ -156,25 +127,19 @@ internal sealed class CoachControls : StackPanel
     }
     private void Choose(CoachHelp mode)
     {
-        if (_session.Saved != null && !_practice)
-        {
-            if (!_session.Remember(mode)) Failed();
-            else Set(_error, "");
-        }
-        else _session.Choose(mode);
+        _session.Choose(mode);
         _refresh(false);
     }
-    private void Failed() => Set(_error, "本机没能保存这次选择，已保留之前的设置。");
 
     internal void Display(CoachDecision? d, bool preparing = false, bool ended = false)
     {
         _shown = d;
         var friend = _session.Owner == GuideOwner.Friend;
         var player = _session.Owner == GuideOwner.Player;
-        var recap = _session.Recap != null && (preparing || ended);
-        var waiting = ended ? "回到圆桌，再准备下一局" : preparing ? "这局先学会看升级费用" : "等画面稳定，再看下一站";
+        var recap = _practice && _session.Recap != null && (preparing || ended);
+        var waiting = ended ? "本局结束" : preparing ? "用初始弓就能出发" : "等画面稳定，再看下一站";
         var hint = preparing && !ended ? "不需要先配遗物。落地后打开地图，看看手里的卢恩。" : "";
-        Set(_topic, recap ? "刚才这局" : d?.Title ?? (_session.Paused ? "带练已暂停" : "铁眼带练"));
+        Set(_topic, recap ? "刚才这局" : d?.Title ?? (_session.Paused ? "指路已暂停" : "铁眼"));
         _action.Foreground = d?.Priority == CoachPriority.Meeting ? Palette.Blue : Palette.Gold;
         Set(_action, recap ? _session.Recap : d?.Action ?? waiting);
         Set(_detail, recap ? "下次开图，你可以先比较余额和升级费用。" :
@@ -201,7 +166,7 @@ internal sealed class CoachControls : StackPanel
         Set(_owner, mayLead && friend ? "朋友带路，集合点可以随时换" : "");
         Show(_friend, mayLead && !friend && !player);
         Show(_companion, mayLead && friend);
-        Show(_lend, mayLead && friend);
+        Show(_lend, _practice && mayLead && friend);
         Show(_return, player);
         Show(_church, mayLead && friend && d?.Input is { Map: true, Located: true });
         Show(_release, friend && _session.Meeting != null);
@@ -213,17 +178,8 @@ internal sealed class CoachControls : StackPanel
         _spend.BorderBrush = _session.Proposal == SpendChoice.Spend ? Palette.Blue : Palette.Line;
         _earn.BorderBrush = _session.Proposal == SpendChoice.Earn ? Palette.Blue : Palette.Line;
         var choices = !friend && !player && d?.Urgent != true && !_session.Paused;
-        Show(_level, choices);
-        Set(_preference, ended || recap ? "下局遇到升级时" : "决定要不要升级时");
+        Show(_level, _practice && choices);
+        Set(_preference, "这次试走的提示");
         for (var i = 0; i < _modes.Length; i++) Highlight(_modes[i], (CoachHelp)i == _session.Preference);
-        _remember.IsChecked = _session.Saved != null;
-        Show(_preferences, !_practice);
-        Show(_forget, _session.Saved != null || _session.Preference != CoachHelp.Direct);
-        var showPlan = !_practice && d is { CanPlan: true, Input.Map: true };
-        if (!showPlan || _planKey != d?.Key) _plan.IsExpanded = false;
-        _planKey = d?.Key ?? "";
-        Show(_plan, showPlan);
-        Set(_stops, showPlan && d?.Input.Fix is { } fix ? string.Join("\n",
-            fix.Journey.Steps.Select((s, i) => $"{i + 1}   {fix.StopLabel(s)}    {s.Action}")) : "");
     }
 }

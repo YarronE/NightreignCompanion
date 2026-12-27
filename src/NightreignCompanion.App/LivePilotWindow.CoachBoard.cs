@@ -1,6 +1,5 @@
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Controls.Primitives;
 using NightreignCompanion.Vision;
 
 namespace NightreignCompanion.App;
@@ -10,21 +9,14 @@ internal sealed partial class LivePilotWindow
     private sealed partial class ExpeditionBoard
     {
         private CoachControls _coachControls = null!;
-        private Button _coachToggle = null!, _practice = null!, _removeKey = null!, _detour = null!;
+        private Button _coachToggle = null!, _removeKey = null!, _detour = null!;
         private long? _keyWithdrawn;
-        private readonly TextBlock _coachNotice = Label("", 13, Palette.Muted);
 
         private void InstallCoaching(Panel panel)
         {
-            var entry = new UniformGrid { Columns = 2, Margin = new(0, 0, 0, 4) };
-            _coachToggle = CoachControls.Command("开启铁眼带练", () => _host.ChangeCoach(!_host._coach.Enabled));
-            _coachToggle.ToolTip = "先练一件事，学会判断现在要不要去赐福。保留原有流派和手动路线。";
-            _practice = CoachControls.Command("试走三段", () =>
-                new CoachPracticeWindow { Owner = _host }.ShowDialog());
-            _practice.ToolTip = "不用连接游戏。试试自己走、跟朋友会合、提议下一站。";
-            entry.Children.Add(_coachToggle);
-            entry.Children.Add(_practice);
-            panel.Children.Add(entry);
+            _coachToggle = CoachControls.Command("只看下一站", () => _host.ChangeCoach(!_host._coach.Enabled));
+            _coachToggle.ToolTip = "收起后面的站点。选路和武器建议保持不变。";
+            panel.Children.Add(_coachToggle);
             _coachControls = new(_host._coach, _host.CoachChanged,
                 shown => _host.CurrentCoach(shown, out var current) ? current : null);
             _coachControls.RequestChurch += shown => _host.MeetFriend(shown, null);
@@ -40,19 +32,16 @@ internal sealed partial class LivePilotWindow
                 SetKit(StoneswordKey.Name, restore);
             });
             panel.Children.Add(_removeKey);
-            panel.Children.Add(_coachNotice);
-            panel.Children.Add(Rule());
         }
 
         private bool RenderCoach(LiveSettings opt, CoachDecision? decision, bool active, bool key)
         {
-            _coachToggle.Content = _host._coach.Enabled ? "关闭带练" : "开启铁眼带练";
-            _coachToggle.Foreground = _host._coach.Enabled ? Palette.Muted : Palette.Gold;
-            _coachControls.Visibility = active ? Visibility.Visible : Visibility.Collapsed;
-            _coachNotice.Text = active ? "" : _host._coach.Enabled ?
-                opt.Character != "铁眼" ? "角色已变，铁眼带练暂停。" : "手标路线生效中，带练暂停。" :
-                _host.CanStartIroneye(opt) ? "" : "要用实况带练，请先在下方选择铁眼。";
-            _coachNotice.Visibility = _coachNotice.Text.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
+            var menu = _host._update.StableScene is VisionScene.Inventory or VisionScene.Loot or VisionScene.Relics;
+            _coachToggle.Content = _host._coach.Enabled ? "展开整条路线" : "只看下一站";
+            _coachToggle.Visibility = opt.Character == "铁眼" && !menu && _before.Visibility != Visibility.Visible &&
+                !_host._runEndObserved ? Visibility.Visible : Visibility.Collapsed;
+            _coachControls.Visibility = active && !menu && !_host._runEndObserved &&
+                (decision != null || _host._coach.Paused) ? Visibility.Visible : Visibility.Collapsed;
             if (key || !active || _keyWithdrawn != _host._expeditionRevision) _keyWithdrawn = null;
             _removeKey.Content = key ? "我没拿到钥匙" : "撤销更正，我有钥匙";
             _detour.Visibility = active && _host._coach.Question == CoachQuestion.Landmark &&
@@ -85,7 +74,7 @@ internal sealed partial class LivePilotWindow
             _candidate.Visibility = Visibility.Collapsed;
             _lead.Text = _host._runEndObserved ? "这局到这里" : preparing ? "拿上初始弓就能出发" :
                 decision?.Urgent == true ? decision.Action : "打开地图，看自己在哪儿";
-            _message.Text = _host._runEndObserved ? "下局重新确认装备、路线和约定。" :
+            _message.Text = _host._runEndObserved ? "已清空本局路线和装备记录。" :
                 preparing ? "有退路时，试一次标记再拉开射击。按键看游戏提示。" :
                 decision?.Urgent == true ? decision.Detail : "在安全的地方再决定下一站。";
             _message.Visibility = Visibility.Visible;

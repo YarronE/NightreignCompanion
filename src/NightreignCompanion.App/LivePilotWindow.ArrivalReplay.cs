@@ -193,6 +193,7 @@ internal sealed partial class LivePilotWindow
         log("synthetic ground: " + GameCard(true).Body + " / " + GameCard(true).Detail);
         check(GameCard(true).Body.Contains("拿到后可转圣弓") && GameCard(true).Detail.Contains("三头野兽") &&
             GameCard(true).Detail.Contains("圣"), "the ground suggestion names the matchup before any acquisition");
+        var previewProof = PrepareRouteProof(folder, "gear-preview", true);
         image.Source = ItemTestPanel(w, h, "黄金树弓", true);
         await until(() => _update is { StableScene: VisionScene.Inventory, ConfirmedInventorySlot: "list-1" } &&
             _owned.Count == 2 && _owned.Any(i => i.SlotId == "list-1" && !i.Weapon.NameHumanConfirmed &&
@@ -204,9 +205,11 @@ internal sealed partial class LivePilotWindow
         check(held.Body.Contains("先别换") && held.Detail.Contains("铁之眼的弓") &&
             held.Detail.Contains("从异常弓转用圣弓") && held.Detail.Split("7级").Length == 2,
             "the pivot names the interim weapon and states its estimated requirement once");
+        var acquiredProof = PrepareRouteProof(folder, "gear-held", true);
         image.Source = frames[11];
         await until(() => _mapDirection is { Journey.DecisionNeeds.BuildName: "圣弓" } &&
             GameCard(true).Detail.Contains("黄金树弓"), "the optical switch reaches the actual map planner and visible rationale");
+        var routeProof = PrepareRouteProof(folder, "gear-route", true);
         image.Source = ItemTestPanel(w, h, "蛇弓", true);
         await until(() => _update.ConfirmedInventorySlot == "list-1" && _owned.Count == 2 &&
             _owned.Any(i => i.SlotId == "list-1" && BuildGuide.Label(i.Weapon) == "蛇弓") &&
@@ -215,6 +218,15 @@ internal sealed partial class LivePilotWindow
         image.Source = frames[11];
         await until(() => _mapDirection is { Journey.DecisionNeeds.BuildName: "异常弓", Journey.DecisionNeeds.CounterGoal: "圣" },
             "reopening the map after losing the holy bow restores the separate matchup gap");
+        var replaced = GameCard(true);
+        log("replacement map: " + replaced.Body + " / " + replaced.Detail + " / " + replaced.Readiness);
+        var replacementProof = PrepareRouteProof(folder, "gear-replaced", true);
+        previewProof();
+        acquiredProof();
+        routeProof();
+        replacementProof();
+        check(replaced.Detail.Contains("留意黄金树弓"),
+            "the visible map explains what to look for again after the slot replacement");
         SetRun(_settings with { LevelOverride = null, PreferredBuild = "", Kit = [] });
         _carried = new(); // Test the dim field cell independently of the earlier inventory and pickup.
         if (coaching)

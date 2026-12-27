@@ -137,9 +137,9 @@ internal sealed partial class LivePilotWindow
         if (RunSettings().Nightlord != GladiusPractice.Nightlord) _showGladiusNotes = false;
     }
 
-    private void ResetExpedition(bool completed = false)
+    private void ResetExpedition()
     {
-        if (completed) _coach.Finish(); else _coach.Reset();
+        _coach.Reset();
         _coachView = null;
         _lastInjury = default;
         _journeyRevision++;

@@ -187,9 +187,14 @@ internal sealed partial class LivePilotWindow
                     draft != null ? "试试" + advice.Active.Spec.Name : "先核对供具";
                 _message.Text = equipped ? "落地后打开地图，先找沿途能拿武器的据点。" :
                     offers.Error.Length > 0 ? offers.Error : chosen != null ? "按槽位对照完整词条，装好再确认。" :
-                    offers.Count == 0 ? "第一次玩，可以点右侧「试走三段」。想先配遗物，再到圆桌打开遗物仪式。" :
+                    offers.Count == 0 ? "选好角色直接出发。落地后开地图，看到武器时展开详情。" :
                     draft == null ? "在「变更供具」里停一下，看看手里的遗物能装进哪一槽。" :
                     fit!.Supported ? fit.Why : "先用这组遗物过渡，拿到关键武器再调整。";
+                if (IroneyeAdvice.Applies(advice) && chosen == null && !equipped && !inRites && offers.Count == 0 && offers.Error.Length == 0)
+                {
+                    _lead.Text = "拿上初始弓就能出发";
+                    _message.Text = "落地开图看下一站。看到武器就展开详情。" + IroneyeAdvice.Opening(advice);
+                }
                 _candidate.Text = !equipped && offers.Pending > 0 ? $"上次还有 {offers.Pending} 件待核对" : "";
                 if (equipped && visible == null) _candidate.Text = string.Join("、", opt.Opening!.Items.Select(i => i.Name));
             }

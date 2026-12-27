@@ -12,13 +12,13 @@ internal sealed partial class LivePilotWindow
 
     private static void CheckCoaching(Action<bool, string> check)
     {
-        var window = new LivePilotWindow(true, coachPreferences: new(null));
+        var window = new LivePilotWindow(true);
         try
         {
             window.CheckReadiness(check);
             window.CheckGuidance(check);
             window.CheckGuidanceReset(check);
-            CheckSavedAssistance(check);
+            window.CheckIroneyePlay(check);
             CheckPractice(check);
             CheckCoachBoard(check);
         }

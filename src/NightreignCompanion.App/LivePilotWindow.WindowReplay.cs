@@ -209,7 +209,14 @@ internal sealed partial class LivePilotWindow
         check(_owned.Count == 0 && _mapDirection!.Journey.Steps[0].Why.Contains("卢恩") &&
             _mapDirection.Journey.Steps.Any(s => s.Name == "教堂" && s.Why.Contains("单人")),
             "newcomer advice explains the first fight and solo value of the church");
-        if (coaching) await CheckOpeningCoachAsync(until, check, log);
+        if (coaching)
+        {
+            // Simulate the ordinary character selector before inventory can identify a role.
+            ChangePlayRole("铁眼");
+            await until(() => _mapDirection?.Journey.DecisionNeeds?.IroneyeGoal.Length > 0 &&
+                GameCard(true).Detail.Contains("黄金树弓"), "normal play explains which bow to look for without opening a lesson");
+            await CheckOpeningCoachAsync(until, check, log);
+        }
         image.Source = images[3];
         await until(() => _update.StableScene == VisionScene.Inventory &&
             _owned.Any(i => i.SlotId == "list-0" && BuildGuide.Label(i.Weapon) == "铁之眼的弓"),
@@ -259,7 +266,7 @@ internal sealed partial class LivePilotWindow
             await until(() => _mapDirection is { PlayerVisible: false, Mapping.Scale: > 3 } &&
                 GameCard(true).Coach is { Flag: null, Leg: null, Explanation: "" },
                 "a panned map without a player removes the old meeting, route and explanation");
-            Press(_board!, "关闭带练");
+            Press(_board!, "展开整条路线");
             await until(() => _mapDirection is { PlayerVisible: false, Mapping.Scale: > 3, Journey.HasNext: false },
                 "changing planning mode without a player cannot resurrect the old itinerary");
             image.Source = images[2];
@@ -425,7 +432,7 @@ internal sealed partial class LivePilotWindow
                 "source is the exact-size local fixture");
             Log($"corner={window!.ClientBounds} at {dpi.DpiScaleX}");
             ticker.Start();
-            _settings = _settings with { AutoRole = true, PreferredFamily = "", RouteFocus = "auto", Nightlord = "", PreferredBuild = "" };
+            _settings = _settings with { Temporary = true, AutoRole = true, PreferredFamily = "", RouteFocus = "auto", Nightlord = "", PreferredBuild = "" };
             await _capture.StartAsync(handle);
             _windowHandle = handle; _connected = true; _runId++;
             _status.Text = "本机窗口回放 · 仅核对地图、装备和提示。";

@@ -36,6 +36,7 @@ internal sealed record JourneyNeeds(bool LowHealth, int? Flasks, int? Level, boo
     bool Solo = false, string BaseGap = "", bool MenuVerified = false, bool ManualLevelTarget = false, int? Runes = null, bool EstimatedLevel = false)
 {
     internal string Pivot { get; init; } = "";
+    internal string IroneyeGoal { get; init; } = "";
     internal bool HasStoneswordKey { get; init; }
     internal bool PrioritizeGaol { get; init; }
     internal bool PartyKnown { get; init; } = true;
@@ -76,6 +77,7 @@ internal sealed record JourneyNeeds(bool LowHealth, int? Flasks, int? Level, boo
             PartyKnown = opt.PartyKnown,
             GaolAgreed = opt.GaolAgreed,
             Pivot = advice.PivotNote,
+            IroneyeGoal = IroneyeAdvice.MapGoal(advice),
             HasStoneswordKey = opt.Kit.Contains(StoneswordKey.Name),
             PrioritizeGaol = opt.OpeningTraits.Contains("gaol")
         };

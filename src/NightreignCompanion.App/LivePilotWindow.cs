@@ -68,9 +68,9 @@ internal sealed partial class LivePilotWindow : Window
     private bool _runEndObserved;
     private nint _windowHandle;
 
-    internal LivePilotWindow(bool playMode=false, CoachPreferences? coachPreferences = null)
+    internal LivePilotWindow(bool playMode=false)
     {
-        _coach = new(coachPreferences ?? CoachPreferences.Local());
+        _coach = new();
         Title = "黑夜君临 · 征战助手"; Width = 1420; Height = 940; MinWidth = 1050; MinHeight = 700;
         Background = Palette.Background; Foreground = Palette.Text; FontFamily = new("Microsoft YaHei UI"); WindowStartupLocation = WindowStartupLocation.CenterScreen;
         _settings = LiveSettings.Load();
@@ -330,7 +330,7 @@ internal sealed partial class LivePilotWindow : Window
             if (_runEndObserved) return;
             _runEndObserved = true;
             _workspaceExpired = true;
-            ResetExpedition(completed: true);
+            ResetExpedition();
             ResetOrb();
             _passives.Clear();
             _quote = null;
@@ -349,7 +349,6 @@ internal sealed partial class LivePilotWindow : Window
              _preparation is Preparation.None or Preparation.Quiet && _frame is { } hud && _readings.InField(hud)))
         {
             _runEndObserved = false;
-            _coach.DismissRecap();
         }
     }
     private void BindFrameTarget(CaptureIdentity target)
@@ -506,8 +505,7 @@ internal sealed partial class LivePilotWindow : Window
         if (_update.SelectedWeapon is not { } weapon || _update.StableScene is not (VisionScene.Loot or VisionScene.Inventory) || _update.RawScene != _update.StableScene)
         { _advice.Children.Add(Text("等待物品检视或装备详情。", 14)); return; }
         if (_update.StableScene == VisionScene.Loot) _advice.Children.Add(Text(_settings.CandidateContext switch { "shop" => "商店候选 · 尚未确认购买", "ground" => "地面候选 · 尚未确认拾取", "orb" => "球体候选 · 尚未确认获得", _ => "物品候选 · 尚未确认获得" }, 12));
-        var pick = ExpeditionBuild.Decide(weapon, RunSettings(), _owned, _update.StableScene == VisionScene.Inventory,
-            _orbMenuSeen ? _orb?.Choices : null);
+        var pick = WeaponAdvice(weapon, RunSettings(), _update.StableScene == VisionScene.Inventory);
         _advice.Children.Add(Text(pick.Action, 18, FontWeights.SemiBold));
         _advice.Children.Add(Text(pick.Reason, 14));
         _advice.Children.Add(Text(weapon.VisibleAffixes.Length > 0 ? "已看见词条\n" + string.Join("\n", weapon.VisibleAffixes.Select(affix => affix.Name)) : "实际词条尚未完整识别。", 13));

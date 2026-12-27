@@ -148,7 +148,7 @@ internal sealed partial class LivePilotWindow
     }
     private static void CheckCoachBoard(Action<bool, string> check)
     {
-        var live = new LivePilotWindow(true, coachPreferences: new(null))
+        var live = new LivePilotWindow(true)
         {
             Width = 990, Height = 620, ShowActivated = false, ShowInTaskbar = false,
             WindowStartupLocation = WindowStartupLocation.Manual, Left = -16000, Top = -16000
@@ -159,12 +159,14 @@ internal sealed partial class LivePilotWindow
             live.Show();
             live.RefreshExpedition();
             Proof(live, "entry");
-            Press(live, "开启铁眼带练");
-            check(live._coach.Enabled && live.RunSettings().Character == "铁眼" && live._settings.AutoRole &&
-                live._settings.Character == "追踪者", "the board offers an Ironeye start without rewriting a stored role");
+            check(!Controls(live).OfType<Button>().Any(b => b.IsVisible &&
+                b.Content as string is "试走三段" or "开启铁眼带练" or "自己试"),
+                "the launcher opens straight into play with no course or quiz");
+            live.ChangePlayRole("铁眼");
+            live.RefreshExpedition();
+            check(live.RunSettings().Character == "铁眼" && !live._coach.Enabled,
+                "the character selector is enough for Ironeye advice");
             Proof(live, "ready");
-            Press(live, "关闭带练");
-            check(live.RunSettings().Character == "追踪者" && !live._coach.Enabled, "opting out restores the previous workflow");
             var sim = live.ReadyLesson();
             var m = sim.MapMoment();
             var board = live._board!;
@@ -175,15 +177,13 @@ internal sealed partial class LivePilotWindow
                 board.Render(opt, BuildGuide.Rank(opt, live._owned), [.. live._owned], m.Fix, live.CoachCard(decision));
                 live.UpdateLayout();
             }
-            Paint(live._coach.Decide(m));
-            check(panel.Shown?.Leg?.Name == "赐福" && panel.IsVisible, "the board consumes the same selected leg as the field card");
-            live._coach.Choose(CoachHelp.Independent);
-            Paint(live._coach.Decide(m));
-            check(panel.Shown is { Leg: null, CanPlan: false } && Controls(board).OfType<Button>()
-                .Count(b => b.IsVisible && b.Content as string is "现在升级" or "先攒卢恩" && b.BorderBrush == Palette.Line) == 2 &&
-                !Controls(board).OfType<TextBlock>()
-                .Any(t => t.IsVisible && (t.Text.Contains("赐福") || t.Text.Contains("监牢"))),
-                "independent mode hides the answer across the live panel, including the previous stop rows");
+            Paint(live._coach.InGame(m));
+            check(panel.Shown?.Leg?.Name == "赐福" && panel.IsVisible && panel.Shown.Detail.Contains($"{1078:N0}"),
+                "the board explains the same selected leg as the field card");
+            check(!Controls(board).OfType<Button>().Any(b => b.IsVisible &&
+                b.Content as string is "自己试" or "直接带路" or "只给线索" or "现在升级" or "先攒卢恩") &&
+                !Controls(board).OfType<CheckBox>().Any(c => c.IsVisible && c.Content as string == "记住铁眼的升级提醒"),
+                "current-stop view has no progression, saved help or quiz");
             var saved = panel.Shown;
             live.BindFrameTarget(sim.Target with { Generation = 4 });
             check(live._coachView == null && !live.CurrentCoach(saved, out _),

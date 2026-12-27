@@ -276,6 +276,17 @@ internal sealed partial class LiveOverlay : Window
                     CardText(dc, "建议 · " + tactic, rect.X + 10 * scale, rect.Y + 4 * scale, 15 * scale, rect.Width - 20 * scale, 1, Palette.Text);
                     CardText(dc, (vessel is null ? "配装" : vessel) + " · " + plan, rect.X + 10 * scale, rect.Y + 29 * scale, 13 * scale, rect.Width - 20 * scale, 1, Palette.Gold);
                 }
+                else if (_card.ExplainFirst && rect.Width >= 120 && rect.Height >= 70)
+                {
+                    var w = rect.Width - 32 * scale;
+                    CardText(dc, _card.Title, rect.X + 16 * scale, rect.Y + 11 * scale, 14 * scale, w, 1, Palette.Blue);
+                    var headline = TextHeight(_card.Body, 19 * scale, w, 2);
+                    CardText(dc, _card.Body, rect.X + 16 * scale, rect.Y + 36 * scale, 19 * scale, w, 2, Palette.Gold);
+                    var top = rect.Y + 44 * scale + headline;
+                    CardText(dc, _card.Detail, rect.X + 16 * scale, top, 14 * scale, w, 4, Palette.Text);
+                    if (top + TextHeight(_card.Detail, 14 * scale, w, 4) < rect.Y + 146 * scale)
+                        CardText(dc, _card.Help, rect.X + 16 * scale, rect.Y + 149 * scale, 11 * scale, w, 1, Palette.Muted);
+                }
                 else if (rect.Width >= 120 && rect.Height >= 70)
                 {
                     CardText(dc, _card.Title, rect.X + 16 * scale, rect.Y + 12 * scale, 14 * scale, rect.Width - 30 * scale, 1, Palette.Blue);

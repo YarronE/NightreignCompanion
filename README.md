@@ -6,8 +6,8 @@ An open-source Windows companion for newcomers to ELDEN RING NIGHTREIGN.
 
 [中文版实机步骤](docs/FIELD-TEST.md) · **Ctrl+Alt+E** 本局面板 · **Ctrl+B** 遗物与流派 · **Ctrl+Enter** 回到游戏
 
-- First outing as Ironeye? Open [Practice-Ironeye.cmd](Practice-Ironeye.cmd) for three interactive examples without the game or a relic collection. Start with a key and a level to buy, follow a friend's meeting point, then suggest the next stop with a different map and purse.
-- In [Start-Companion.cmd](Start-Companion.cmd), open **Ctrl+Alt+E** and choose **开启铁眼带练**. Use **直接带路**, **只给线索** or **自己试** for the spending decision. **朋友带路** suspends independent routing. **关闭带练** returns to the regular planner. See [how the handoff works](docs/GAME-OVERLAY.md#ironeye-coaching).
+- Launch [Start-Companion.cmd](Start-Companion.cmd). Play as Ironeye and inspect the starter bow, or choose **铁眼** under **角色** in **Ctrl+Alt+E**. Return with **Ctrl+Enter**. Open the map for the next stop and the reason to go there. **只看下一站** hides the later stops.
+- Highlight a weapon to see whether it helps and why. A preview stays separate from your loadout. A confirmed pickup changes what the next map looks for. See [Ironeye in play](docs/GAME-OVERLAY.md#ironeye-coaching).
 
 ### Regular planner and optional builds
 

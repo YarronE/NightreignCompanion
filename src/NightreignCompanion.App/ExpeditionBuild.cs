@@ -71,7 +71,7 @@ internal static class ExpeditionBuild
             !advice.HeldForReview.Contains(o.Weapon)).ToArray();
         string Name(LiveOwned o) => BuildGuide.Label(o.Weapon);
         int Tier(LiveOwned o) => StaticArmory.Find(o.Weapon)?.SuggestedLevel ?? 1;
-        bool Later(LiveOwned o) => level < Tier(o) && o.Position is not ("主手" or "副手");
+        bool Later(LiveOwned o) => !MeetsLevel(level, Tier(o)) && o.Position is not ("主手" or "副手");
         bool Counter(LiveOwned o) => advice.Counter.Length > 0 && Name(o) == advice.CounterWeapon;
         int Fit(LiveOwned o) => (spec.IsKey(o) ? 40 : 0) + (o.Position == "主手" ? 12 : 0) +
             (Counter(o) ? 8 : 0) + (o.Weapon.VisibleUpgradeSuffix?.Length > 0 ? 4 : 0) +
@@ -131,7 +131,7 @@ internal static class ExpeditionBuild
             .Where(e => e.Drawback || e.Priority >= 5 || e.Category == "action")
             .OrderByDescending(e => e.Drawback).ThenByDescending(e => e.Priority).FirstOrDefault();
         var effect = BestEffect(item);
-        if (effect?.Drawback == true) return new("先保留现装，核对代价", effect.Advice);
+        if (effect?.Drawback == true && !IroneyeAdvice.Applies(recommendation)) return new("先保留现装，核对代价", effect.Advice);
         // Evaluate a hypothetical *new* cell in a private copy. In a full bag the new
         // piece must replace something without losing the hand, pair or only counter.
         BuildOption? AfterTaking(ObservedWeapon w)
@@ -170,6 +170,9 @@ internal static class ExpeditionBuild
         var supports = spec.Support.FirstOrDefault(s => item.VisibleAffixes.Any(a => ItemCatalog.Normalize(a.Name) == s));
         var savedMain = mainFits && main is not null ? ItemCatalog.Normalize(main.Weapon.DisplayName) : goalName;
         var boss = recommendation.Nightlord.Length > 0 ? recommendation.Nightlord : "目标";
+        if (IroneyeAdvice.Applies(recommendation))
+            return IroneyeAdvice.Choose(item, inventory, here, recommendation, alternatives, AfterTaking,
+                pivot, verify, key, supports, effect?.Drawback == true ? effect.Advice : null);
         if (!inventory && here.Length >= 6)
         {
             var priority = key || partner || pairPiece || pivot != null || counters && !recommendation.CounterReady;
