@@ -9,6 +9,25 @@
 
 The title and an empty transition should be quiet. A recognized Roundtable view shows the selected party plan, role, target and branch. This reflects the assistant's choices only. Choose the actual expedition size in the game. With the play panel focused, **Ctrl+B** opens the build desk and **Ctrl+Enter** returns to play. The normal global edit and visibility keys can be remapped separately. The field-test entry with `--game-overlay` uses this same play surface.
 
+## Ironeye coaching
+
+Open [the three-part walkthrough](../Practice-Ironeye.cmd) before launching the game, or choose **试走三段** from the panel. It uses original schematic locations. After meeting a friend, try **自己再走两张图**. The order can be reversed. Choose the first action twice before comparing the two sets of reasons, or request help at any time. Closing practice discards the examples.
+
+For an ordinary expedition, select Ironeye in the game. Open the panel and choose **开启铁眼带练**. If another role or opening is already selected, choose Ironeye deliberately. With an empty, automatic setup the button starts an Ironeye plan without saving a different character. No relic checklist is required. **关闭带练** restores normal planning. A hand-calibrated route takes precedence.
+
+| In the panel | What changes |
+| --- | --- |
+| **直接带路** | Opening the registered map starts one spending suggestion. **为什么**, **没找到** and **到了怎么做** unpack the current reason, landmark or action. **查看整条计划** expands the planner when available. After **没找到**, exclude an unsafe leg with **这条路走不了，换一站**. |
+| **只给线索** or **自己试** | A question or neutral facts replace the suggested stop. The map, stop list and field pointer withhold the answer. Pick first, then use **对照我的选择**, or request **这次直接告诉我** for this decision. |
+| **你看错了** | Retire the disputed estimate and direction. **恢复估算** explicitly retries it. For a key, choose **我没拿到钥匙** and use **撤销更正，我有钥匙** to undo. |
+| **朋友带路** | Look at the friend's in-game marker. **约在普通教堂** needs one unambiguous eligible church. Alternatively right-click a visible in-circle location in the panel. A labeled blue flag replaces the route. Clicking empty space makes an unnamed meeting. **队伍走了** clears it. **我跟丢了** offers a phrase to ask for another marker. |
+| **我来提议下一站** | Propose one leg from your own balance. Ask for a clue or a comparison if needed. Use **交还朋友** to cancel. Arrival or a new meeting hands control back. The companion never sends a message or reads a team marker. |
+| **先不讲** | Pause ordinary coaching. Recovery and return still take precedence. Use the normal overlay toggle to hide everything. |
+
+At a camp or ruins with a shortfall, check for an isolated enemy before committing. A later affordable balance can replace that local task with a grace. The field can keep a short-lived bearing or site task. New teaching waits for the map. Following a friend does not set party size. A return deadline or immediate danger interrupts help. Recheck position after a level loss. After accepted results or a verified hub return, at most one observed level change appears in the panel. Dismiss it with **收起回顾**. It does not establish how the player leveled or whether they learned.
+
+**记住铁眼的升级提醒** stores only the chosen level of help for this topic in `local/settings/coach.json`. Uncheck it to remove the saved value while keeping the current choice for this outing. **恢复默认** clears it and restores direct guidance. Practice and replay cannot write the live preference.
+
 ## Plan a run
 
 - **遗物与流派** opens [the community guide](COMMUNITY-BUILDS.md). Set party size, compare eight builds for the selected character, inspect route guides and videos, or enter relics in **我的收藏**. The standalone [Plan-Build.cmd](../Plan-Build.cmd) can also start a plan before the game is open. Confirm only actual equipped ordinary relics. The temporary **按槽位核对遗物** list shows the planned vessel and each exact roll. Inspect the real vessel and items in Relic Rites. **收藏匹配** counts matching collection entries. After equipping the displayed set in the game, use **我已在游戏里装备这组遗物** to confirm it. The starter property button appears when a single matching physical inventory slot is known. Check its panel before confirming. The opening is a preference. Locking it is optional. The equipment and route guidance follow qualifying pickups. Returning to the hub clears the equipped set and suggests a fresh opening from the collection.

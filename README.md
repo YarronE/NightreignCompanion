@@ -6,6 +6,11 @@ An open-source Windows companion for newcomers to ELDEN RING NIGHTREIGN.
 
 [中文版实机步骤](docs/FIELD-TEST.md) · **Ctrl+Alt+E** 本局面板 · **Ctrl+B** 遗物与流派 · **Ctrl+Enter** 回到游戏
 
+- First outing as Ironeye? Open [Practice-Ironeye.cmd](Practice-Ironeye.cmd) for three interactive examples without the game or a relic collection. Start with a key and a level to buy, follow a friend's meeting point, then suggest the next stop with a different map and purse.
+- In [Start-Companion.cmd](Start-Companion.cmd), open **Ctrl+Alt+E** and choose **开启铁眼带练**. Use **直接带路**, **只给线索** or **自己试** for the spending decision. **朋友带路** suspends independent routing. **关闭带练** returns to the regular planner. See [how the handoff works](docs/GAME-OVERLAY.md#ironeye-coaching).
+
+### Regular planner and optional builds
+
 - For more choices open **遗物与流派** in the play panel or [Plan-Build.cmd](Plan-Build.cmd) offline. **我的收藏** shows the recorded ordinary relics. Compare feasible three-slot sets or use **比较所有角色**. Choose **用这套推演** for a saved map or **带入本局计划** for play.
 - At the Roundtable, open **遗物仪式**. Highlight your vessel in **变更供具** and inspect the ordinary slots. A compact card explains what to keep, why and where to look next. In the picker, compare the current left roll with the right preview. The [relic guide](docs/OPENING-RELICS.md) explains which details must be visible.
 - Open **Ctrl+Alt+E** for the actual slot list, suggested opening and two alternatives. Equip in game, then confirm only the displayed rolls you have equipped. **撤销装备确认** removes their assumed benefits while preserving the build preference and collection. Merely visiting a menu never grants equipment.
@@ -65,6 +70,7 @@ The optional guide adapter and manual session format are described in [manual in
 
 ## Specifications and validation
 
+- [Ironeye coaching and acceptance cases](openspec/changes/expedition-coaching/spec.md)
 - [Current offline completion](openspec/changes/complete-offline-companion/proposal.md)
 - [Retained live-screen pilot](openspec/changes/live-screen-pilot/proposal.md)
 - [Live-screen implementation design](openspec/changes/live-screen-pilot/design.md)

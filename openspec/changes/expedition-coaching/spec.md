@@ -1,6 +1,6 @@
 # Expedition coaching
 
-**Proposal for review · 2026-12-27.** These are acceptance criteria for future work. This change has no executable behavior. Keep [live expedition](../live-expedition/spec.md), [community builds](../community-relic-builds/spec.md) and the [per-move validation requirements](../companion-v01/specs/companion/spec.md) in force. The [current validation record](../../../docs/VALIDATION.md) describes the existing build.
+**Working implementation · 2026-12-27.** The readiness fixes apply to normal play. Use the [Ironeye walkthrough](../../../Practice-Ironeye.cmd) or enable the spending lesson in the [play panel](../../../docs/GAME-OVERLAY.md#ironeye-coaching). Keep [live expedition](../live-expedition/spec.md), [community builds](../community-relic-builds/spec.md) and the [per-move validation requirements](../companion-v01/specs/companion/spec.md) in force. The [current validation record](../../../docs/VALIDATION.md) describes the existing build.
 
 ## Outcome
 
@@ -66,7 +66,7 @@ Keep a single ephemeral summary until dismissed or the next outing, target chang
 
 ## 4. Acceptance sequence
 
-All rows below are **pending**. Use a deterministic clock, synthetic fixtures and a clean profile before checking approved private replays. Preserve the separation between a rehearsal, a real capture and a human learning observation.
+Rows A1–D have executable checks for this slice. E and F remain future work. A selected-window replay covers a subset of A–D. Live play, physical devices and transfer to an independent decision on another outing remain separate gates. Use a deterministic clock, synthetic fixtures and a clean profile before checking approved private replays. Preserve the separation between a rehearsal, a real capture and a human learning observation.
 
 | Order | Fixture or action | Pass condition |
 | --- | --- | --- |
@@ -78,6 +78,12 @@ All rows below are **pending**. Use a deterministic clock, synthetic fixtures an
 | D | Test accepted results, a brief hub glimpse, repeated revisions, a qualified hub return, an unrelated source, restarting and corrupt preferences. | Zero or one supported recap. The next outing inherits only opted-in support preferences. Rehearsal leaves live data untouched. |
 | E | Later slice: inspect a second bow, switch orb selection, cancel, acquire, replace a full slot and check usability. | No mutations during inspection. One verified acquisition. Verify live transitions separately before scaling across roles. |
 | F | Later slice: request one marking or rescue reminder. Try losing focus during a practice drill. | Manual reference stays optional. No unverified automatic ally, enemy, attack or dodge claim. Keep the independent keyboard/mouse and physical controller gates. |
+
+### Reproducible checks
+
+- [Readiness fixtures](../../../src/NightreignCompanion.App/LivePilotWindow.CoachingChecks.cs) cover party, supply, hand and level combinations plus positive controls. [Decision fixtures](../../../src/NightreignCompanion.App/LivePilotWindow.GuidanceChecks.cs) exercise a synthetic clock, corrections, expiry, recovery, handoff and reset.
+- [WPF checks](../../../src/NightreignCompanion.App/LivePilotWindow.PracticeChecks.cs) use the actual buttons for the three scenes and two optional solo maps in either order. Both choices remain private in the practice window. Delayed feedback uses the same price and route calculations as live help.
+- [Recorded window checks](../../../src/NightreignCompanion.App/LivePilotWindow.CoachReplay.cs) replay a private solo sequence. Handoffs, menu corrections and confirmations in this test are simulated.
 
 Run [offline checks](../../../scripts/Check-Offline.ps1) and the affected WPF and replay suites per slice. For a small paired pilot, change both the map and a relevant resource condition. Record who proposed a suitable action first, what help preceded it, repeated explanations by the guide and any misleading suggestion. Keep no-opportunity and interrupted cases separate. Do not score silence or use run completion as evidence of learning.
 

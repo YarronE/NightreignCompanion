@@ -1,5 +1,23 @@
 # Validation evidence
 
+<!-- ironeye-coaching -->
+## Ironeye coaching
+
+Verified on Windows, 2026-12-27. The [coaching specification](../openspec/changes/expedition-coaching/spec.md) distinguishes software checks from a paired learning trial. Counts below are separate suites and overlap.
+
+| Scope | What passed |
+| --- | --- |
+| Release | The source checkout and the regular launch directory both built with no warnings or errors. The [offline suite](../scripts/Check-Offline.ps1) passed 116 core checks, 79 vision checks, 32 data checks (33 with a local package), desktop tests and five WPF modes. The overlay report includes 484 checks. |
+| Readiness | The [108 cases](../src/NightreignCompanion.App/LivePilotWindow.CoachingChecks.cs) cross party, level, flasks and hand. None of the 36 unknown-party inputs scheduled an Evergaol. The ready solo input kept the useful detour. The shield control failed readiness as required. Team agreement and the two-use floor have separate controls. |
+| Coaching | A stable decision repeated 61 times at 300 ms produces one introduction. A later requested clue is still visible. Tests cover stale evidence, disabling and correcting prices, urgent return, a level loss, meeting changes, handing a leg back, run and source boundaries, and preference removal or corruption. |
+| Walkthrough | [Routed WPF clicks](../src/NightreignCompanion.App/LivePilotWindow.PracticeChecks.cs) exercised the first level, ordinary church, lost player, handoff and a voluntary solo pair in both orders. A shortfall of 2,922 and remainder of 1,078 are constructed examples. A recap showing 2 → 3 is also simulated. |
+| Private window replay | The regular executable passed 91 checks on the 15-image solo scenario with coaching enabled for the new cases. A level-two frame with the key and 11,302 runes retained one northern grace. A disputed estimate, key withdrawal and undo, a primary-bow confirmation and reversal, and a meeting at the Great Church were driven through the test window. The six-image solo and zoom regression passed 36 checks. The extended six-image run passed 46 checks, including a zero-balance start, a simulated meeting at an ordinary church, replacement with a Great Church and loss of player position while panning. The isolated route laboratory passed 61 checks, including comparisons across 160 openings. |
+
+Run the offline suite first. Use [Practice-Ironeye.cmd](../Practice-Ironeye.cmd) to explore the same examples. Add `--coaching` immediately after `--window-replay` before the private fixture filenames. The six-image order is departure, flight HUD, overview, equipment, panned view and white arc. The fifteen-image arrival sequence uses the earlier pickup fixture. The test renders a separate local WPF target. The respective reports go to `local/validation/ironeye-opening/window-replay.txt` and `local/validation/ironeye-replay/window-replay.txt`. The source images and derived captures stay outside version control.
+
+The recordings contain solo play. Friend choices, meetings and manual confirmations were simulated. No new live session, real co-op observation, measured learning outcome, controller or display certification is implied. The following earlier record describes the pre-coaching build.
+<!-- /ironeye-coaching -->
+
 ## Site decisions and the compass, 2026-12-27
 
 **Observed on the game window.** A temporary selected-window test at 2560×1440 saw the third ordinary slot in a foreground comparison. After an initial reading, six successive samples reported a displayed card retaining the weak-point extension while other effects were unresolved. This verifies visibility and evidence handling. Final personal approval of readability was not recorded. The player controlled the solo Ironeye expedition. The selected opponent was Tricephalos. The captured sequence included the departure control, landfall, map changes, a Church, a Stonesword Key notification at a Great Church, the starting bow and key in separate cells, level loss, and results. No second acquired weapon, successful Evergaol fight, Nightlord kill or live dodge timing was observed. The assistant sent no game input.
